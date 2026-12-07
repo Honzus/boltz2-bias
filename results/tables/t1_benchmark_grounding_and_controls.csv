@@ -1,0 +1,4 @@
+cohort,tier,n_targets,n_units,n_pdb_entries,xtal_sf_median,xtal_same_form_pass,stage2_flexpert3d_rho,stage2_flexpert_minus_bfac,boltz2_target_pass,boltz2_target_pass_rate,fisher_primary_vs_control_p,boltz2_prho_atoms_all,boltz2_prho_atoms_all_p,boltz2_prho_minus_plddt_all,boltz2_prho_minus_plddt_all_p,boltz2_prho_xtal_obs,boltz2_prho_minus_plddt_obs,boltz2_prho_minus_plddt_obs_p,stage4_pairmatched_Sr_geomean,stage4_pairmatched_Sr_same_sg,stage4_pairmatched_Fr_geomean,stage4_Sr_compressed_p
+Cohort_B_PDB_Ensembles,primary,8,1928,1130,2.085,8,0.345,-0.054,5,0.625,0.1438,0.468,0.0039,0.265,0.0234,0.435,0.232,0.0469,0.746,0.911,0.915,0.0508
+Cohort_B_PDB_Ensembles,secondary,6,2200,1213,1.966,4,,,1,0.167,,0.105,0.1406,-0.175,0.9219,0.115,-0.165,0.9062,0.892,0.933,1.009,0.2031
+Cohort_B_PDB_Ensembles,control,11,1586,1165,1.82,0,,,3,0.273,0.1438,0.044,0.2783,-0.291,0.9956,0.035,-0.3,0.9985,0.588,0.658,0.775,0.0034

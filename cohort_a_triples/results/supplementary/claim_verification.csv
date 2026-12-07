@@ -1,0 +1,192 @@
+id,document,status,expected,found,snippet,source,key
+table_master_scale15_Highest Boltz confid,REPORT.md,ok,8 | 16 | 3 | 10 | 2 | 1.853,| **Usable selector** | `scale15` | Highest Boltz confidence (`rank 0`) | 8 | 16 | 3 | 10 | 2 | 1.853 |,,,
+table_master_scale15_Highest ligand ipTM ,REPORT.md,ok,N/A | 16 | 3 | 10 | 2 | 1.758,| **Usable selector** | `scale15` | Highest `ligand_iptm` *(bound only)* | N/A | 16 | 3 | 10 | 2 | 1.758 |,,,
+table_master_scale15_Lowest held-out ML r,REPORT.md,ok,N/A | 16 | 3 | 10 | 2 | 1.853,| **Usable selector** | `scale15` | Lowest held-out ML risk *(bound only)* | N/A | 16 | 3 | 10 | 2 | 1.853 |,,,
+table_master_scale12_Highest Boltz confid,REPORT.md,ok,9 | 16 | 2 | 12 | 1 | 1.647,| **Usable selector** | `scale12` | Highest Boltz confidence (`rank 0`) | **9** | 16 | 2 | 12 | 1 | 1.647 |,,,
+table_master_scale12_Highest ligand ipTM ,REPORT.md,ok,N/A | 18 | 3 | 12 | 0 | 1.084,| **Usable selector** | `scale12` | Highest `ligand_iptm` *(bound only)* | N/A | **18** | **3** | 12 | **0** | **1.084** |,,,
+table_master_scale12_Lowest held-out ML r,REPORT.md,ok,N/A | 16 | 3 | 11 | 1 | 1.647,| **Usable selector** | `scale12` | Lowest held-out ML risk *(bound only)* | N/A | 16 | **3** | 11 | 1 | 1.647 |,,,
+table_master_scale15_Best of 5 by crystal,REPORT.md,ok,9 | 20 | 4 | 11 | 0 | 0.994,| *Retrospective upper bound* | *`scale15`* | *Best of 5 by crystal error (oracle)* | *9* | *20* | *4* | *11* | *0* | *0.994* |,,,
+table_master_scale12_Best of 5 by crystal,REPORT.md,ok,11 | 20 | 5 | 10 | 0 | 0.992,| *Retrospective upper bound* | *`scale12`* | *Best of 5 by crystal error (oracle)* | *11* | *20* | *5* | *10* | *0* | *0.992* |,,,
+table_warning_scale15_ml_risk,REPORT.md,ok,30 | 15 | 15 | 50.0% | 68.2% | 0.742 | 0.735,"| **`scale15`** | ML Risk (4 features, LOPO) | 30 | **15** | 15 | 50.0% | 68.2% | 0.742 | 0.735 |",,,
+table_warning_scale15_confidence_score,REPORT.md,ok,30 | 15 | 15 | 50.0% | 68.2% | 0.814 | 0.793,| `scale15` | Boltz Confidence (lowest) | 30 | **15** | 15 | 50.0% | 68.2% | **0.814** | **0.793** |,,,
+table_warning_scale15_ligand_iptm,REPORT.md,ok,30 | 13 | 17 | 43.3% | 59.1% | 0.519 | 0.538,| `scale15` | Ligand ipTM (lowest) | 30 | 13 | 17 | 43.3% | 59.1% | 0.519 | 0.538 |,,,
+table_warning_scale15_local_pocket_plddt,REPORT.md,ok,30 | 12 | 18 | 40.0% | 54.5% | 0.720 | 0.684,| `scale15` | Local Pocket pLDDT (lowest) | 30 | 12 | 18 | 40.0% | 54.5% | 0.720 | 0.684 |,,,
+table_warning_scale12_ml_risk,REPORT.md,ok,30 | 16 | 14 | 53.3% | 64.0% | 0.744 | 0.726,"| **`scale12`** | ML Risk (4 features, LOPO) | 30 | **16** | 14 | 53.3% | 64.0% | 0.744 | 0.726 |",,,
+table_warning_scale12_confidence_score,REPORT.md,ok,30 | 16 | 14 | 53.3% | 64.0% | 0.806/0.807 | 0.774,| `scale12` | Boltz Confidence (lowest) | 30 | **16** | 14 | 53.3% | 64.0% | **0.806** | **0.774** |,,,
+table_warning_scale12_ligand_iptm,REPORT.md,ok,30 | 12 | 18 | 40.0% | 48.0% | 0.535 | 0.568,| `scale12` | Ligand ipTM (lowest) | 30 | 12 | 18 | 40.0% | 48.0% | 0.535 | 0.568 |,,,
+table_warning_scale12_local_pocket_plddt,REPORT.md,ok,30 | 12 | 18 | 40.0% | 48.0% | 0.709 | 0.701,| `scale12` | Local Pocket pLDDT (lowest) | 30 | 12 | 18 | 40.0% | 48.0% | 0.709 | 0.701 |,,,
+table_warning_combined_ml_risk,REPORT.md,ok,60 | 31 | 29 | 51.7% | 66.0% | 0.743 | 0.727,"| **Combined** | **ML Risk (4 features, LOPO)** | **60** | **31** | **29** | **51.7%** | **66.0%** | **0.743** | **0.727** |",,,
+table_warning_combined_confidence_score,REPORT.md,ok,60 | 31 | 29 | 51.7% | 66.0% | 0.811 | 0.779,| **Combined** | **Boltz Confidence (lowest)** | **60** | **31** | **29** | **51.7%** | **66.0%** | **0.811** | **0.779** |,,,
+table_warning_combined_ligand_iptm,REPORT.md,ok,60 | 25 | 35 | 41.7% | 53.2% | 0.527 | 0.553,| Combined | Ligand ipTM (lowest) | 60 | 25 | 35 | 41.7% | 53.2% | 0.527 | 0.553 |,,,
+table_warning_combined_local_pocket_plddt,REPORT.md,ok,60 | 24 | 36 | 40.0% | 51.1% | 0.714 | 0.693,| Combined | Local Pocket pLDDT (lowest) | 60 | 24 | 36 | 40.0% | 51.1% | 0.714 | 0.693 |,,,
+table_sampling_scale12_A,REPORT.md,ok,8 | 3 | 4 | MAP4K4 | MAPK14 | TNKS2,"| `scale12` | `A` (15) | 8 | 3 (`MAP4K4`, `MAPK14`, `TNKS2`) | 4 |",,,
+table_sampling_scale12_B,REPORT.md,ok,8 | 1 | 6 | MAP4K4,| `scale12` | `B` (15) | 8 | 1 (`MAP4K4`) | 6 |,,,
+table_sampling_scale12_apo,REPORT.md,ok,9 | 2 | 4 | AURKA | PYL2,"| `scale12` | `apo` (15) | 9 | 2 (`AURKA`, `PYL2`) | 4 |",,,
+table_sampling_scale15_A,REPORT.md,ok,8 | 2 | 5 | FGFR1 | MAPK14,"| `scale15` | `A` (15) | 8 | 2 (`FGFR1`, `MAPK14`) | 5 |",,,
+table_sampling_scale15_B,REPORT.md,ok,8 | 2 | 5 | MAP4K4 | MET,"| `scale15` | `B` (15) | 8 | 2 (`MAP4K4`, `MET`) | 5 |",,,
+table_sampling_scale15_apo,REPORT.md,ok,8 | 1 | 6 | GRIA2,| `scale15` | `apo` (15) | 8 | 1 (`GRIA2`) | 6 |,,,
+table_protein_AURKA,REPORT.md,ok,6 cells + 2 prefs,| **AURKA** | 5.23 / 2.52 (0) | 0.91 / 0.64 (5) | 9.32 / 9.32 (0) | A/A · A/A | 5.04 / **1.69** (1) | 0.89 / 0.63 (4) | 9.65 / 9.22 (0) | A/A · A/A |,,,
+table_protein_CDK2,REPORT.md,ok,6 cells + 2 prefs,| **CDK2** | 1.14 / 0.93 (5) | 2.04 / 2.04 (0) | 0.63 / 0.63 (5) | B/B · B/B | 1.24 / 1.03 (5) | 2.27 / 2.27 (0) | 0.71 / 0.64 (5) | B/B · B/B |,,,
+table_protein_CSNK2A1,REPORT.md,ok,6 cells + 2 prefs,| **CSNK2A1** | 1.44 / 1.44 (4) | 2.31 / 2.12 (0) | 0.65 / 0.65 (5) | B/B · B/B | 1.44 / 1.44 (4) | 2.32 / 2.09 (0) | 0.60 / 0.60 (5) | B/B · B/B |,,,
+table_protein_EGFR,REPORT.md,ok,6 cells + 2 prefs,| **EGFR** | 0.64 / 0.59 (5) | 3.42 / 3.34 (0) | 0.54 / 0.38 (5) | B/B · B/B | 0.68 / 0.56 (5) | 3.42 / 3.34 (0) | 0.46 / 0.42 (5) | B/B · B/B |,,,
+table_protein_FGFR1,REPORT.md,ok,6 cells + 2 prefs,| **FGFR1** | 0.74 / 0.74 (5) | 2.31 / **0.39** (2) | 3.19 / 2.67 (0) | *B/A* · *B/A* | 1.28 / 0.89 (5) | **0.55** / 0.39 (3) | 3.01 / 2.59 (0) | A/A · A/A |,,,
+table_protein_GRIA2,REPORT.md,ok,6 cells + 2 prefs,| **GRIA2** | 3.51 / **0.60** (3) | 0.32 / 0.32 (5) | 0.83 / 0.49 (5) | **A/B** · **A/B** | **0.76** / 0.76 (3) | 0.32 / 0.32 (5) | 0.96 / 0.53 (5) | **A/B** · **A/B** |,,,
+table_protein_GRIN1,REPORT.md,ok,6 cells + 2 prefs,| **GRIN1** | 2.47 / 2.36 (0) | 0.20 / 0.20 (5) | 2.58 / 2.34 (0) | A/A · A/A | 2.38 / 2.26 (0) | 0.23 / 0.22 (5) | 2.63 / 2.33 (0) | A/A · A/A |,,,
+table_protein_HSP90AA1,REPORT.md,ok,6 cells + 2 prefs,| **HSP90AA1** | 3.29 / 3.29 (0) | 0.29 / 0.24 (5) | 3.28 / 3.20 (0) | A/A · A/A | 3.27 / 3.26 (0) | 0.36 / 0.24 (5) | 3.31 / 3.18 (0) | A/A · A/A |,,,
+table_protein_MAP4K4,REPORT.md,ok,6 cells + 2 prefs,| **MAP4K4** | 6.03 / 3.16 (0) | 2.24 / 2.17 (0) | 4.17 / **1.96** (1) | *B/A* · *B/A* | 5.75 / 3.25 (0) | 2.43 / **0.96** (1) | 4.37 / **1.69** (1) | *B/A* · *B/A* |,,,
+table_protein_MAPK14,REPORT.md,ok,6 cells + 2 prefs,| **MAPK14** | 1.06 / 0.96 (4) | 3.24 / **0.66** (2) | 0.71 / 0.61 (4) | B/B · B/B | 1.23 / 1.02 (4) | 3.17 / **1.03** (1) | 0.74 / 0.61 (5) | B/B · B/B |,,,
+table_protein_MET,REPORT.md,ok,6 cells + 2 prefs,| **MET** | 4.51 / 3.79 (0) | 3.43 / 3.43 (0) | 2.31 / **1.87** (1) | B/B · B/B | 4.56 / 3.81 (0) | 4.61 / 3.74 (0) | 2.27 / 2.27 (0) | B/B · B/B |,,,
+table_protein_NTRK2,REPORT.md,ok,6 cells + 2 prefs,| **NTRK2** | 1.56 / 1.56 (4) | 1.67 / 1.33 (5) | 1.72 / 1.53 (5) | **A/B** · **A/B** | 1.56 / 1.56 (4) | 1.70 / 1.17 (4) | 1.60 / 1.57 (5) | **A/B** · **A/B** |,,,
+table_protein_PYL2,REPORT.md,ok,6 cells + 2 prefs,| **PYL2** | 2.84 / 2.84 (0) | 0.54 / 0.50 (5) | 3.18 / 3.18 (0) | A/A · A/A | 2.88 / **1.29** (1) | 0.54 / 0.54 (5) | 3.13 / 3.13 (0) | A/A · A/A |,,,
+table_protein_REN,REPORT.md,ok,6 cells + 2 prefs,| **REN** | 0.89 / 0.82 (5) | 0.61 / 0.61 (5) | 0.76 / 0.47 (5) | **A/B** · **A/B** | 0.87 / 0.81 (5) | 0.63 / 0.63 (5) | 1.33 / 0.47 (5) | A/A · **A/B** |,,,
+table_protein_TNKS2,REPORT.md,ok,6 cells + 2 prefs,| **TNKS2** | 0.48 / 0.43 (5) | 1.99 / 1.94 (5) | 0.31 / 0.31 (5) | B/B · B/B | 0.55 / 0.51 (5) | 2.02 / **1.96** (3) | 0.37 / 0.31 (5) | B/B · B/B |,,,
+div_mean15,REPORT.md,ok,0.971,0.971,**0.971 Å → 1.339 Å**,json:results/supplementary/supplementary_summary.json,b_paired_tests.diversity_peer_rmsd_bound.mean_scale15
+div_mean12,REPORT.md,ok,1.339,1.339,**0.971 Å → 1.339 Å**,json:results/supplementary/supplementary_summary.json,b_paired_tests.diversity_peer_rmsd_bound.mean_scale12
+div_pct,REPORT.md,ok,38.0,38.0,widens conformational diversity (+38.0%),json:results/supplementary/supplementary_summary.json,b_paired_tests.diversity_peer_rmsd_bound.relative_increase_pct
+div_proteins,REPORT.md,ok,12,12,"higher in `12 / 15` proteins; paired Wilcoxon on per-protein means $p = 0.026$ unadjusted, Holm-adjusted $p = 0.10$",json:results/supplementary/supplementary_summary.json,b_paired_tests.diversity_peer_rmsd_bound.proteins_higher_at_scale12
+div_p,REPORT.md,ok,0.026,0.026,paired Wilcoxon on per-protein means $p = 0.026$ unadjusted,json:results/supplementary/supplementary_summary.json,b_paired_tests.holm_family.diversity_peer_rmsd_scale12_vs_scale15.p
+div_p_holm,REPORT.md,ok,0.10,0.10,Holm-adjusted $p = 0.10$ across the four pre-specified paired tests,json:results/supplementary/supplementary_summary.json,b_paired_tests.holm_family.diversity_peer_rmsd_scale12_vs_scale15.p_holm
+core_div_pct,REPORT.md,ok,27,27,rises by 27% (0.79 → 1.00 Å; higher in `13 / 15` proteins; $p = 0.007$,json:results/supplementary/supplementary_summary.json,g_geometry.core_frame_diversity.crystal_pocket_all_90_inputs.relative_increase_pct
+core_div_m15,REPORT.md,ok,0.79,0.79,rises by 27% (0.79 → 1.00 Å,json:results/supplementary/supplementary_summary.json,g_geometry.core_frame_diversity.crystal_pocket_all_90_inputs.mean_scale15
+core_div_m12,REPORT.md,ok,1.00,1.00,rises by 27% (0.79 → 1.00 Å,json:results/supplementary/supplementary_summary.json,g_geometry.core_frame_diversity.crystal_pocket_all_90_inputs.mean_scale12
+core_div_prot,REPORT.md,ok,13,13,higher in `13 / 15` proteins; $p = 0.007$,json:results/supplementary/supplementary_summary.json,g_geometry.core_frame_diversity.crystal_pocket_all_90_inputs.proteins_higher_at_scale12
+core_div_p,REPORT.md,ok,0.007,0.007,higher in `13 / 15` proteins; $p = 0.007$,json:results/supplementary/supplementary_summary.json,g_geometry.core_frame_diversity.crystal_pocket_all_90_inputs.wilcoxon_per_protein_p
+apo_mcnemar,REPORT.md,ok,0.500,0.500,exact McNemar $p = 0.500$,json:results/supplementary/supplementary_summary.json,b_paired_tests.oracle_apo_mcnemar.p_value_exact
+sign_test,REPORT.md,ok,0.500,0.500,sign test $p = 0.500$,json:results/supplementary/supplementary_summary.json,b_paired_tests.iptm_vs_rank0_bound_accuracy_scale12.sign_test_p
+wilcoxon_rmsd,REPORT.md,ok,0.639,0.639,Wilcoxon $p = 0.639$,json:results/supplementary/supplementary_summary.json,b_paired_tests.iptm_vs_rank0_rmsd_scale12.wilcoxon_per_protein_mean_n15.p_value
+err_rate_p,REPORT.md,ok,0.46,0.46,per-protein Wilcoxon $p = 0.46$,json:results/supplementary/supplementary_summary.json,b_paired_tests.bound_error_rate_by_arm.wilcoxon_per_protein.p_value
+errors15,REPORT.md,ok,65,65,`43.3% → 45.3%`,json:results/supplementary/supplementary_summary.json,b_paired_tests.bound_error_rate_by_arm.errors_scale15
+errors12,REPORT.md,ok,68,68,`43.3% → 45.3%`,json:results/supplementary/supplementary_summary.json,b_paired_tests.bound_error_rate_by_arm.errors_scale12
+n_near_cutoff,REPORT.md,ok,19,19,`19` samples sit within `±0.15 Å` of the `2.0 Å` cutoff,json:results/supplementary/supplementary_summary.json,g_geometry.bound_draws_within_0p15_of_cutoff.n
+frame_delta,REPORT.md,ok,0.0015,0.0015,differs by `≤ 0.0015 Å` across all 450 predictions with zero label or `nearer_holo` flips,json:results/supplementary/supplementary_summary.json,g_geometry.reference_frame_check.max_abs_delta_own_rmsd_A
+frame_flips,REPORT.md,ok,0,0,zero label or `nearer_holo` flips,json:results/supplementary/supplementary_summary.json,g_geometry.reference_frame_check.wrong_pocket_label_flips
+sweep_r0_25,REPORT.md,ok,21,21,shifts rank-0 bound accuracy from `13–14 → 16 → 21 / 30`,csv:results/supplementary/g_cutoff_sweep.csv,bound_accurate_of_30@arm=scale15&cutoff_A=2.5&selector=rank0
+sweep_or_25,REPORT.md,ok,24,24,(oracle `16–17 → 20 → 24 / 30`,csv:results/supplementary/g_cutoff_sweep.csv,bound_accurate_of_30@arm=scale12&cutoff_A=2.5&selector=oracle
+ren_margin,REPORT.md,ok,0.008,0.008,rests on a `0.008 Å` difference between the two crystal distances,json:results/supplementary/supplementary_summary.json,g_geometry.ren_b_scale12_rank0_margin_A
+ren_band_neither,REPORT.md,ok,2,2,with any tie band of `0.01 Å` or wider the baseline becomes `neither`,csv:results/supplementary/g_tie_band_sensitivity.csv,neither@tie_band_A=0.01&arm=scale12&selector=rank0_confidence
+ren_band_ml_own,REPORT.md,ok,3,3,the ML selection no longer gains a protein,csv:results/supplementary/g_tie_band_sensitivity.csv,both_own@tie_band_A=0.01&arm=scale12&selector=ml_risk
+ren_band_conf_own,REPORT.md,ok,2,2,the ML selection no longer gains a protein,csv:results/supplementary/g_tie_band_sensitivity.csv,both_own@tie_band_A=0.01&arm=scale12&selector=rank0_confidence
+ren_dA,report_2.md,ok,1.321,1.321,sits `1.321 Å` from crystal A and `1.329 Å` from crystal B,csv:scores_scale12.csv,rmsd_to_A@job=REN_B&rank=0
+ren_dB,report_2.md,ok,1.329,1.329,sits `1.321 Å` from crystal A and `1.329 Å` from crystal B,csv:scores_scale12.csv,rmsd_to_B@job=REN_B&rank=0
+ren_margin_slides,PRESENTATION_OUTLINE.md,ok,0.008,0.008,so the baseline's `A/A` is a `0.008 Å` call,json:results/supplementary/supplementary_summary.json,g_geometry.ren_b_scale12_rank0_margin_A
+mcnemar_iptm,REPORT.md,ok,0.38,0.38,exact McNemar on errors caught $p = 0.38$,json:results/supplementary/supplementary_summary.json,b_paired_tests.equal_effort_warning_tests.ml_vs_ligand_iptm.mcnemar_exact_p
+mcnemar_plddt,REPORT.md,ok,0.34,0.34,**24 / 60**; $p = 0.34$,json:results/supplementary/supplementary_summary.json,b_paired_tests.equal_effort_warning_tests.ml_vs_local_pocket_plddt.mcnemar_exact_p
+dauc_point,REPORT.md,ok,+0.068,+0.068,"$\Delta = +0.068$, protein-clustered bootstrap 95% CI `[+0.017, +0.125]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.delta_auroc_confidence_minus_ml.point
+dauc_lo,REPORT.md,ok,+0.017,+0.017,"95% CI `[+0.017, +0.125]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.delta_auroc_confidence_minus_ml.ci95.0
+dauc_hi,REPORT.md,ok,+0.125,+0.125,"95% CI `[+0.017, +0.125]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.delta_auroc_confidence_minus_ml.ci95.1
+auc_ml_ci,REPORT.md,ok,0.542,0.542,"0.743 `[0.542, 0.896]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.auroc_ml_risk.ci95.0
+auc_ml_ci_hi,REPORT.md,ok,0.896,0.896,"0.743 `[0.542, 0.896]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.auroc_ml_risk.ci95.1
+auc_conf_ci,REPORT.md,ok,0.637,0.637,"**0.811** `[0.637, 0.925]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.auroc_confidence_score.ci95.0
+auc_conf_ci_hi,REPORT.md,ok,0.925,0.925,"**0.811** `[0.637, 0.925]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.auroc_confidence_score.ci95.1
+auc_iptm_ci,REPORT.md,ok,0.336,0.336,"0.527 `[0.336, 0.706]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.auroc_ligand_iptm.ci95.0
+auc_iptm_ci_hi,REPORT.md,ok,0.706,0.706,"0.527 `[0.336, 0.706]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.auroc_ligand_iptm.ci95.1
+auc_plddt_ci,REPORT.md,ok,0.549,0.549,"0.714 `[0.549, 0.844]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.auroc_local_pocket_plddt.ci95.0
+auc_plddt_ci_hi,REPORT.md,ok,0.844,0.844,"0.714 `[0.549, 0.844]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.auroc_local_pocket_plddt.ci95.1
+p2_ml_ci,REPORT.md,ok,30.0,30.0,"**51.7%** `[30.0, 75.0]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.precision_at_2_ml_risk.ci95.0
+p2_ml_ci_hi,REPORT.md,ok,75.0,75.0,"**51.7%** `[30.0, 75.0]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.precision_at_2_ml_risk.ci95.1
+p2_conf_ci,REPORT.md,ok,73.3,73.3,"**51.7%** `[30.0, 73.3]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.precision_at_2_confidence_score.ci95.1
+p2_iptm_ci,REPORT.md,ok,65.0,65.0,"41.7% `[18.3, 65.0]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.precision_at_2_ligand_iptm.ci95.1
+p2_plddt_ci,REPORT.md,ok,61.7,61.7,"40.0% `[18.3, 61.7]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.precision_at_2_local_pocket_plddt.ci95.1
+rho_ml,REPORT.md,ok,+0.731,+0.731,| +0.731 | **−0.851** | −0.378 | −0.707 |,json:results/supplementary/supplementary_summary.json,c_discrimination.between_protein.ml_risk.spearman_rho_raw_score_vs_error_rate
+rho_conf,REPORT.md,ok,0.851,0.851,| +0.731 | **−0.851** | −0.378 | −0.707 |,json:results/supplementary/supplementary_summary.json,c_discrimination.between_protein.confidence_score.spearman_rho_raw_score_vs_error_rate
+rho_iptm,REPORT.md,ok,0.378,0.378,| +0.731 | **−0.851** | −0.378 | −0.707 |,json:results/supplementary/supplementary_summary.json,c_discrimination.between_protein.ligand_iptm.spearman_rho_raw_score_vs_error_rate
+rho_plddt,REPORT.md,ok,0.707,0.707,| +0.731 | **−0.851** | −0.378 | −0.707 |,json:results/supplementary/supplementary_summary.json,c_discrimination.between_protein.local_pocket_plddt.spearman_rho_raw_score_vs_error_rate
+within_ml,REPORT.md,ok,0.6065,0.6065,| 0.6065 | **0.6074** | 0.469 | 0.526 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_protein_macro_auroc.ml_risk
+within_conf,REPORT.md,ok,0.6074,0.6074,| 0.6065 | **0.6074** | 0.469 | 0.526 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_protein_macro_auroc.confidence_score
+within_iptm,REPORT.md,ok,0.469,0.469,| 0.6065 | **0.6074** | 0.469 | 0.526 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_protein_macro_auroc.ligand_iptm
+within_plddt,REPORT.md,ok,0.526,0.526,| 0.6065 | **0.6074** | 0.469 | 0.526 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_protein_macro_auroc.local_pocket_plddt
+within_summary,REPORT.md,ok,0.6065,0.6065,macro-AUROC is virtually identical (`0.6065` vs. `0.6074`),json:results/supplementary/supplementary_summary.json,c_discrimination.within_protein_macro_auroc.ml_risk
+input_rho_ml,REPORT.md,ok,+0.088,+0.088,| +0.088 | +0.040 | **+0.093** | +0.068 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_input.ml_risk.mean_spearman
+input_rho_iptm,REPORT.md,ok,+0.093,+0.093,| +0.088 | +0.040 | **+0.093** | +0.068 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_input.ligand_iptm.mean_spearman
+regret_ml,REPORT.md,ok,0.3675,0.3675,| 0.3675 | 0.3613 | **0.3386** | 0.4569 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_input.ml_risk.mean_top1_regret_A
+regret_conf,REPORT.md,ok,0.3613,0.3613,| 0.3675 | 0.3613 | **0.3386** | 0.4569 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_input.confidence_score.mean_top1_regret_A
+regret_iptm,REPORT.md,ok,0.3386,0.3386,| 0.3675 | 0.3613 | **0.3386** | 0.4569 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_input.ligand_iptm.mean_top1_regret_A
+regret_plddt,REPORT.md,ok,0.4569,0.4569,| 0.3675 | 0.3613 | **0.3386** | 0.4569 |,json:results/supplementary/supplementary_summary.json,c_discrimination.within_input.local_pocket_plddt.mean_top1_regret_A
+uni_lopo,REPORT.md,ok,0.783,0.783,from `0.811 → 0.783`,json:results/supplementary/supplementary_summary.json,e_ablations.univariate_confidence_lopo.auroc
+brier,REPORT.md,ok,0.1991,0.1991,"OOF `Brier = 0.1991` vs. climatology `0.2468`, Brier Skill Score `0.193`",json:results/supplementary/supplementary_summary.json,d_calibration.brier_oof
+brier_clim,REPORT.md,ok,0.2468,0.2468,climatology `0.2468`,json:results/supplementary/supplementary_summary.json,d_calibration.brier_climatology
+bss,REPORT.md,ok,0.193,0.193,Brier Skill Score `0.193`,json:results/supplementary/supplementary_summary.json,d_calibration.brier_skill_score
+ece5,REPORT.md,ok,0.086,0.086,`ECE = 0.086` with 5 equal-width probability bins,json:results/supplementary/supplementary_summary.json,d_calibration.ece.5_bins_uniform
+ece10,REPORT.md,ok,0.131,0.131,"(`0.131` with 10 equal-width bins, `0.12` with 5 quantile bins)",json:results/supplementary/supplementary_summary.json,d_calibration.ece.10_bins_uniform
+ece5q,REPORT.md,ok,0.12,0.12,`0.12` with 5 quantile bins,json:results/supplementary/supplementary_summary.json,d_calibration.ece.5_bins_quantile
+slope,REPORT.md,ok,0.776,0.776,calibration slope `0.776`,json:results/supplementary/supplementary_summary.json,d_calibration.calibration_slope
+arm15,REPORT.md,ok,0.730,0.730,"(`scale15` AUROC `0.730`, `scale12` `0.7405`)",json:results/supplementary/supplementary_summary.json,e_ablations.arm_specific_lopo.scale15.auroc
+arm12,REPORT.md,ok,0.7405,0.7405,"(`scale15` AUROC `0.730`, `scale12` `0.7405`)",json:results/supplementary/supplementary_summary.json,e_ablations.arm_specific_lopo.scale12.auroc
+loso_auc,REPORT.md,ok,0.554,0.554,**collapses pooled OOF AUROC from `0.743 → 0.554`**,json:results/supplementary/supplementary_summary.json,e_ablations.leave_one_superfamily_out.auroc
+loso_brier,REPORT.md,ok,0.292,0.292,"(`Brier = 0.292`, worse than base-rate climatology; held-out kinases AUROC `0.553`)",json:results/supplementary/supplementary_summary.json,e_ablations.leave_one_superfamily_out.brier
+loso_kin,REPORT.md,ok,0.553,0.553,held-out kinases AUROC `0.553`,json:results/supplementary/supplementary_summary.json,e_ablations.leave_one_superfamily_out.per_family.protein_kinase.auroc
+loso_p2,REPORT.md,ok,31,31,preserves within-protein Precision@2 (`31/60 = 51.7%`),json:results/supplementary/supplementary_summary.json,e_ablations.leave_one_superfamily_out.precision_at_2_tp
+vif_plddt,REPORT.md,ok,2.75,2.75,`VIF = 2.75` vs. `3.11` for `confidence_score`,json:results/supplementary/supplementary_summary.json,f_collinearity.vif.local_pocket_plddt
+vif_conf,REPORT.md,ok,3.11,3.11,`VIF = 2.75` vs. `3.11` for `confidence_score`,json:results/supplementary/supplementary_summary.json,f_collinearity.vif.confidence_score
+r_conf_plddt,REPORT.md,ok,+0.795,+0.795,"($r = +0.795$, `VIF = 2.75`",json:results/supplementary/supplementary_summary.json,f_collinearity.pearson.local_pocket_plddt.confidence_score
+r_plddt_err,REPORT.md,ok,0.391,0.391,correlates *negatively* with error marginally ($r = -0.391$),json:results/supplementary/supplementary_summary.json,f_collinearity.pearson_with_wrong_pocket.local_pocket_plddt
+vif_slides,PRESENTATION_OUTLINE.md,ok,2.75,2.75,`VIF = 2.75`,json:results/supplementary/supplementary_summary.json,f_collinearity.vif.local_pocket_plddt
+hsp_core_lo,REPORT.md,ok,0.14,0.14,the peer RMSD is `0.14–0.20 Å` on the union predicted pocket and `0.18–0.23 Å` on the crystal pocket mask,json:results/supplementary/supplementary_summary.json,g_geometry.case_study_peer_rmsd.HSP90AA1_B_scale15.core_frame_union_range.0
+hsp_core_hi,REPORT.md,ok,0.20,0.20,the peer RMSD is `0.14–0.20 Å` on the union predicted pocket,json:results/supplementary/supplementary_summary.json,g_geometry.case_study_peer_rmsd.HSP90AA1_B_scale15.core_frame_union_range.1
+hsp_cryst_lo,REPORT.md,ok,0.18,0.18,`0.18–0.23 Å` on the crystal pocket mask,json:results/supplementary/supplementary_summary.json,g_geometry.case_study_peer_rmsd.HSP90AA1_B_scale15.core_frame_crystal_pocket_range.0
+hsp_cryst_hi,REPORT.md,ok,0.23,0.23,`0.18–0.23 Å` on the crystal pocket mask,json:results/supplementary/supplementary_summary.json,g_geometry.case_study_peer_rmsd.HSP90AA1_B_scale15.core_frame_crystal_pocket_range.1
+aurka_plddt_lo,REPORT.md,ok,82.2,82.2,"`local_pocket_plddt` `82.2–88.7`, peer RMSD `0.83–1.21 Å`",csv:results/pocket_warning/heldout_risk_scores.csv,local_pocket_plddt@protein=AURKA&state=B|agg:min
+aurka_plddt_hi,REPORT.md,ok,88.7,88.7,"`local_pocket_plddt` `82.2–88.7`, peer RMSD `0.83–1.21 Å`",csv:results/pocket_warning/heldout_risk_scores.csv,local_pocket_plddt@protein=AURKA&state=B|agg:max
+aurka_peer_lo,REPORT.md,ok,0.83,0.83,peer RMSD `0.83–1.21 Å`,csv:results/pocket_warning/heldout_risk_scores.csv,peer_pocket_rmsd_median@protein=AURKA&state=B|agg:min
+aurka_peer_hi,REPORT.md,ok,1.21,1.21,peer RMSD `0.83–1.21 Å`,csv:results/pocket_warning/heldout_risk_scores.csv,peer_pocket_rmsd_median@protein=AURKA&state=B|agg:max
+pyl2_plddt,REPORT.md,ok,93.6,93.6,"`PYL2_B` (`local_pocket_plddt` `93.6–94.8`, peer RMSD `0.27–0.57 Å`)",csv:results/pocket_warning/heldout_risk_scores.csv,local_pocket_plddt@protein=PYL2&state=B|agg:min
+pyl2_peer,REPORT.md,ok,0.57,0.57,peer RMSD `0.27–0.57 Å`,csv:results/pocket_warning/heldout_risk_scores.csv,peer_pocket_rmsd_median@protein=PYL2&state=B|agg:max
+csnk_plddt,REPORT.md,ok,91.4,91.4,"`CSNK2A1_A` (`91.4–94.6`, `0.33–0.87 Å`)",csv:results/pocket_warning/heldout_risk_scores.csv,local_pocket_plddt@protein=CSNK2A1&state=A|agg:min
+csnk_peer,REPORT.md,ok,0.87,0.87,"`CSNK2A1_A` (`91.4–94.6`, `0.33–0.87 Å`)",csv:results/pocket_warning/heldout_risk_scores.csv,peer_pocket_rmsd_median@protein=CSNK2A1&state=A|agg:max
+hsp_conf,REPORT.md,ok,0.923,0.923,`confidence = 0.923–0.936`,csv:results/pocket_warning/heldout_risk_scores.csv,confidence_score@protein=HSP90AA1&state=B|agg:min
+jacc_union,REPORT.md,ok,0.740,0.740,(residues within 5 Å of either ligand) is `0.740` (`0.759` accurate vs. `0.716` wrong),json:results/supplementary/supplementary_summary.json,h_pathology.pocket_jaccard_vs_benchmark_union_pocket.mean_all
+jacc_union_acc,REPORT.md,ok,0.759,0.759,`0.759` accurate vs. `0.716` wrong,json:results/supplementary/supplementary_summary.json,h_pathology.pocket_jaccard_vs_benchmark_union_pocket.mean_accurate
+jacc_union_wrong,REPORT.md,ok,0.716,0.716,`0.759` accurate vs. `0.716` wrong,json:results/supplementary/supplementary_summary.json,h_pathology.pocket_jaccard_vs_benchmark_union_pocket.mean_wrong
+jacc_own,REPORT.md,ok,0.818,0.818,against each ligand's own crystal contacts it is `0.818` (`0.890` vs. `0.727`),json:results/supplementary/supplementary_summary.json,h_pathology.pocket_jaccard_vs_own_ligand_crystal_contacts.mean_all
+jacc_own_acc,REPORT.md,ok,0.890,0.890,`0.818` (`0.890` vs. `0.727`),json:results/supplementary/supplementary_summary.json,h_pathology.pocket_jaccard_vs_own_ligand_crystal_contacts.mean_accurate
+grin_n,REPORT.md,ok,6,6,**6 / 10 `GRIN1_B` draws exhibit severe protein–ligand steric clashes (`1.37–1.83 Å` minimum heavy-atom distance)**,json:results/supplementary/supplementary_summary.json,h_pathology.clash_check.GRIN1_B.n_below_2p0_of_10
+grin_lo,REPORT.md,ok,1.37,1.37,(`1.37–1.83 Å` minimum heavy-atom distance),json:results/supplementary/supplementary_summary.json,h_pathology.clash_check.GRIN1_B.range_of_clashing_min_distances_A.0
+grin_hi,REPORT.md,ok,1.83,1.83,(`1.37–1.83 Å` minimum heavy-atom distance),json:results/supplementary/supplementary_summary.json,h_pathology.clash_check.GRIN1_B.range_of_clashing_min_distances_A.1
+grin_iptm,REPORT.md,ok,0.928,0.928,while still receiving `ligand_iptm = 0.928–0.978`,json:results/supplementary/supplementary_summary.json,h_pathology.clash_check.GRIN1_B.ligand_iptm_range.0
+cdk_disp_lo,REPORT.md,ok,5.9,5.9,**10 / 10 `CDK2_A` draws displace the ligand centroid by `5.9–10.7 Å`**,json:results/supplementary/supplementary_summary.json,h_pathology.ligand_centroid_displacement.CDK2_A.range_A.0
+cdk_disp_hi,REPORT.md,ok,10.7,10.7,displace the ligand centroid by `5.9–10.7 Å`,json:results/supplementary/supplementary_summary.json,h_pathology.ligand_centroid_displacement.CDK2_A.range_A.1
+cdk_iptm,REPORT.md,ok,0.79,0.79,while still reporting `ligand_iptm = 0.79–0.93`,json:results/supplementary/supplementary_summary.json,h_pathology.ligand_centroid_displacement.CDK2_A.ligand_iptm_range.0
+smiles_ok,REPORT.md,ok,0,0,All 30 input SMILES match the predicted and crystal ligand heavy-atom counts,json:results/supplementary/supplementary_summary.json,h_pathology.smiles_heavy_atom_check.predicted_models_mismatching_smiles
+ident_aligned,REPORT.md,ok,42,42,"up to `42%` identity over aligned columns, `35%` over the full alignment length, `FGFR1–MET`",json:results/supplementary/supplementary_summary.json,i_sequence_identity.max_identity_over_aligned_columns.value
+ident_alnlen,REPORT.md,ok,35,35,"`35%` over the full alignment length, `FGFR1–MET`",json:results/supplementary/supplementary_summary.json,i_sequence_identity.max_identity_over_alignment_length.value
+ident_egfr_met,REPORT.md,ok,41,41,`EGFR–MET` `41%`,csv:results/supplementary/i_pairwise_sequence_identity.csv,identity_over_aligned_columns@protein_a=EGFR&protein_b=MET
+ident_iglur,REPORT.md,ok,29,29,`GRIA2–GRIN1` `35%` over aligned columns and `29%` over the alignment length,csv:results/supplementary/i_pairwise_sequence_identity.csv,identity_over_alignment_length@protein_a=GRIA2&protein_b=GRIN1
+pdb_pre,REPORT.md,ok,44,44,shows **44 / 45 structures (97.8%)** were released before Boltz-2's PDB training cutoff of 2023-06-01,json:results/supplementary/supplementary_summary.json,j_pdb_metadata.n_released_before_cutoff
+pdb_cutoff,REPORT.md,ok,2023-06-01,2023-06-01,PDB training cutoff of 2023-06-01,json:results/supplementary/supplementary_summary.json,j_pdb_metadata.cutoff_date
+pdb_post,REPORT.md,ok,2026-12-02,2026-12-02,"deposited 2026-07-28 and released 2026-12-02, is post-cutoff",json:results/supplementary/supplementary_summary.json,j_pdb_metadata.post_cutoff_entries.0.rcsb_initial_release_date
+pdb_res_min,REPORT.md,ok,1.20,1.20,"resolution `1.20–3.31 Å`, median `2.10 Å`",json:results/supplementary/supplementary_summary.json,j_pdb_metadata.resolution_A.min
+pdb_res_max,REPORT.md,ok,3.31,3.31,"resolution `1.20–3.31 Å`, median `2.10 Å`",json:results/supplementary/supplementary_summary.json,j_pdb_metadata.resolution_A.max
+pdb_res_med,REPORT.md,ok,2.10,2.10,"resolution `1.20–3.31 Å`, median `2.10 Å`",json:results/supplementary/supplementary_summary.json,j_pdb_metadata.resolution_A.median
+pdb_release_min,REPORT.md,ok,1994,1994,released 1994–April 2023,json:results/supplementary/supplementary_summary.json,j_pdb_metadata.release_year_range.0
+elig_tnks2_a,REPORT.md,ok,2.05,2.05,"`TNKS2` (apo–A `2.05 Å`, A–B `2.06 Å`)",json:results/supplementary/supplementary_summary.json,g_geometry.crystal_eligibility.TNKS2.apo_A
+elig_tnks2_b,REPORT.md,ok,2.06,2.06,"`TNKS2` (apo–A `2.05 Å`, A–B `2.06 Å`)",json:results/supplementary/supplementary_summary.json,g_geometry.crystal_eligibility.TNKS2.A_B
+elig_ren_a,REPORT.md,ok,2.18,2.18,`REN` (`2.18 / 2.14 Å`),json:results/supplementary/supplementary_summary.json,g_geometry.crystal_eligibility.REN.apo_A
+elig_ren_b,REPORT.md,ok,2.14,2.14,`REN` (`2.18 / 2.14 Å`),json:results/supplementary/supplementary_summary.json,g_geometry.crystal_eligibility.REN.A_B
+infl_hi,REPORT.md,ok,1.02,1.02,inflate the peer RMSD by up to `0.79–1.02 Å` on `TNKS2_B` and `HSP90AA1`,json:results/supplementary/supplementary_summary.json,g_geometry.peer_rmsd_inflation_by_nonpocket_alignment.top5_inputs_max_inflation_A.0.inflation_nonpocket_minus_core_union
+infl_r,REPORT.md,ok,0.991,0.991,"($r = 0.991$, Spearman $\rho = 0.798$)",json:results/supplementary/supplementary_summary.json,g_geometry.peer_rmsd_inflation_by_nonpocket_alignment.pearson_r_feature_vs_core_union
+infl_rho,REPORT.md,ok,0.798,0.798,"($r = 0.991$, Spearman $\rho = 0.798$)",json:results/supplementary/supplementary_summary.json,g_geometry.peer_rmsd_inflation_by_nonpocket_alignment.spearman_rho_feature_vs_core_union
+attr_deposit,REPORT.md,ok,8,8,"Of the 45 reference coordinate files, 8 (EGFR apo/A, GRIA2 A/B, HSP90AA1 A/B, MAPK14 A/B) were already in the student deposit and 37 were supplied by PDB mining",json:results/supplementary/supplementary_summary.json,k_attribution.experimental_coordinates_from_student_deposit
+attr_mined,REPORT.md,ok,37,37,and 37 were supplied by PDB mining,json:results/supplementary/supplementary_summary.json,k_attribution.experimental_coordinates_from_pdb_mining
+attr_mined_orig,REPORT.md,ok,4,4,including 4 references for the original proteins,json:results/supplementary/supplementary_summary.json,k_attribution.references_of_those_proteins_mined
+msa_pilot,REPORT.md,ok,12,12,"12 alignments are the local pilot alignments and 3 (`GRIA2`, `HSP90AA1`, `MAPK14`) are new ColabFold alignments",json:results/supplementary/supplementary_summary.json,k_attribution.msa_sources.local pilot alignment
+timing15,REPORT.md,ok,492,492,**≈492 s** (`scale15`) and **≈480 s** (`scale12`),csv:results/provenance/run_timing_from_mtimes.csv,seconds_manifest_to_last_output@arm=scale15
+timing12,REPORT.md,ok,480,480,**≈492 s** (`scale15`) and **≈480 s** (`scale12`),csv:results/provenance/run_timing_from_mtimes.csv,seconds_manifest_to_last_output@arm=scale12
+ncif15,REPORT.md,ok,225,225,225 CIFs and 225 confidence JSONs per arm,csv:results/provenance/run_timing_from_mtimes.csv,n_cif@arm=scale15
+sacct_node,REPORT.md,ok,,,"(`boltz_450_arms`, node `h200-02`, 16 min 44 s wall for both arms, exit code 0, 1 GPU, 8 CPUs, 64 GB)",,
+sacct_timing_job,REPORT.md,ok,,,"(`boltz_time_aurka`, node `h200-02`, 4 min 42 s wall including model loading)",,
+hparams_only_step_scale,REPORT.md,ok,,,differ only in `step_scale: 1.5` vs. `1.2` (`hparams_diff.txt`),,
+r2_dauc,report_2.md,ok,+0.017,+0.017,"protein-clustered 95% CI on the gap `[+0.017, +0.125]`",json:results/supplementary/supplementary_summary.json,a_bootstrap.delta_auroc_confidence_minus_ml.ci95.0
+r2_div_p,report_2.md,ok,0.10,0.10,"$p = 0.026$ before, and $p = 0.10$ after, correcting for the four comparisons",json:results/supplementary/supplementary_summary.json,b_paired_tests.holm_family.diversity_peer_rmsd_scale12_vs_scale15.p_holm
+r2_core_div,report_2.md,ok,0.007,0.007,"diversity rises in `13` of `15` proteins, $p = 0.007$",json:results/supplementary/supplementary_summary.json,g_geometry.core_frame_diversity.crystal_pocket_all_90_inputs.wilcoxon_per_protein_p
+r2_hsp_core,report_2.md,ok,0.24,0.24,the five sketches agree to within `0.14–0.24 Å` in both settings,json:results/supplementary/supplementary_summary.json,g_geometry.case_study_peer_rmsd.HSP90AA1_B_scale12.core_frame_union_range.1
+r2_aurka_peer,report_2.md,ok,1.2,1.2,"sketch-to-sketch disagreement `0.8–1.2 Å`, local pocket confidence `82–89`",csv:results/pocket_warning/heldout_risk_scores.csv,peer_pocket_rmsd_median@protein=AURKA&state=B|agg:max
+r2_errors,report_2.md,ok,133,133,(133 of which were true errors above 2.0 Å),csv:results/pocket_warning/heldout_risk_scores.csv,wrong_pocket@agg:sum
+sl_div,PRESENTATION_OUTLINE.md,ok,27,27,"core-frame metric incl. apo +27%, 13/15 proteins, $p = 0.007$",json:results/supplementary/supplementary_summary.json,g_geometry.core_frame_diversity.crystal_pocket_all_90_inputs.relative_increase_pct
+sl_pyl2_range,PRESENTATION_OUTLINE.md,ok,3.35,3.35,`PYL2_B` `3.13–3.35 Å`,csv:results/pocket_warning/heldout_risk_scores.csv,own_pocket_rmsd@protein=PYL2&state=B|agg:max
+sl_hsp_range,PRESENTATION_OUTLINE.md,ok,3.18,3.18,`HSP90AA1_B` `3.18–3.31 Å`,csv:results/pocket_warning/heldout_risk_scores.csv,own_pocket_rmsd@protein=HSP90AA1&state=B|agg:min
+sl_peer_max,PRESENTATION_OUTLINE.md,ok,0.57,0.57,`peer RMSD ≤ 0.57 Å`,csv:results/pocket_warning/heldout_risk_scores.csv,peer_pocket_rmsd_median@protein=PYL2&state=B|agg:max
+sl_iptm_lo,PRESENTATION_OUTLINE.md,ok,0.976,0.976,`ipTM 0.976–0.996`,csv:results/pocket_warning/heldout_risk_scores.csv,ligand_iptm@protein=PYL2&state=B|agg:min
+sl_aurka,PRESENTATION_OUTLINE.md,ok,10.1,10.1,`AURKA_B` is wrong by `9.2–10.1 Å`,csv:results/pocket_warning/heldout_risk_scores.csv,own_pocket_rmsd@protein=AURKA&state=B|agg:max
+pml_core,scripts/inspect_examples.pml,ok,0.20,0.20,rigid-core peer RMSD 0.14-0.20 A on the union predicted pocket (0.18-0.23 A on the crystal pocket mask),json:results/supplementary/supplementary_summary.json,g_geometry.case_study_peer_rmsd.HSP90AA1_B_scale15.core_frame_union_range.1
+cdk_jacc_lo,REPORT.md,ok,0.36,0.36,(pocket Jaccard `0.36–0.65`),csv:results/supplementary/h_pose_pathology.csv,pocket_jaccard_pred_vs_union_pocket@job=CDK2_A|agg:min
+cdk_jacc_hi,REPORT.md,ok,0.65,0.65,(pocket Jaccard `0.36–0.65`),csv:results/supplementary/h_pose_pathology.csv,pocket_jaccard_pred_vs_union_pocket@job=CDK2_A|agg:max

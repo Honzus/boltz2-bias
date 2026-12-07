@@ -1,0 +1,3 @@
+arm,processed_manifest_mtime,first_confidence_json_mtime,last_confidence_json_mtime,seconds_manifest_to_last_output,seconds_first_to_last_output,n_cif,n_confidence_json,n_inputs
+scale15,2026-12-06T16:25:34,2026-12-06T16:26:02,2026-12-06T16:33:46,492.0,464.0,225,225,45
+scale12,2026-12-06T16:34:01,2026-12-06T16:34:25,2026-12-06T16:42:01,480.0,456.0,225,225,45

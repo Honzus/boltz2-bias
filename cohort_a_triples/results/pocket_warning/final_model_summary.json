@@ -1,0 +1,31 @@
+{
+  "feature_cols": [
+    "confidence_score",
+    "ligand_iptm",
+    "local_pocket_plddt",
+    "peer_pocket_rmsd_median"
+  ],
+  "n_samples": 300,
+  "n_proteins": 15,
+  "n_errors": 133,
+  "positive_rate": 0.4433,
+  "intercept": -0.19896715425692282,
+  "standardized_coefficients": {
+    "confidence_score": -1.4747522824734822,
+    "ligand_iptm": -0.04911023746321659,
+    "local_pocket_plddt": 0.22210691969298663,
+    "peer_pocket_rmsd_median": 0.2397535933147334
+  },
+  "scaler_mean": {
+    "confidence_score": 0.9256080416838328,
+    "ligand_iptm": 0.9720782705148061,
+    "local_pocket_plddt": 92.33053375630604,
+    "peer_pocket_rmsd_median": 1.1550881963498638
+  },
+  "scaler_scale": {
+    "confidence_score": 0.0325373574093327,
+    "ligand_iptm": 0.028234563755655757,
+    "local_pocket_plddt": 4.180590113747216,
+    "peer_pocket_rmsd_median": 1.581437531810057
+  }
+}

@@ -1,0 +1,16 @@
+protein,superfamily
+AURKA,protein_kinase
+CDK2,protein_kinase
+CSNK2A1,protein_kinase
+EGFR,protein_kinase
+FGFR1,protein_kinase
+MAP4K4,protein_kinase
+MAPK14,protein_kinase
+MET,protein_kinase
+NTRK2,protein_kinase
+GRIA2,iGluR_ligand_binding_domain
+GRIN1,iGluR_ligand_binding_domain
+HSP90AA1,GHKL_ATPase
+PYL2,START_PYL_receptor
+REN,aspartic_protease
+TNKS2,PARP_catalytic

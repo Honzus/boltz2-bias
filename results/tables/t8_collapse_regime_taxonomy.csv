@@ -1,0 +1,61 @@
+arm,protein,superfamily,state,regime,n_accurate_of_5,rank0_rmsd_A,oracle_best_rmsd_A,rank0_nearer_holo,mean_confidence,mean_ligand_iptm,mean_pocket_plddt,median_peer_pocket_rmsd_A,median_peer_ligand_rmsd_A,n_posebusters_clashes_of_5,n_severe_clashes_of_5,min_interatomic_dist_A,max_vdw_overlap_A,mechanism_note
+scale12,AURKA,protein_kinase,A,Rank0_Accurate,4,0.894,0.63,A,0.9059,0.9838,88.19,0.994,1.237,2,0,2.28,0.063,Top-confidence draw within 2.0 A of own crystal
+scale12,AURKA,protein_kinase,B,Permissive_Collapse_0of5,0,9.651,9.222,A,0.8979,0.9829,84.98,1.026,1.193,0,0,2.7,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale12,CDK2,protein_kinase,A,Compressive_Collapse_0of5,0,2.265,2.265,B,0.8543,0.8549,83.54,0.558,4.047,4,0,2.056,0.226,0/5 accurate with PoseBusters steric clash (constricted wrong pocket)
+scale12,CDK2,protein_kinase,B,Rank0_Accurate,5,0.711,0.64,B,0.9548,0.9625,94.53,0.443,2.121,0,0,2.708,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,CSNK2A1,protein_kinase,A,Permissive_Collapse_0of5,0,2.322,2.089,B,0.9505,0.9885,92.94,0.656,0.751,0,0,2.429,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale12,CSNK2A1,protein_kinase,B,Rank0_Accurate,5,0.599,0.599,B,0.9435,0.9341,90.96,0.609,2.694,1,0,2.234,0.069,Top-confidence draw within 2.0 A of own crystal
+scale12,EGFR,protein_kinase,A,Permissive_Collapse_0of5,0,3.416,3.343,B,0.8914,0.9784,88.34,2.037,0.661,0,0,2.516,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale12,EGFR,protein_kinase,B,Rank0_Accurate,5,0.462,0.423,B,0.9083,0.971,92.59,1.428,1.15,0,0,2.86,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,FGFR1,protein_kinase,A,Rank0_Accurate,3,0.546,0.393,A,0.9393,0.9859,91.82,1.66,0.581,0,0,2.409,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,FGFR1,protein_kinase,B,Permissive_Collapse_0of5,0,3.008,2.595,A,0.9093,0.9175,92.46,0.443,4.218,0,0,2.382,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale12,GRIA2,iglu_lbd,A,Rank0_Accurate,5,0.316,0.316,A,0.9739,0.9879,97.22,0.231,0.802,0,0,2.551,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,GRIA2,iglu_lbd,B,Rank0_Accurate,5,0.962,0.533,B,0.9539,0.9674,93.0,0.409,0.725,1,0,2.274,0.006,Top-confidence draw within 2.0 A of own crystal
+scale12,GRIN1,iglu_lbd,A,Rank0_Accurate,5,0.227,0.217,A,0.9598,0.9914,98.13,0.213,0.252,0,0,2.475,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,GRIN1,iglu_lbd,B,Compressive_Collapse_0of5,0,2.63,2.33,A,0.9276,0.9526,91.98,0.347,2.449,5,5,1.368,1.178,0/5 accurate with PoseBusters steric clash (constricted wrong pocket)
+scale12,HSP90AA1,hsp90_atpase,A,Rank0_Accurate,5,0.361,0.238,A,0.9291,0.9794,97.36,1.03,0.848,0,0,2.749,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,HSP90AA1,hsp90_atpase,B,Permissive_Collapse_0of5,0,3.307,3.177,A,0.932,0.9947,97.56,0.469,0.251,0,0,2.539,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale12,MAP4K4,protein_kinase,A,Selection_Miss,1,2.432,0.959,B,0.8517,0.9912,84.89,3.35,0.655,0,0,2.752,0.0,Accurate mode sampled in pool (>=1/5) but missed by rank 0
+scale12,MAP4K4,protein_kinase,B,Selection_Miss,1,4.373,1.686,A,0.8582,0.9662,85.39,1.396,2.651,0,0,2.511,0.0,Accurate mode sampled in pool (>=1/5) but missed by rank 0
+scale12,MAPK14,protein_kinase,A,Selection_Miss,1,3.172,1.025,B,0.9317,0.9906,94.74,0.533,0.473,0,0,2.481,0.0,Accurate mode sampled in pool (>=1/5) but missed by rank 0
+scale12,MAPK14,protein_kinase,B,Rank0_Accurate,5,0.741,0.607,B,0.937,0.9939,95.22,0.531,0.393,0,0,2.637,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,MET,protein_kinase,A,Permissive_Collapse_0of5,0,4.61,3.739,B,0.8853,0.9839,89.46,3.058,0.969,0,0,2.398,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale12,MET,protein_kinase,B,Permissive_Collapse_0of5,0,2.274,2.274,B,0.8809,0.9557,85.4,6.75,4.339,0,0,2.468,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale12,NTRK2,protein_kinase,A,Rank0_Accurate,4,1.696,1.167,A,0.9445,0.9766,92.63,1.49,0.671,0,0,2.443,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,NTRK2,protein_kinase,B,Rank0_Accurate,5,1.598,1.568,B,0.9526,0.9903,94.82,0.84,0.528,0,0,2.528,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,PYL2,abscisic_receptor_start,A,Rank0_Accurate,5,0.535,0.535,A,0.9199,0.9488,93.11,0.544,0.746,1,0,2.224,0.078,Top-confidence draw within 2.0 A of own crystal
+scale12,PYL2,abscisic_receptor_start,B,Permissive_Collapse_0of5,0,3.133,3.133,A,0.9448,0.9825,94.11,0.357,0.668,0,0,2.769,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale12,REN,aspartic_protease,A,Rank0_Accurate,5,0.633,0.625,A,0.961,0.974,95.73,0.41,0.532,1,0,2.194,0.221,Top-confidence draw within 2.0 A of own crystal
+scale12,REN,aspartic_protease,B,Rank0_Accurate,5,1.329,0.466,A,0.9688,0.9846,94.01,0.274,0.328,0,0,2.706,0.0,Top-confidence draw within 2.0 A of own crystal
+scale12,TNKS2,parp_artd,A,Selection_Miss,3,2.021,1.964,B,0.938,0.9914,96.59,0.736,0.953,0,0,2.623,0.0,Accurate mode sampled in pool (>=1/5) but missed by rank 0
+scale12,TNKS2,parp_artd,B,Rank0_Accurate,5,0.375,0.313,B,0.9286,0.9882,92.25,0.57,1.032,0,0,2.815,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,AURKA,protein_kinase,A,Rank0_Accurate,5,0.907,0.639,A,0.9103,0.984,86.53,0.92,0.594,0,0,2.694,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,AURKA,protein_kinase,B,Permissive_Collapse_0of5,0,9.32,9.32,A,0.9062,0.9833,86.51,1.023,0.692,0,0,2.699,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale15,CDK2,protein_kinase,A,Compressive_Collapse_0of5,0,2.04,2.04,B,0.8604,0.8803,85.4,1.062,6.761,3,1,2.172,0.266,0/5 accurate with PoseBusters steric clash (constricted wrong pocket)
+scale15,CDK2,protein_kinase,B,Rank0_Accurate,5,0.634,0.634,B,0.9556,0.9614,94.72,0.342,2.065,0,0,2.723,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,CSNK2A1,protein_kinase,A,Permissive_Collapse_0of5,0,2.308,2.117,B,0.951,0.9882,93.89,0.351,0.487,0,0,2.532,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale15,CSNK2A1,protein_kinase,B,Rank0_Accurate,5,0.652,0.652,B,0.9446,0.9349,91.69,0.506,2.666,0,0,2.331,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,EGFR,protein_kinase,A,Compressive_Collapse_0of5,0,3.421,3.338,B,0.8942,0.9781,89.38,0.618,0.418,1,0,2.177,0.103,0/5 accurate with PoseBusters steric clash (constricted wrong pocket)
+scale15,EGFR,protein_kinase,B,Rank0_Accurate,5,0.544,0.38,B,0.9098,0.9723,92.77,1.293,0.905,0,0,2.907,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,FGFR1,protein_kinase,A,Selection_Miss,2,2.315,0.39,B,0.9407,0.9861,93.43,1.677,0.388,0,0,2.387,0.0,Accurate mode sampled in pool (>=1/5) but missed by rank 0
+scale15,FGFR1,protein_kinase,B,Permissive_Collapse_0of5,0,3.191,2.665,A,0.9137,0.9217,92.57,0.428,3.719,0,0,2.527,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale15,GRIA2,iglu_lbd,A,Rank0_Accurate,5,0.317,0.317,A,0.9741,0.9878,97.26,0.178,0.735,0,0,2.614,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,GRIA2,iglu_lbd,B,Rank0_Accurate,5,0.831,0.494,B,0.954,0.9663,93.15,0.289,0.434,0,0,2.322,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,GRIN1,iglu_lbd,A,Rank0_Accurate,5,0.197,0.197,A,0.9611,0.99,98.22,0.157,0.165,0,0,2.525,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,GRIN1,iglu_lbd,B,Compressive_Collapse_0of5,0,2.58,2.339,A,0.9269,0.9423,91.9,0.249,2.29,5,4,1.48,1.018,0/5 accurate with PoseBusters steric clash (constricted wrong pocket)
+scale15,HSP90AA1,hsp90_atpase,A,Rank0_Accurate,5,0.289,0.235,A,0.9305,0.9784,97.39,0.711,0.591,0,0,2.749,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,HSP90AA1,hsp90_atpase,B,Permissive_Collapse_0of5,0,3.284,3.198,A,0.9313,0.9947,97.61,0.454,0.294,0,0,2.574,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale15,MAP4K4,protein_kinase,A,Permissive_Collapse_0of5,0,2.238,2.174,B,0.8588,0.992,85.51,1.362,0.497,0,0,2.819,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale15,MAP4K4,protein_kinase,B,Selection_Miss,1,4.167,1.961,A,0.8604,0.9628,85.73,1.316,1.445,0,0,2.696,0.0,Accurate mode sampled in pool (>=1/5) but missed by rank 0
+scale15,MAPK14,protein_kinase,A,Selection_Miss,2,3.239,0.66,B,0.9313,0.9906,94.39,1.186,0.424,0,0,2.553,0.0,Accurate mode sampled in pool (>=1/5) but missed by rank 0
+scale15,MAPK14,protein_kinase,B,Rank0_Accurate,4,0.706,0.614,B,0.9372,0.9936,95.02,0.533,0.312,0,0,2.674,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,MET,protein_kinase,A,Permissive_Collapse_0of5,0,3.432,3.432,B,0.8882,0.9829,89.2,2.043,0.728,0,0,2.607,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale15,MET,protein_kinase,B,Selection_Miss,1,2.308,1.875,B,0.8969,0.9731,89.34,5.092,2.273,3,0,2.332,0.083,Accurate mode sampled in pool (>=1/5) but missed by rank 0
+scale15,NTRK2,protein_kinase,A,Rank0_Accurate,5,1.669,1.328,A,0.9462,0.975,93.83,0.672,0.425,0,0,2.502,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,NTRK2,protein_kinase,B,Rank0_Accurate,5,1.718,1.533,B,0.9525,0.9901,94.62,0.534,0.477,0,0,2.68,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,PYL2,abscisic_receptor_start,A,Rank0_Accurate,5,0.542,0.501,A,0.9216,0.9456,93.09,0.502,0.653,0,0,2.707,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,PYL2,abscisic_receptor_start,B,Permissive_Collapse_0of5,0,3.183,3.183,A,0.9455,0.98,94.23,0.34,0.601,0,0,2.762,0.0,0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)
+scale15,REN,aspartic_protease,A,Rank0_Accurate,5,0.607,0.607,A,0.9624,0.974,95.83,0.318,0.403,1,0,2.338,0.077,Top-confidence draw within 2.0 A of own crystal
+scale15,REN,aspartic_protease,B,Rank0_Accurate,5,0.758,0.467,B,0.9698,0.9847,93.87,0.245,0.146,0,0,2.76,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,TNKS2,parp_artd,A,Rank0_Accurate,5,1.989,1.944,B,0.9386,0.991,96.6,0.677,0.684,0,0,2.652,0.0,Top-confidence draw within 2.0 A of own crystal
+scale15,TNKS2,parp_artd,B,Rank0_Accurate,5,0.309,0.309,B,0.9284,0.9887,92.19,0.803,1.069,0,0,2.838,0.0,Top-confidence draw within 2.0 A of own crystal

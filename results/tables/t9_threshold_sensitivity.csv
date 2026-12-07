@@ -1,0 +1,13 @@
+threshold_A,arm,rank0_bound_accurate_of_30,oracle_bound_accurate_of_30,inputs_0of5_of_30,raw_draw_error_rate,n_0of5_at_2p0_with_best_below_2p5,n_0of5_at_2p0_total
+1.5,scale15,13,16,14,0.52,8,20
+1.5,scale12,14,17,13,0.52,8,20
+1.75,scale15,15,17,13,0.48,8,20
+1.75,scale12,16,19,11,0.48,8,20
+2.0,scale15,16,20,10,0.433,8,20
+2.0,scale12,16,20,10,0.453,8,20
+2.25,scale15,18,23,7,0.373,8,20
+2.25,scale12,17,21,9,0.4,8,20
+2.5,scale15,21,24,6,0.313,8,20
+2.5,scale12,21,24,6,0.313,8,20
+3.0,scale15,22,25,5,0.22,8,20
+3.0,scale12,22,25,5,0.233,8,20

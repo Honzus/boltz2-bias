@@ -1,0 +1,5 @@
+JobID|JobName|Partition|NodeList|Start|End|Elapsed|ExitCode|State|AllocTRES|MaxRSS|WorkDir
+329931|boltz_time_aurka|h200|h200-02|2026-12-06T16:18:36|2026-12-06T16:23:18|00:04:42|0:0|COMPLETED|billing=1,cpu=8,gres/gpu=1,mem=64G,node=1||/mnt/home_lustre/richtj28/ml-project2-2
+329931.batch|batch||h200-02|2026-12-06T16:18:36|2026-12-06T16:23:18|00:04:42|0:0|COMPLETED|cpu=8,gres/gpu=1,mem=64G,node=1|16362524K|
+329935|boltz_450_arms|h200|h200-02|2026-12-06T16:25:25|2026-12-06T16:42:09|00:16:44|0:0|COMPLETED|billing=1,cpu=8,gres/gpu=1,mem=64G,node=1||/mnt/home_lustre/richtj28/ml-project2-2
+329935.batch|batch||h200-02|2026-12-06T16:25:25|2026-12-06T16:42:09|00:16:44|0:0|COMPLETED|cpu=8,gres/gpu=1,mem=64G,node=1|11021212K|

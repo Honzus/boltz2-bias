@@ -23,6 +23,7 @@ Unified, reproducible study combining:
 | `results/provenance_manifest.json` | SHA-256 checksums and row counts of all 29 upstream CSVs from `ml-project2-2` and `ml-project2` |
 | `results/tables/t1..t10.csv` | All 10 study tables (+ `bound300_oof_predictions.csv`) |
 | `results/figures/fig1..fig6.{svg,png}` | All 6 publication figures |
+| `cohort_a_triples/` | Packaged Cohort A (`ml-project2-2`) code, reports, audit, crystal structures, inputs/MSAs, trained `pocket_warning_model.joblib`, and scored results (399 MB raw `runs/` & binary `.pse` sessions excluded) |
 
 ## What the data support (short version)
 - Boltz-2 at default settings places both ligands nearer their own crystal in 3/15 proteins (rank 0) and 4–5/15 under a crystal oracle, although 44/45 reference structures pre-date its training cutoff.

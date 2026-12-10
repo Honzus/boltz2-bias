@@ -149,6 +149,7 @@ def step_figures(paths: StudyPaths, tables: Tables) -> None:
     csv_from_earlier_step(paths, "t7_selective_prediction_lopo_lofo.csv", "evaluate")
     csv_from_earlier_step(paths, "t8_collapse_regime_taxonomy.csv", "evaluate")
     csv_from_earlier_step(paths, OOF_PREDICTIONS_CSV, "evaluate")
+    csv_from_earlier_step(paths, "t1_benchmark_grounding_and_controls.csv", "tables")
     csv_from_earlier_step(paths, "t2_matched_triple_master_and_sde.csv", "tables")
     for svg_path, png_path in generate_all_figures(paths):
         if png_path is None:

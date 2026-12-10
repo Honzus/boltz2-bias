@@ -1,13 +1,17 @@
-"""Single deterministic entrypoint rebuilding all provenance manifests, tables (t1-t10), and figures.
+"""Single deterministic entrypoint rebuilding all tables (t1-t10) and figures from the inputs in data/.
 
-Usage:
-    PYTHONPATH=/home/richtj28/ml-project-combined/src \\
-        /home/richtj28/boltz-env/bin/python /home/richtj28/ml-project-combined/scripts/run_all.py
+Usage (from the repository root):
+    make all
+which runs
+    PYTHONPATH=src python scripts/run_all.py
 """
 
 from __future__ import annotations
 
-from combined_study.config import StudyPaths, write_provenance_manifest
+import sys
+
+from combined_study.checksums import DATA_MANIFEST, compare_with_manifest, input_files
+from combined_study.config import StudyPaths
 from combined_study.figures import generate_all_figures
 from combined_study.harmonize import (
     build_t1_benchmark_grounding,
@@ -22,13 +26,19 @@ from combined_study.selective_uq import build_robustness_tables, run_selective_u
 
 def main() -> None:
     paths = StudyPaths.resolve()
-    print(f"[1/5] Writing upstream provenance manifest from:\n  Cohort A: {paths.triples_root}\n  Cohort B: {paths.ensemble_root}")
-    manifest = write_provenance_manifest(paths)
-    print(f"      Verified {manifest['n_upstream_files']} upstream CSV files.")
+    root = paths.combined_root
+    print(f"[1/5] Checking the input files in data/ against {DATA_MANIFEST}...")
+    files = input_files(root)
+    differs, missing, unlisted = compare_with_manifest(root / DATA_MANIFEST, root, files)
+    if differs or missing:
+        sys.exit(f"Input files differ from {DATA_MANIFEST}; run `make check-inputs` for the list.")
+    print(f"      Verified {len(files) - len(unlisted)} input files.")
+    paths.tables_dir.mkdir(parents=True, exist_ok=True)
+    paths.figures_dir.mkdir(parents=True, exist_ok=True)
 
     print("[2/5] Running zero-leakage physical clash & ligand dispersion extractor on 300 bound CIFs...")
     phys_df = extract_bound_physics_features(
-        runs_root=paths.triples_root / "runs",
+        predictions_root=paths.cohort_a_predictions_dir,
         arms=("scale15", "scale12"),
         output_csv=paths.tables_dir / "t6_bound300_physics_features.csv",
     )

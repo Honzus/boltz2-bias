@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import ast
-import json
 import unittest
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from combined_study.checksums import DATA_MANIFEST, compare_with_manifest, input_files, read_manifest
 from combined_study.config import StudyPaths
 from combined_study.physics_audit import compute_steric_metrics, kabsch_aligned_rmsd
 
@@ -70,9 +70,9 @@ class TestCombinedStudy(unittest.TestCase):
         self.assertEqual(res["severe_clash_flag"], 1)
 
     def test_upstream_triples_feature_parity(self) -> None:
-        """All 300 rows of t6 must match ml-project2-2/results/features_bound.csv to < 1e-7."""
+        """All 300 rows of t6 must match data/cohort_a/features_bound.csv (from ml-project2-2) to < 1e-7."""
         t6 = pd.read_csv(self.paths.tables_dir / "t6_bound300_physics_features.csv")
-        ref = pd.read_csv(self.paths.triples_root / "results/features_bound.csv")
+        ref = pd.read_csv(self.paths.cohort_a_dir / "features_bound.csv")
         self.assertEqual(len(t6), 300)
         self.assertEqual(int(t6["flag_incomplete_features"].sum()), 0)
 
@@ -134,11 +134,14 @@ class TestCombinedStudy(unittest.TestCase):
         self.assertEqual(int(t9["n_0of5_at_2p0_with_best_below_2p5"].iloc[0]), 8)
 
     def test_deliverables_complete(self) -> None:
-        """Check provenance manifest, all 8 tables, and all 12 figure files exist and are non-empty."""
-        manifest_path = self.paths.results_dir / "provenance_manifest.json"
+        """Check the inputs against data/MANIFEST.sha256, and that all 10 tables and 12 figure files exist and are non-empty."""
+        root = self.paths.combined_root
+        manifest_path = root / DATA_MANIFEST
         self.assertTrue(manifest_path.is_file())
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(manifest["n_upstream_files"], 28)
+        self.assertGreaterEqual(len(read_manifest(manifest_path)), 629)  # 600 prediction files + 29 tables
+        differs, missing, _unlisted = compare_with_manifest(manifest_path, root, input_files(root))
+        self.assertEqual(differs, [], "Input files differ from data/MANIFEST.sha256")
+        self.assertEqual(missing, [], "Input files listed in data/MANIFEST.sha256 are missing")
 
         expected_tables = [
             "t1_benchmark_grounding_and_controls.csv",

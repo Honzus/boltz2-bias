@@ -33,8 +33,8 @@ def _build_lr_pipeline() -> Pipeline:
 
 def load_bound_with_labels(physics_df: pd.DataFrame, paths: StudyPaths) -> pd.DataFrame:
     """Join zero-leakage bound features with crystal evaluation scores strictly for evaluation."""
-    s15 = pd.read_csv(paths.require(paths.triples_root / "scores_scale15.csv", "scores_scale15.csv"))
-    s12 = pd.read_csv(paths.require(paths.triples_root / "scores_scale12.csv", "scores_scale12.csv"))
+    s15 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale15.csv", "scores_scale15.csv"))
+    s12 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale12.csv", "scores_scale12.csv"))
     scores = pd.concat([s15, s12], ignore_index=True)
     scores_b = scores[scores["state"].isin(["A", "B"])].copy()
 

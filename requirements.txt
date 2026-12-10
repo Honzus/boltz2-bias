@@ -1,0 +1,9 @@
+# Python 3.12. Everything needed to rebuild the tables and figures and to run the tests.
+# The PNG copies of the figures additionally need the system tool rsvg-convert
+# (package librsvg2-bin on Debian/Ubuntu, librsvg2-tools on Fedora/RHEL, librsvg via Homebrew);
+# it is not a Python package and cannot be installed with pip.
+gemmi==0.6.5
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.6.1
+scipy==1.13.1

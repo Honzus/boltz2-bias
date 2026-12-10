@@ -327,8 +327,13 @@ def compute_group_peer_metrics(
     return pocket_medians, ligand_medians, len(union_pocket)
 
 
+# Where the predictions sit inside one upstream Boltz run directory. The `model_file` column
+# keeps this upstream-relative form, which is also how the upstream score tables name each model.
+UPSTREAM_PREDICTIONS_SUBDIR = "boltz_results_inputs/predictions"
+
+
 def extract_bound_physics_features(
-    runs_root: Path,
+    predictions_root: Path,
     arms: Sequence[str] = ("scale15", "scale12"),
     output_csv: Path | None = None,
 ) -> pd.DataFrame:
@@ -336,7 +341,7 @@ def extract_bound_physics_features(
     rows: List[Dict[str, object]] = []
 
     for arm in arms:
-        pred_root = runs_root / arm / "boltz_results_inputs" / "predictions"
+        pred_root = predictions_root / arm
         if not pred_root.is_dir():
             raise FileNotFoundError(f"Prediction directory not found: {pred_root}")
 
@@ -366,7 +371,7 @@ def extract_bound_physics_features(
                 parsed_group.append(parse_predicted_cif(cif_path))
                 conf_group.append(read_confidence_json(cif_path))
                 ranks.append(rank)
-                rel_paths.append(str(cif_path.relative_to(runs_root / arm)))
+                rel_paths.append(f"{UPSTREAM_PREDICTIONS_SUBDIR}/{job}/{cif_path.name}")
 
             pkt_peer_meds, lig_peer_meds, n_union = compute_group_peer_metrics(parsed_group)
 

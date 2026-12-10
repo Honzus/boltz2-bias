@@ -67,7 +67,7 @@ def save_fig(paths: StudyPaths, name: str, svg_body: str, dpi: int = 240) -> Tup
 
 def make_fig1(paths: StudyPaths) -> Tuple[Path, Path]:
     """Figure 1: Two-Scale Study Funnel & The Granularity Paradox (Local Sensitivity vs Mode Switching)."""
-    ens = paths.ensemble_root / "reports" / "tables"
+    ens = paths.cohort_b_tables_dir
     s3_r = pd.read_csv(ens / "stage3_q2_per_residue.csv")
     s3_r = s3_r[(s3_r["atoms"] == "all") & (s3_r["variant"] == "ident_matched") & (s3_r["tier"] == "primary")].sort_values("prho_pred", ascending=True)
     t2 = pd.read_csv(paths.tables_dir / "t2_matched_triple_master_and_sde.csv")
@@ -306,7 +306,7 @@ def make_fig2(paths: StudyPaths) -> Tuple[Path, Path]:
 
 def make_fig3(paths: StudyPaths) -> Tuple[Path, Path]:
     """Figure 3: Causal Trunk Localization (Holo-Prior Quenching, +NAD Pose vs Loop Freeze, MSA & Oracle Wall)."""
-    ens = paths.ensemble_root / "reports" / "tables"
+    ens = paths.cohort_b_tables_dir
     p2b = pd.read_csv(ens / "stage4_phase2b_q1.csv")
     p2b_pri = p2b[p2b["tier"] == "primary"].sort_values("apo_ensemble_to_xtal_pc1_z", ascending=True)
     p2a = pd.read_csv(ens / "stage4_phase2_arms.csv")
@@ -417,7 +417,7 @@ def make_fig3(paths: StudyPaths) -> Tuple[Path, Path]:
 
 def make_fig4(paths: StudyPaths) -> Tuple[Path, Path]:
     """Figure 4: Cross-Target Decoys (Head-vs-Coordinate Split) & Clash-vs-Ejection Physics Duality."""
-    ens = paths.ensemble_root / "reports" / "tables"
+    ens = paths.cohort_b_tables_dir
     dec = pd.read_csv(ens / "stage4_phase3_decoys.csv")
     gate = pd.read_csv(ens / "stage4_mitigation_m1_gate_sweep.csv")
     gate_p4 = gate[gate["scope"] == "primary_4"].sort_values("threshold")
@@ -630,7 +630,7 @@ def make_fig5(paths: StudyPaths) -> Tuple[Path, Path]:
 def make_fig6(paths: StudyPaths) -> Tuple[Path, Path]:
     """Figure 6: The Three-Regime Generative Uncertainty Phase Diagram."""
     oof = pd.read_csv(paths.tables_dir / "bound300_oof_predictions.csv")
-    ens = paths.ensemble_root / "reports" / "tables"
+    ens = paths.cohort_b_tables_dir
     stab = pd.read_csv(ens / "stage4_mitigation_m1_stability.csv").set_index("target")
     pparg_floor = float(stab.loc["PPARG", "holo_self_floor"])
 

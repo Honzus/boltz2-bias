@@ -1,19 +1,15 @@
-"""Path resolution, target mappings, and SHA-256 provenance verification for ml-project-combined.
+"""Paths and protein registries for ml-project-combined.
 
-All upstream paths from ml-project2-2 (matched-triple diffusion benchmark) and
-ml-project2 (population-scale PDB benchmark & Stage 4 causal/counterfactual diagnostics)
-are read strictly read-only.
+Every path is relative to the repository. Inputs are read from data/ (a copy of the files this
+study needs from the two upstream repositories; see data/cohort_a/SOURCE.md and
+data/cohort_b/SOURCE.md) and outputs are written to results/.
 """
 
 from __future__ import annotations
 
-import hashlib
-import json
-import os
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, Tuple
 
 
 SUPERFAMILY_MAP: Dict[str, str] = {
@@ -51,62 +47,31 @@ MECHANISTIC_EXEMPLARS: Tuple[str, ...] = (
     "PPARG",
 )
 
-UPSTREAM_TRIPLES_FILES: Tuple[str, ...] = (
-    "cases.csv",
-    "reference_origins.csv",
-    "scores_scale15.csv",
-    "scores_scale12.csv",
-    "results/features_bound.csv",
-    "results/pocket_warning/heldout_risk_scores.csv",
-    "results/benchmark/master_comparison_table.csv",
-)
-
-UPSTREAM_ENSEMBLE_FILES: Tuple[str, ...] = (
-    "reports/tables/stage1_verdicts.csv",
-    "reports/tables/stage2_primary.csv",
-    "reports/tables/stage3_q1_apo_tier.csv",
-    "reports/tables/stage3_q2_verdicts.csv",
-    "reports/tables/stage3_q2_per_residue.csv",
-    "reports/tables/stage3_q2_per_tier.csv",
-    "reports/tables/stage3_specificity.csv",
-    "reports/tables/stage4_audit_per_tier.csv",
-    "reports/tables/stage4_audit_per_target.csv",
-    "reports/tables/stage4_hygiene_pr_pass.csv",
-    "reports/tables/stage4_backbone_sidechain.csv",
-    "reports/tables/stage4_subspace_pca.csv",
-    "reports/tables/stage4_calibration_targets.csv",
-    "reports/tables/stage4_phase2_arms.csv",
-    "reports/tables/stage4_phase2b_q1.csv",
-    "reports/tables/stage4_phase3_push.csv",
-    "reports/tables/stage4_phase3_null.csv",
-    "reports/tables/stage4_phase3_decoys.csv",
-    "reports/tables/stage4_mitigation_m1_gate_sweep.csv",
-    "reports/tables/stage4_mitigation_m1_stability.csv",
-    "reports/tables/stage4_mitigation_m2_selection.csv",
-    "reports/tables/stage4_mitigation_m3_multimsa.csv",
-)
-
 
 @dataclass(frozen=True)
 class StudyPaths:
-    """Resolved filesystem paths for the combined study and read-only upstream repos."""
+    """Filesystem paths of the study: inputs under data/, outputs under results/."""
 
     combined_root: Path
-    triples_root: Path
-    ensemble_root: Path
 
     @classmethod
     def resolve(cls) -> "StudyPaths":
-        combined_root = Path(__file__).resolve().parents[2]
-        triples_env = os.environ.get("ML_PROJ2_TRIPLES")
-        ensemble_env = os.environ.get("ML_PROJ2_ENSEMBLE")
-        triples_root = Path(triples_env).resolve() if triples_env else (combined_root.parent / "ml-project2-2").resolve()
-        ensemble_root = Path(ensemble_env).resolve() if ensemble_env else (combined_root.parent / "ml-project2").resolve()
-        return cls(
-            combined_root=combined_root,
-            triples_root=triples_root,
-            ensemble_root=ensemble_root,
-        )
+        return cls(combined_root=Path(__file__).resolve().parents[2])
+
+    @property
+    def cohort_a_dir(self) -> Path:
+        """Cohort A inputs: tables copied from ml-project2-2."""
+        return self.combined_root / "data" / "cohort_a"
+
+    @property
+    def cohort_a_predictions_dir(self) -> Path:
+        """Cohort A Boltz-2 predictions: <arm>/<PROTEIN>_<A|B>/*.cif and confidence_*.json."""
+        return self.cohort_a_dir / "predictions"
+
+    @property
+    def cohort_b_tables_dir(self) -> Path:
+        """Cohort B inputs: stage*.csv tables copied from ml-project2."""
+        return self.combined_root / "data" / "cohort_b" / "tables"
 
     @property
     def results_dir(self) -> Path:
@@ -120,60 +85,10 @@ class StudyPaths:
     def figures_dir(self) -> Path:
         return self.results_dir / "figures"
 
-    def require(self, path: Path, label: str = "upstream file") -> Path:
+    def require(self, path: Path, label: str = "input file") -> Path:
         if not path.exists():
             raise FileNotFoundError(
                 f"Required {label} not found: {path}. "
-                f"Set ML_PROJ2_TRIPLES / ML_PROJ2_ENSEMBLE if upstream repos moved."
+                f"The inputs are part of this repository (data/); run `make check-inputs`."
             )
         return path
-
-
-def sha256_file(path: Path) -> str:
-    """Compute SHA-256 hex digest of a file."""
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def count_csv_data_rows(path: Path) -> int:
-    """Count non-header lines in a CSV file."""
-    with path.open("r", encoding="utf-8", errors="replace") as fh:
-        n_lines = sum(1 for _ in fh)
-    return max(0, n_lines - 1)
-
-
-def write_provenance_manifest(paths: StudyPaths) -> Dict[str, object]:
-    """Audit and write SHA-256 hashes and row counts for all upstream source CSVs."""
-    paths.results_dir.mkdir(parents=True, exist_ok=True)
-    paths.tables_dir.mkdir(parents=True, exist_ok=True)
-    paths.figures_dir.mkdir(parents=True, exist_ok=True)
-
-    records: List[Dict[str, object]] = []
-    for source_tag, root, rel_list in (
-        ("ml-project2-2", paths.triples_root, UPSTREAM_TRIPLES_FILES),
-        ("ml-project2", paths.ensemble_root, UPSTREAM_ENSEMBLE_FILES),
-    ):
-        for rel in rel_list:
-            full_path = paths.require(root / rel, label=f"{source_tag}:{rel}")
-            records.append({
-                "source_repo": source_tag,
-                "relative_path": rel,
-                "sha256": sha256_file(full_path),
-                "bytes": full_path.stat().st_size,
-                "data_rows": count_csv_data_rows(full_path),
-            })
-
-    manifest = {
-        "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "combined_root": str(paths.combined_root),
-        "triples_root": str(paths.triples_root),
-        "ensemble_root": str(paths.ensemble_root),
-        "n_upstream_files": len(records),
-        "files": records,
-    }
-    out_path = paths.results_dir / "provenance_manifest.json"
-    out_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    return manifest

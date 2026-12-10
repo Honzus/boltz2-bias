@@ -21,7 +21,7 @@ from combined_study.config import BRIDGE_TARGETS, MECHANISTIC_EXEMPLARS, StudyPa
 
 def build_t1_benchmark_grounding(paths: StudyPaths) -> pd.DataFrame:
     """Table 1: Tier-level PDB noise-floor grounding, Stage 2 intrinsic baseline, Stage 3 & 4 W0."""
-    ens = paths.ensemble_root / "reports" / "tables"
+    ens = paths.cohort_b_tables_dir
     s1 = pd.read_csv(paths.require(ens / "stage1_verdicts.csv"))
     s2 = pd.read_csv(paths.require(ens / "stage2_primary.csv"))
     s3_v = pd.read_csv(paths.require(ens / "stage3_q2_verdicts.csv"))
@@ -100,9 +100,9 @@ def build_t2_matched_triple_master(
     oof_df: pd.DataFrame,
 ) -> pd.DataFrame:
     """Table 2: Cohort A master selector/oracle comparison augmented with SDE spread & clash parity."""
-    master = pd.read_csv(paths.require(paths.triples_root / "results/benchmark/master_comparison_table.csv"))
-    s15 = pd.read_csv(paths.require(paths.triples_root / "scores_scale15.csv"))
-    s12 = pd.read_csv(paths.require(paths.triples_root / "scores_scale12.csv"))
+    master = pd.read_csv(paths.require(paths.cohort_a_dir / "master_comparison_table.csv"))
+    s15 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale15.csv"))
+    s12 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale12.csv"))
     all_scores = pd.concat([s15, s12], ignore_index=True)
 
     # Compute per-arm intra-ensemble pocket diversity (mean peer_pocket_rmsd_median across 15 proteins)
@@ -153,7 +153,7 @@ def build_t3_bridge_targets(
     oof_df: pd.DataFrame,
 ) -> pd.DataFrame:
     """Table 3: Reconciliation of the 4 shared bridge targets + 5 Cohort B mechanistic exemplars."""
-    ens = paths.ensemble_root / "reports" / "tables"
+    ens = paths.cohort_b_tables_dir
     s1 = pd.read_csv(paths.require(ens / "stage1_verdicts.csv")).set_index("target")
     s3_v = pd.read_csv(paths.require(ens / "stage3_q2_verdicts.csv"))
     s3_v = s3_v[s3_v["atoms"] == "all"].set_index("target")
@@ -166,9 +166,9 @@ def build_t3_bridge_targets(
     s4_dec = pd.read_csv(paths.require(ens / "stage4_phase3_decoys.csv")).set_index("target")
 
     # Cohort A summaries per protein
-    s15 = pd.read_csv(paths.require(paths.triples_root / "scores_scale15.csv"))
-    s12 = pd.read_csv(paths.require(paths.triples_root / "scores_scale12.csv"))
-    cases = pd.read_csv(paths.require(paths.triples_root / "cases.csv")).set_index("case")
+    s15 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale15.csv"))
+    s12 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale12.csv"))
+    cases = pd.read_csv(paths.require(paths.cohort_a_dir / "cases.csv")).set_index("case")
 
     def _cohort_a_summary(prot: str) -> Dict[str, object]:
         c = cases.loc[prot]
@@ -260,7 +260,7 @@ def build_t4_causal_localization(
     t2_df: pd.DataFrame,
 ) -> pd.DataFrame:
     """Table 4: Architectural localization across Reverse-SDE sampler and Pairformer trunk levers."""
-    ens = paths.ensemble_root / "reports" / "tables"
+    ens = paths.cohort_b_tables_dir
     p2 = pd.read_csv(paths.require(ens / "stage4_phase2_arms.csv"))
     p2b = pd.read_csv(paths.require(ens / "stage4_phase2b_q1.csv"))
     m2 = pd.read_csv(paths.require(ens / "stage4_mitigation_m2_selection.csv"))
@@ -379,7 +379,7 @@ def build_t5_counterfactuals_and_physics(
     oof_df: pd.DataFrame,
 ) -> pd.DataFrame:
     """Table 5: Synthetic counterfactuals (559 complexes) + Clash-vs-Ejection Physics Duality."""
-    ens = paths.ensemble_root / "reports" / "tables"
+    ens = paths.cohort_b_tables_dir
     push = pd.read_csv(paths.require(ens / "stage4_phase3_push.csv"))
     null = pd.read_csv(paths.require(ens / "stage4_phase3_null.csv"))
     dec = pd.read_csv(paths.require(ens / "stage4_phase3_decoys.csv"))

@@ -1,5 +1,5 @@
-# Numbers quoted in README.md, docs/GLOSSARY.md and REPORT.md, and numbers typed by hand into the
-# code, each tied to the table it comes from.
+# Numbers quoted in README.md, docs/GLOSSARY.md, docs/PIPELINE.md and REPORT.md, and numbers typed
+# by hand into the code, each tied to the table it comes from.
 # Checked by:  make verify   (= python -m combined_study.check_report_claims, after the unit tests)
 #
 # A claim says: "this piece of text (snippet) stands in this file (doc), and the number in it
@@ -60,13 +60,21 @@
 #   - the noise-floor correlation rho = 0.55 of the flexibility baseline;
 #   - the median resolution 2.10 A, the selection limits >= 20 and >= 10 C-alpha atoms, and the
 #     pairwise sequence identity < 22% of Cohort A;
-#   - "89-91% of pocket RMSD error is C-alpha backbone". REPORT.md names
-#     stage4_backbone_sidechain.csv as its source. That file is in data/cohort_b/tables/, but it
-#     has no such column and the percentage could not be derived from it here. Open point for the
-#     authors: cite the upstream report instead, or give the derivation;
-#   - the coefficient beta = -1.48 of confidence_score in the 4-feature model. No coefficients are
-#     saved. Fitting build_logistic_regression() of warning_evaluation.py on all 300 rows with
-#     ML4_FEATURES gives -1.47. Open point for the authors;
+#   - the ratio 0.89-0.91 of C-alpha displacement to heavy-atom displacement, with its residue
+#     counts 56 and 57 (REPORT.md sections 2 and 7). It is quoted from the upstream Cohort B study:
+#     reports/stage4_failure_report.md, section 2, prints "89-91%"; the values are the column
+#     med_ca_share_holo_xtal of reports/tables/stage4_residue_failure_summary.csv (0.909 for the 56
+#     primary-tier residues of class caught_mover, 0.890 for the 57 of class missed_mover). That
+#     table is not among the files under data/, so the ratio cannot be recomputed here.
+#     stage4_backbone_sidechain.csv, which REPORT.md named as the source before, has no such
+#     column. The upstream sentence says 58 residues for the second class; its table says 57, and
+#     REPORT.md follows the table. Both upstream files were read on 2026-12-10 and were not
+#     committed in the upstream repository at that time;
+#   - the coefficient beta = -1.47 of confidence_score in the 4-feature model (REPORT.md section 6).
+#     No table stores the coefficients, so it cannot be a claim. To reproduce it: fit
+#     build_logistic_regression() of warning_evaluation.py on all 300 rows of
+#     bound300_oof_predictions.csv with the columns ML4_FEATURES and the label wrong_pocket; the
+#     coefficient of confidence_score is -1.4748. (REPORT.md said -1.48 before.);
 #   - the DOT1L S/F interval 3.7-14.5 from before the upstream re-run (section 7);
 #   - run settings: 200 sampling steps, 3 recycles, 256-sequence MSAs, Boltz 2.2.1, gamma_0 = 0.8,
 #     noise_scale = 1.003.
@@ -1006,6 +1014,16 @@ claims:
 - {id: s6_iptm_spearman, doc: REPORT.md, snippet: '(`+0.093`), lowest raw Top-1 regret (`0.339 Å`), and best `scale12` bound accuracy (**18/30**, median `1.084 Å`)', source: t7, key: 'within_input_mean_spearman@score_col=risk_neg_iptm', format: "+.3f", expect: "+0.093"}
 - {id: s6_iptm_regret, doc: REPORT.md, snippet: '(`+0.093`), lowest raw Top-1 regret (`0.339 Å`), and best `scale12` bound accuracy (**18/30**, median `1.084 Å`)', source: t7, key: 'within_input_top1_regret_A@score_col=risk_neg_iptm', format: ".3f", expect: "0.339"}
 - {id: s6_iptm_scale12_median, doc: REPORT.md, snippet: '(`+0.093`), lowest raw Top-1 regret (`0.339 Å`), and best `scale12` bound accuracy (**18/30**, median `1.084 Å`)', source: t7, key: 'scale12_med_rmsd_A@score_col=risk_neg_iptm', format: ".3f", expect: "1.084"}
+# The note under Figure 5. "The six scores shown" are the rows of t7 that figures.py plots in panel B
+# (FIG5_SCATTER_POINTS). Exactly two rows of t7 have a lower top-1 regret than ligand_iptm (0.3386), and they are
+# the two rows the note names; so ligand_iptm is the lowest of the rows that are shown.
+- {id: s6_fig5_note_iptm_regret, doc: REPORT.md, snippet: 'of these, `ligand_iptm` has the lowest Top-1 regret (`0.339 Å`), and it has the most accurate picks at `scale12` of all scores (`18/30`)', source: t7, key: 'within_input_top1_regret_A@score_col=risk_neg_iptm', format: ".3f", expect: "0.339"}
+- {id: s6_fig5_note_iptm_scale12, doc: REPORT.md, snippet: 'of these, `ligand_iptm` has the lowest Top-1 regret (`0.339 Å`), and it has the most accurate picks at `scale12` of all scores (`18/30`)', source: t7, key: 'scale12_bound_acc_of_30@score_col=risk_neg_iptm', format: int, expect: "18"}
+- {id: s6_fig5_note_iptm_scale12_is_best, doc: REPORT.md, snippet: 'of these, `ligand_iptm` has the lowest Top-1 regret (`0.339 Å`), and it has the most accurate picks at `scale12` of all scores (`18/30`)', source: t7, key: 'scale12_bound_acc_of_30@agg:max', format: int, expect: "18"}
+- {id: s6_fig5_note_bound_inputs, doc: REPORT.md, snippet: 'of these, `ligand_iptm` has the lowest Top-1 regret (`0.339 Å`), and it has the most accurate picks at `scale12` of all scores (`18/30`)', source: t8, key: 'regime@arm=scale12|agg:count', format: int, expect: "30"}
+- {id: s6_fig5_note_ml6_regret, doc: REPORT.md, snippet: 'have a lower Top-1 regret in `t7`: `ML6` under LOPO (`0.264 Å`) and the peer pocket RMSD (`0.279 Å`)', source: t7, key: 'within_input_top1_regret_A@score_col=risk_ml6_phys_pose_lopo', format: ".3f", expect: "0.264"}
+- {id: s6_fig5_note_peer_regret, doc: REPORT.md, snippet: 'have a lower Top-1 regret in `t7`: `ML6` under LOPO (`0.264 Å`) and the peer pocket RMSD (`0.279 Å`)', source: t7, key: 'within_input_top1_regret_A@score_col=risk_peer_rmsd', format: ".3f", expect: "0.279"}
+- {id: s6_fig5_note_two_lower, doc: REPORT.md, snippet: 'have a lower Top-1 regret in `t7`: `ML6` under LOPO (`0.264 Å`) and the peer pocket RMSD (`0.279 Å`)', source: t7, key: 'score_col@within_input_top1_regret_A<0.3386|agg:count', format: int, expect: "2", check_in_snippet: false}
 
 # ---- the descriptive categories (t8) ----
 - {id: s6_pparg_self_floor, doc: REPORT.md, snippet: 'rule flags `PPARG` (`3.05 Å`; the other 10 panel targets are at `0.16–1.13 Å`). The rule has one positive among 11 targets', source: stage4_mitigation_m1_stability, key: 'holo_self_floor@target=PPARG', format: ".2f", expect: "3.05"}
@@ -1261,3 +1279,22 @@ claims:
 - {id: tab_t5_severe_cdk2, doc: combined_study/cross_study_tables.py, snippet: 'occur in 2 inputs (GRIN1_B: 9 draws, CDK2_A: 1 draw); threshold chosen in-sample; all are pocket errors', source: oof, key: 'severe_clash_flag@protein=CDK2&state=A|agg:sum', format: int, expect: "1", before: 'CDK2_A: '}
 # "all are pocket errors": every sample with a severe clash is wrong, so the share of wrong ones is 1.
 - {id: tab_t5_severe_all_wrong, doc: combined_study/cross_study_tables.py, snippet: 'occur in 2 inputs (GRIN1_B: 9 draws, CDK2_A: 1 draw); threshold chosen in-sample; all are pocket errors', source: oof, key: 'wrong_pocket@severe_clash_flag=1|agg:mean', format: ".3f", expect: "1.000", check_in_snippet: false}
+
+# ==================================================================================================
+# docs/PIPELINE.md: the notes on how to read fig5 and fig6, and on the column oracle_ceiling of t4
+# ==================================================================================================
+- {id: pipeline_fig5_iptm_regret, doc: docs/PIPELINE.md, snippet: 'Of these, `ligand_iptm` has the lowest top-1 regret (0.339 Å). It also has the most accurate picks at `step_scale` 1.2 of all 12 rows of `t7` (18 of 30).', source: t7, key: 'within_input_top1_regret_A@score_col=risk_neg_iptm', format: ".3f", expect: "0.339"}
+- {id: pipeline_fig5_t7_rows, doc: docs/PIPELINE.md, snippet: 'Of these, `ligand_iptm` has the lowest top-1 regret (0.339 Å). It also has the most accurate picks at `step_scale` 1.2 of all 12 rows of `t7` (18 of 30).', source: t7, key: 'score_col@agg:count', format: int, expect: "12"}
+- {id: pipeline_fig5_iptm_scale12, doc: docs/PIPELINE.md, snippet: 'Of these, `ligand_iptm` has the lowest top-1 regret (0.339 Å). It also has the most accurate picks at `step_scale` 1.2 of all 12 rows of `t7` (18 of 30).', source: t7, key: 'scale12_bound_acc_of_30@score_col=risk_neg_iptm', format: int, expect: "18"}
+- {id: pipeline_fig5_iptm_scale12_is_best, doc: docs/PIPELINE.md, snippet: 'Of these, `ligand_iptm` has the lowest top-1 regret (0.339 Å). It also has the most accurate picks at `step_scale` 1.2 of all 12 rows of `t7` (18 of 30).', source: t7, key: 'scale12_bound_acc_of_30@agg:max', format: int, expect: "18"}
+- {id: pipeline_fig5_bound_inputs, doc: docs/PIPELINE.md, snippet: 'Of these, `ligand_iptm` has the lowest top-1 regret (0.339 Å). It also has the most accurate picks at `step_scale` 1.2 of all 12 rows of `t7` (18 of 30).', source: t8, key: 'regime@arm=scale12|agg:count', format: int, expect: "30"}
+- {id: pipeline_fig5_ml6_regret, doc: docs/PIPELINE.md, snippet: 'Two scores that are not shown have a lower top-1 regret: the 6-feature model under LOPO (0.264 Å) and the peer pocket RMSD (0.279 Å).', source: t7, key: 'within_input_top1_regret_A@score_col=risk_ml6_phys_pose_lopo', format: ".3f", expect: "0.264"}
+- {id: pipeline_fig5_peer_regret, doc: docs/PIPELINE.md, snippet: 'Two scores that are not shown have a lower top-1 regret: the 6-feature model under LOPO (0.264 Å) and the peer pocket RMSD (0.279 Å).', source: t7, key: 'within_input_top1_regret_A@score_col=risk_peer_rmsd', format: ".3f", expect: "0.279"}
+- {id: pipeline_fig5_two_lower, doc: docs/PIPELINE.md, snippet: 'Two scores that are not shown have a lower top-1 regret: the 6-feature model under LOPO (0.264 Å) and the peer pocket RMSD (0.279 Å).', source: t7, key: 'score_col@within_input_top1_regret_A<0.3386|agg:count', format: int, expect: "2", check_in_snippet: false}
+# fig6: the two coordinates of the blue square (figures.py, fig6_anchor_and_callouts).
+- {id: pipeline_fig6_pparg_x, doc: docs/PIPELINE.md, snippet: 'Its horizontal position is the `holo_self_floor` of `PPARG`, 3.05 Å', source: stage4_mitigation_m1_stability, key: 'holo_self_floor@target=PPARG', format: ".2f", expect: "3.05"}
+- {id: pipeline_fig6_pparg_delta, doc: docs/PIPELINE.md, snippet: 'which is −5.89 Å in the table and is drawn at 5.89', source: stage4_mitigation_m1_stability, key: 'med_delta_toward_xtal@target=PPARG', format: ".2f", expect: "-5.89"}
+- {id: pipeline_fig6_pparg_y, doc: docs/PIPELINE.md, snippet: 'which is −5.89 Å in the table and is drawn at 5.89', source: stage4_mitigation_m1_stability, key: 'med_delta_toward_xtal@target=PPARG', format: "abs.2f", expect: "5.89", before: 'drawn at '}
+# t4: 11 rows. That 4 of them hold a caveat in oracle_ceiling was counted by reading the column (the apo-against-holo row,
+# the two rows that restore the cofactor NDP, and the recycling/potentials row); the checker cannot test the content of a text cell.
+- {id: pipeline_t4_rows, doc: docs/PIPELINE.md, snippet: 'In the 4 of the 11 rows that have no such run, the column holds a caveat instead', source: t4, key: 'intervention@agg:count', format: int, expect: "11"}

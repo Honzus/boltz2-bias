@@ -103,7 +103,8 @@ are in [REPORT.md](REPORT.md).
   reaches 16/30. The count depends on the cut-off: 8 of the 20 pools without an accurate
   sample (10 per arm) have a best sample at 2.0–2.5 Å, and across cut-offs from 1.5 to 3.0 Å
   rank-0 accuracy moves from 13 to 22 of 30 (`t9`).
-- **Boltz-2's own `confidence_score` is the best error flag tested.** Its pooled AUROC is 0.811
+- **No tested score is distinguishably better than Boltz-2's own `confidence_score`.** That
+  score is one number that Boltz-2 writes out with every sample. Its pooled AUROC is 0.811
   over the 300 bound samples, of which 133 are errors. The 4-feature logistic regression of
   the upstream study reaches 0.743 under LOPO, and `confidence_score` beats it (paired
   difference +0.068 [+0.018, +0.123]). Adding the clash and ligand-spread features gives 0.791.
@@ -118,7 +119,15 @@ are in [REPORT.md](REPORT.md).
   ligand-spread features hits 32, the 4-feature model and the clash rule hit 31 each, at most
   47 of the 60 warnings can hit (some proteins have fewer than 2 wrong samples in an arm),
   and warnings placed at random would hit about 27 (60 x 133/300). The values of each score
-  are in `t7`, the paired differences in `t10`.
+  are in `t7`, the paired differences in `t10`. In short, on the measures of flagging (pooled
+  AUROC, AUPRC, equal-effort hits, within-protein AUROC) only two scores are ahead of
+  `confidence_score` anywhere in `t7`: the clash rule has the highest pooled AUROC, and the
+  model with the clash and ligand-spread features has one more hit at equal effort.
+  `t10` tests the AUROC differences only, and it does not separate either score from
+  `confidence_score`: the interval of the clash rule starts at 0.000, and the interval of the
+  larger model contains zero. No paired test was run on the hit counts. Their intervals in
+  `t7` are wide and overlap: 0.30 to 0.73 of the 60 warnings for `confidence_score`, and
+  0.30 to 0.77 for the larger model.
 - **Holding out a whole superfamily lowers every learned model.** Under LOFO the learned
   models drop to AUROC 0.53–0.59. The kinase fold is 180 of the 300 rows, so the model for that
   fold is fit on 120 rows from 6 proteins. REPORT.md reads this primarily as a statement about

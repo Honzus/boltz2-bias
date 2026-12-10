@@ -205,8 +205,8 @@ Features 1 to 4 are the "internal" features that the upstream study already used
 **Outcome types of a pool (collapse taxonomy, table `t8`).** Each of the 60 pools gets one label:
 - `Rank0_Accurate`: rank 0 has an accurate pocket.
 - `Selection_Miss`: rank 0 is wrong, but another sample is accurate.
-- `Compressive_Collapse_0of5`: all 5 are wrong, and at least one has a PoseBusters clash. The model has settled on a wrong pocket that is too tight for the ligand. REPORT.md calls this regime IIIa.
-- `Permissive_Collapse_0of5`: all 5 are wrong, and none has a clash. The model has settled on a roomy or alternative wrong pocket in which the ligand fits. Confidence is high and the samples agree. None of the six features tested flags these pools. REPORT.md calls this regime IIIb.
+- `Compressive_Collapse_0of5`: all 5 are wrong, and at least one has a PoseBusters clash. This rule alone defines the type. The name stands for a reading: that the predicted wrong pocket is too tight for the ligand. No pocket size is measured, so the reading is a hypothesis. REPORT.md calls this regime IIIa.
+- `Permissive_Collapse_0of5`: all 5 are wrong, and none has a clash. This rule alone defines the type. The name stands for a reading: that the wrong pocket is roomy enough for the ligand. That is a hypothesis too. Boltz-2's confidence is high in these pools, and in 7 of the 15 such pools the samples also agree closely (pocket spread below 0.5 Å). None of the six features tested flags these pools. REPORT.md calls this regime IIIb.
 
 These are labels for what was observed, not validated detectors.
 
@@ -333,7 +333,7 @@ Samples of one protein are not independent: the 20 bound samples of a Cohort A p
 
 **Clamshell, iGluR LBD.** The ligand-binding domain of an ionotropic glutamate receptor (`GRIA2`, `GRIN1`). It closes around its ligand like a clamshell.
 
-**Glycine site.** The pocket of `GRIN1` into which ligand B (`DK1`) is placed. The predicted pocket is too tight for it, which gives the severe clashes of `GRIN1_B`.
+**Glycine site.** The pocket of `GRIN1` into which ligand B (`DK1`) is placed. All 10 predictions of `GRIN1_B` have a steric clash there. REPORT.md reads this as a predicted pocket that is too tight for the ligand; no pocket size was measured, so this is a hypothesis.
 
 **Hinge, loop.** Flexible segments of a protein chain that connect more rigid parts.
 

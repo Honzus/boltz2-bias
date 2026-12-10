@@ -5,12 +5,13 @@ What it does
     cross_study_tables.py contain numbers that were typed by hand into figure texts and table
     notes. Nothing in the pipeline stops such a number from drifting away from the table it was
     copied from. This script closes that gap for a list of "claims" (claims.yaml). Each claim names
-      doc       a text file: README.md, docs/GLOSSARY.md, REPORT.md, a Python source file, or a
-                written result file (a CSV table or an SVG figure under results/) for a number
-                that the code fills into a hand-written note or figure text
+      doc       a text file: README.md, docs/GLOSSARY.md, REPORT.md, data/cohort_a/SOURCE.md, a
+                Python source file, or a written result file (a CSV table or an SVG figure under
+                results/) for a number that the code fills into a hand-written note or figure text
       snippet   a piece of text that must occur in that file exactly as written
       source    a CSV table, by the short name it is given in the `tables:` list at the top
-                of claims.yaml (for example t7, or stage4_phase3_decoys for a Cohort B input)
+                of claims.yaml (for example t7, or stage4_phase3_decoys for a Cohort B input, or
+                grid for the upstream summary of all 8 Cohort A arms)
       key       which cell of the table, or a count / sum / mean / ... over some of its rows
       format    how the document prints the value, for example ".3f" for three decimals
       expect    the value as the document prints it

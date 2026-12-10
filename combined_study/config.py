@@ -1,9 +1,15 @@
-"""Paths and protein registries for ml-project-combined.
+"""Where the files of this study are, and which proteins it covers. Imported, not run.
 
-Every path is relative to the repository. Inputs are read from data/ (a copy of the files this
-study needs from the two upstream repositories; see data/cohort_a/SOURCE.md and
-data/cohort_b/SOURCE.md) and outputs are written to results/, or to another directory if one
-is given (`python -m combined_study.run_all --out-dir DIR`).
+What it does
+    `StudyPaths` gives every other module the location of the inputs and outputs. Every path
+    is relative to the repository. The three registries below name the proteins of the study.
+
+Reads   nothing itself. The inputs are in data/: a copy of the files this study needs from the
+        two upstream repositories (see data/cohort_a/SOURCE.md and data/cohort_b/SOURCE.md).
+Writes  nothing itself. Outputs go to results/, or to another directory if one is given
+        (`python -m combined_study.run_all --out-dir DIR`).
+
+"Cohort A" and "Cohort B" are the two upstream studies that this repository combines.
 """
 
 from __future__ import annotations
@@ -13,6 +19,9 @@ from pathlib import Path
 from typing import Dict, Optional, Tuple
 
 
+# The superfamily of each of the 15 Cohort A proteins. A superfamily is a group of proteins that
+# share an ancestor and have the same overall 3D shape; 9 of the 15 are protein kinases. Used for
+# "leave-one-superfamily-out" cross-validation: test on one superfamily, train on the other five.
 SUPERFAMILY_MAP: Dict[str, str] = {
     "AURKA": "protein_kinase",
     "CDK2": "protein_kinase",
@@ -31,7 +40,8 @@ SUPERFAMILY_MAP: Dict[str, str] = {
     "TNKS2": "parp_artd",
 }
 
-# Shared proteins bridging Cohort A (ml-project2-2) and Cohort B (ml-project2)
+# The four proteins that occur in both cohorts, as (name in Cohort A, name in Cohort B).
+# Table t3 puts the results of the two cohorts for these proteins side by side.
 BRIDGE_TARGETS: Tuple[Tuple[str, str], ...] = (
     ("GRIA2", "GRIA2"),
     ("MAPK14", "MK14"),
@@ -39,7 +49,7 @@ BRIDGE_TARGETS: Tuple[Tuple[str, str], ...] = (
     ("HSP90AA1", "HSP90A"),
 )
 
-# Additional Cohort B mechanistic & specificity exemplars
+# Five more Cohort B proteins that table t3 lists (they are not part of Cohort A).
 MECHANISTIC_EXEMPLARS: Tuple[str, ...] = (
     "BACE1",
     "INHA",
@@ -85,13 +95,16 @@ class StudyPaths:
 
     @property
     def tables_dir(self) -> Path:
+        """Where the tables t1..t10 (CSV files) are written."""
         return self.results_dir / "tables"
 
     @property
     def figures_dir(self) -> Path:
+        """Where the figures fig1..fig6 (SVG and PNG files) are written."""
         return self.results_dir / "figures"
 
     def require(self, path: Path, label: str = "input file") -> Path:
+        """Return `path` unchanged if it exists; otherwise stop with a message that names `label`."""
         if not path.exists():
             raise FileNotFoundError(
                 f"Required {label} not found: {path}. "

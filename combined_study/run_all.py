@@ -42,13 +42,15 @@ from combined_study.cross_study_tables import (
     build_t5_counterfactuals_and_physics,
 )
 from combined_study.figures import generate_all_figures
+from combined_study.loading import ARMS
 from combined_study.robustness import build_robustness_tables
 from combined_study.warning_evaluation import run_selective_uq_evaluation
 
 # Number of bootstrap resamples behind every confidence interval in t7 and t10.
 N_BOOTSTRAP = 5000
 
-# Tables that one step writes and a later step reads.
+# Tables that one step writes and a later step reads. "oof" is short for out-of-fold: the
+# warning score of each sample comes from a model that was trained without that sample's protein.
 FEATURES_CSV = "t6_bound300_physics_features.csv"
 OOF_PREDICTIONS_CSV = "bound300_oof_predictions.csv"
 
@@ -85,35 +87,37 @@ def step_inputs(paths: StudyPaths, tables: Tables) -> None:
 
 def step_features(paths: StudyPaths, tables: Tables) -> None:
     """Compute the per-sample features from the 300 predicted structures and write t6."""
-    phys_df = extract_bound_physics_features(
+    features_df = extract_bound_physics_features(
         predictions_root=paths.cohort_a_predictions_dir,
-        arms=("scale15", "scale12"),
+        arms=ARMS,
         output_csv=paths.tables_dir / FEATURES_CSV,
     )
-    tables[FEATURES_CSV] = phys_df
+    tables[FEATURES_CSV] = features_df
     print(
-        f"      Extracted {len(phys_df)} bound rows (incomplete={int(phys_df['flag_incomplete_features'].sum())}, "
-        f"PoseBusters clashes={int(phys_df['posebusters_clash_flag'].sum())}, "
-        f"severe clashes={int(phys_df['severe_clash_flag'].sum())})."
+        f"      Extracted {len(features_df)} bound rows (incomplete={int(features_df['flag_incomplete_features'].sum())}, "
+        f"PoseBusters clashes={int(features_df['posebusters_clash_flag'].sum())}, "
+        f"severe clashes={int(features_df['severe_clash_flag'].sum())})."
     )
 
 
 def step_evaluate(paths: StudyPaths, tables: Tables) -> None:
     """Score every warning method with cross-validation and write t7, t8 and the out-of-fold predictions."""
-    phys_df = table_from_earlier_step(tables, paths, FEATURES_CSV, "features")
-    t7_df, t8_df, oof_df = run_selective_uq_evaluation(phys_df, paths, n_boot=N_BOOTSTRAP)
+    features_df = table_from_earlier_step(tables, paths, FEATURES_CSV, "features")
+    t7_df, t8_df, oof_df = run_selective_uq_evaluation(features_df, paths, n_boot=N_BOOTSTRAP)
     tables[OOF_PREDICTIONS_CSV] = oof_df
-    sev_sub = oof_df[oof_df["severe_clash_flag"] == 1]
+    severe_clashes = oof_df[oof_df["severe_clash_flag"] == 1]
     print(
-        f"      Severe clash error precision: {int(sev_sub['wrong_pocket'].sum())}/{len(sev_sub)} "
-        f"({100.0 * sev_sub['wrong_pocket'].mean():.1f}%)."
+        f"      Severe clash error precision: {int(severe_clashes['wrong_pocket'].sum())}/{len(severe_clashes)} "
+        f"({100.0 * severe_clashes['wrong_pocket'].mean():.1f}%)."
     )
-    t7_idx = t7_df.set_index("score_col")
+    # AUROC of four warning scores. ML4 and ML5 are logistic regressions on 4 and 5 features;
+    # LOPO / LOFO = tested with leave-one-protein-out / leave-one-superfamily-out cross-validation.
+    auroc = t7_df.set_index("score_col")["pooled_auroc"]
     print(
-        f"      Pooled AUROC -> ML4 LOPO: {t7_idx.loc['risk_ml4_lopo','pooled_auroc']:.3f}, "
-        f"ML5+Clash LOPO: {t7_idx.loc['risk_ml5_phys_lopo','pooled_auroc']:.3f}, "
-        f"Boltz conf: {t7_idx.loc['risk_neg_conf','pooled_auroc']:.3f}, "
-        f"ML4 LOFO: {t7_idx.loc['risk_ml4_lofo','pooled_auroc']:.3f}."
+        f"      Pooled AUROC -> ML4 LOPO: {auroc['risk_ml4_lopo']:.3f}, "
+        f"ML5+Clash LOPO: {auroc['risk_ml5_phys_lopo']:.3f}, "
+        f"Boltz conf: {auroc['risk_neg_conf']:.3f}, "
+        f"ML4 LOFO: {auroc['risk_ml4_lofo']:.3f}."
     )
     print("      Collapse taxonomy counts across 60 bound pools:")
     print(t8_df.groupby(["arm", "regime"]).size().unstack(fill_value=0).to_string())

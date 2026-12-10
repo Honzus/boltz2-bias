@@ -19,14 +19,17 @@ from typing import Dict, Iterable, List, Optional, Tuple
 DATA_MANIFEST = "data/MANIFEST.sha256"
 RESULTS_MANIFEST = "results/MANIFEST.sha256"
 
+# Files are hashed in pieces of this size (1 MiB), so a large file never has to fit in memory.
+CHUNK_BYTES = 1 << 20
+
 
 def sha256(path: Path) -> str:
     """SHA-256 of a file, read in 1 MiB chunks."""
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(CHUNK_BYTES), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def input_files(root: Path) -> List[str]:

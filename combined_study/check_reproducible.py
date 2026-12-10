@@ -9,8 +9,11 @@
     python -m combined_study.check_reproducible --write    (re)write results/MANIFEST.sha256
 
 Run the first form after `make all` to confirm that the pipeline reproduces the published tables
-and figures (`make check-reproducible`). Run the second form to confirm that the input data are
-intact (`make check-inputs`). Exit status is 1 on any difference.
+and figures (`make check-reproducible`). Run the `--inputs` form to confirm that the input data
+are intact (`make check-inputs`). Exit status is 1 on any difference.
+
+Reads   the files to check and the manifest (a text file with one checksum per file, see checksums.py).
+Writes  nothing, except results/MANIFEST.sha256 with `--write`.
 
 PNG figures are not checked: their bytes depend on the local rsvg-convert version. Only the SVG
 files, which are the deterministic source of the PNGs, are hashed. The data manifest is written
@@ -53,8 +56,8 @@ def main() -> None:
     files = input_files(ROOT) if args.inputs else result_files(ROOT, results_dir)
 
     if args.write:
-        n = write_manifest(manifest, ROOT, files)
-        print(f"wrote {n} checksums to {manifest_rel}")
+        n_written = write_manifest(manifest, ROOT, files)
+        print(f"wrote {n_written} checksums to {manifest_rel}")
         return
     if not manifest.is_file():
         sys.exit(f"{manifest_rel} not found.")

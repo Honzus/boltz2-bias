@@ -18,7 +18,17 @@ class TestResults(unittest.TestCase):
         cls.paths = StudyPaths.resolve()
 
     def test_lopo_lofo_and_clash_precision_parity(self) -> None:
-        """Verify exact LOPO/LOFO AUROC, Brier, Precision@2, and 100% severe-clash error precision."""
+        """t7, t8 and the out-of-fold predictions hold the headline numbers of the warning evaluation.
+
+        A "pool" is the 5 samples of one input in one arm (30 inputs x 2 arms = 60 pools).
+        t7: AUROC (to within 0.001) and Brier score of the warning scores, under leave-one-protein-out
+        (LOPO) and leave-one-superfamily-out (LOFO) cross-validation; how many wrong pockets are
+        among the 2 highest-risk of the 10 samples of every protein in every arm (top2_tp); and
+        how many of the 30 scale12 inputs are accurate when the sample with the highest
+        ligand_iptm is picked.
+        Out-of-fold predictions: all 10 samples with a severe clash have a wrong pocket.
+        t8: 60 pools, of which 32 are accurate at rank 0 and 8 are selection misses.
+        """
         t7 = pd.read_csv(self.paths.tables_dir / "t7_selective_prediction_lopo_lofo.csv").set_index("score_col")
         self.assertAlmostEqual(float(t7.loc["risk_ml4_lopo", "pooled_auroc"]), 0.743, delta=0.001)
         self.assertAlmostEqual(float(t7.loc["risk_ml5_phys_lopo", "pooled_auroc"]), 0.758, delta=0.001)
@@ -40,7 +50,12 @@ class TestResults(unittest.TestCase):
         self.assertEqual(int((t8["regime"] == "Selection_Miss").sum()), 8)
 
     def test_upstream_ensemble_parity_and_non_pooling(self) -> None:
-        """Verify t1/t4/t5 match ml-project2 committed Stage 1-4 CSVs and never pool Cohort A & B."""
+        """t1 and t5 hold the Cohort B numbers the report quotes; t1 and t2 each belong to one cohort only.
+
+        Reads the committed tables in results/tables/ (not the Cohort B inputs). The `cohort`
+        column of t1 is Cohort B in every row and that of t2 is Cohort A in every row, i.e. the
+        two cohorts are never mixed in one table.
+        """
         t1 = pd.read_csv(self.paths.tables_dir / "t1_benchmark_grounding_and_controls.csv").set_index("tier")
         self.assertEqual(int(t1.loc["primary", "boltz2_target_pass"]), 5)
         self.assertEqual(int(t1.loc["control", "boltz2_target_pass"]), 3)
@@ -56,7 +71,14 @@ class TestResults(unittest.TestCase):
         self.assertTrue(t5["primary_metric"].str.contains("3.05").any())
 
     def test_robustness_tables_support_the_softened_claims(self) -> None:
-        """t9/t10 must show: clash-gate gain not separable from confidence; severe clashes come from 2 inputs."""
+        """t9 and t10 hold the robustness numbers behind the cautious wording of the report.
+
+        t10: the 95% interval of the AUROC difference "severe-clash gate minus Boltz confidence"
+        reaches zero, the interval of "ML6 minus Boltz confidence" contains zero, and the severe
+        clashes (overlap >= 0.25 A) come from 2 inputs. t9: 20 of the 60 pools (5 samples of one
+        input in one arm) have no sample within 2.0 A of the crystal structure, and in 8 of
+        them the best sample is below 2.5 A.
+        """
         t10 = pd.read_csv(self.paths.tables_dir / "t10_paired_auroc_deltas.csv")
         gate = t10[t10["contrast"].str.startswith("Severe clash gate + conf  minus")].iloc[0]
         self.assertLessEqual(float(gate["delta_ci95_lo"]), 0.001)

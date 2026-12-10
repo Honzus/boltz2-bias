@@ -1,13 +1,15 @@
 """Copy the input data of this study from the two upstream repositories into data/.
 
 You do not need to run this to reproduce the study: data/ is committed. It documents exactly
-where every input file came from and lets a maintainer refresh the copy.
+where every input file came from and lets a maintainer refresh the copy. "Upstream" means the
+two earlier studies whose files this repository builds on.
 
 Reads   a checkout of `ml-project2-2` (Cohort A: 15 proteins, Boltz-2 predictions and their scores)
         a checkout of `ml-project2`   (Cohort B: summary tables of a 25-target PDB benchmark)
 Writes  data/cohort_a/..., data/cohort_b/tables/... and data/MANIFEST.sha256 (checksums of every
         file under data/). Nothing is ever written outside this repository.
 
+Run (there is no make target, because a normal rebuild never needs it):
     python -m combined_study.sync_inputs                     upstream repos next to this one (../ml-project2-2, ../ml-project2)
     python -m combined_study.sync_inputs --cohort-a PATH --cohort-b PATH
 
@@ -102,11 +104,11 @@ def main() -> None:
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dest)
 
-    n_a = sum(1 for _, local in copies if local.startswith("data/cohort_a/"))
-    print(f"copied {n_a} Cohort A files from {args.cohort_a}")
-    print(f"copied {len(copies) - n_a} Cohort B files from {args.cohort_b}")
-    n = write_manifest(ROOT / DATA_MANIFEST, ROOT, input_files(ROOT))
-    print(f"wrote {n} checksums to {DATA_MANIFEST}")
+    n_cohort_a = sum(1 for _, local in copies if local.startswith("data/cohort_a/"))
+    print(f"copied {n_cohort_a} Cohort A files from {args.cohort_a}")
+    print(f"copied {len(copies) - n_cohort_a} Cohort B files from {args.cohort_b}")
+    n_listed = write_manifest(ROOT / DATA_MANIFEST, ROOT, input_files(ROOT))
+    print(f"wrote {n_listed} checksums to {DATA_MANIFEST}")
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ data/ --make reproduce--> everything rebuilt in a temporary directory, compared 
 
 `make all` runs the steps inputs, features, evaluate, robustness, tables and figures, in that order, in one Python process. It takes about 2 minutes on a CPU. It does not run the tests or the checks of steps 7 to 9. There is no GPU step: Boltz-2 was run in the upstream studies, and its predictions are inputs here.
 
-All steps are run through one entry point, `combined_study/run_all.py`. The modules named below have no command line of their own. A step that needs a table from an earlier step takes it from memory when both run in the same command, and otherwise reads the CSV file from the output directory. So a single step works once the earlier steps have been run into the same directory.
+The pipeline steps 2 to 6 are run through one entry point, `combined_study/run_all.py`. Their five modules (`clash_features`, `warning_evaluation`, `robustness`, `cross_study_tables`, `figures`) have no command line of their own. The maintenance and checking scripts of steps 0, 1, 8 and 9 (`sync_inputs`, `check_reproducible`, `check_report_claims`) are run directly with `python -m`. A step that needs a table from an earlier step takes it from memory when both run in the same command, and otherwise reads the CSV file from the output directory. So a single step works once the earlier steps have been run into the same directory.
 
 ## 0. Where the inputs come from (maintainers only)
 

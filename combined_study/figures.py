@@ -72,9 +72,14 @@ from combined_study.cross_study_tables import (
     IPTM_GATE_LOOSE,
     IPTM_GATE_SELECTED,
     N_COHORT_A_PROTEINS,
+    SELECTOR_IPTM,
+    SELECTOR_ML_RISK,
+    SELECTOR_ORACLE,
+    SELECTOR_RANK0,
     T1_CSV,
     T2_CSV,
     T5_DECOY_LOWEST_RATIO_TARGET,
+    selector_row,
 )
 from combined_study.loading import cohort_b_table
 from combined_study.robustness import POCKET_CUTOFF_A
@@ -108,11 +113,8 @@ FIGURE_WIDTH = 1320
 # Each Cohort A arm has 30 ligand-bound inputs: 15 proteins x 2 ligands (A and B).
 N_BOUND_INPUTS = 30
 
-# Names of the ways to pick one of the 5 samples of an input, as written in column `selector` of t2.
-SELECTOR_RANK0 = "Highest Boltz confidence (rank 0)"
-SELECTOR_IPTM = "Highest ligand ipTM (bound only)"
-SELECTOR_ML_RISK = "Lowest held-out ML risk (bound only)"
-SELECTOR_ORACLE = "Best of 5 by crystal error (oracle)"
+# The SELECTOR_ names (the ways to pick one of the 5 samples of an input, column `selector` of
+# t2) and `selector_row` are imported from cross_study_tables.py.
 
 # The AUROC of a warning score that is no better than chance (the red dashed line in fig5).
 CHANCE_AUROC = 0.5
@@ -375,11 +377,6 @@ FIG6_LEGEND_MILD = "Mild clash error (<{severe_overlap} A)"
 def read_result_table(paths: StudyPaths, file_name: str) -> pd.DataFrame:
     """Read one table that an earlier pipeline step wrote to the tables directory."""
     return pd.read_csv(paths.tables_dir / file_name)
-
-
-def selector_row(t2: pd.DataFrame, arm: str, selector: str) -> pd.Series:
-    """The row of t2 for one arm and one way of picking a sample (one of the SELECTOR_ names)."""
-    return t2[(t2["setting"] == arm) & (t2["selector"] == selector)].iloc[0]
 
 
 def severe_clash_counts(oof: pd.DataFrame) -> Tuple[int, int]:

@@ -35,6 +35,8 @@ from combined_study.checksums import DATA_MANIFEST, compare_with_manifest, input
 from combined_study.clash_features import extract_bound_physics_features
 from combined_study.config import StudyPaths
 from combined_study.cross_study_tables import (
+    T1_CSV,
+    T2_CSV,
     build_t1_benchmark_grounding,
     build_t2_matched_triple_master,
     build_t3_bridge_targets,
@@ -44,15 +46,20 @@ from combined_study.cross_study_tables import (
 from combined_study.figures import generate_all_figures
 from combined_study.loading import ARMS
 from combined_study.robustness import build_robustness_tables
-from combined_study.warning_evaluation import evaluate_warning_methods
+from combined_study.warning_evaluation import (
+    DEFAULT_N_BOOTSTRAP,
+    OOF_PREDICTIONS_CSV,
+    T7_CSV,
+    T8_CSV,
+    evaluate_warning_methods,
+)
 
-# Number of bootstrap resamples behind every confidence interval in t7 and t10.
-N_BOOTSTRAP = 5000
-
-# Tables that one step writes and a later step reads. "oof" is short for out-of-fold: the
-# warning score of each sample comes from a model that was trained without that sample's protein.
+# Tables that one step writes and a later step reads: the feature table (here) and the
+# per-sample table OOF_PREDICTIONS_CSV (named in warning_evaluation.py). "oof" is short for
+# out-of-fold: the warning score of each sample comes from a model that was trained without
+# that sample's protein. The number of bootstrap resamples behind every confidence interval in
+# t7 and t10 is DEFAULT_N_BOOTSTRAP of warning_evaluation.py.
 FEATURES_CSV = "t6_bound300_physics_features.csv"
-OOF_PREDICTIONS_CSV = "bound300_oof_predictions.csv"
 
 # Tables made so far in this run, by file name. Lets a later step reuse them without re-reading.
 Tables = Dict[str, pd.DataFrame]
@@ -106,30 +113,34 @@ def step_features(paths: StudyPaths, tables: Tables) -> None:
 def step_evaluate(paths: StudyPaths, tables: Tables) -> None:
     """Score every warning method with cross-validation and write t7, t8 and the out-of-fold predictions."""
     features_df = table_from_earlier_step(tables, paths, FEATURES_CSV, "features")
-    t7_df, t8_df, oof_df = evaluate_warning_methods(features_df, paths, n_boot=N_BOOTSTRAP)
+    t7_df, t8_df, oof_df = evaluate_warning_methods(features_df, paths, n_boot=DEFAULT_N_BOOTSTRAP)
     tables[OOF_PREDICTIONS_CSV] = oof_df
     severe_clashes = oof_df[oof_df["severe_clash_flag"] == 1]
     print(
         f"      Severe clash error precision: {int(severe_clashes['wrong_pocket'].sum())}/{len(severe_clashes)} "
         f"({100.0 * severe_clashes['wrong_pocket'].mean():.1f}%)."
     )
-    # AUROC of four warning scores. ML4 and ML5 are logistic regressions on 4 and 5 features;
+    # AUROC of six warning scores, among them the four that README.md quotes (ML4, ML6, Boltz
+    # confidence, clash gate). ML4, ML5 and ML6 are logistic regressions on 4, 5 and 6 features;
     # LOPO / LOFO = tested with leave-one-protein-out / leave-one-superfamily-out cross-validation.
     auroc = t7_df.set_index("score_col")["pooled_auroc"]
     print(
         f"      Pooled AUROC -> ML4 LOPO: {auroc['risk_ml4_lopo']:.3f}, "
         f"ML5+Clash LOPO: {auroc['risk_ml5_phys_lopo']:.3f}, "
+        f"ML6+Clash+Ligand spread LOPO: {auroc['risk_ml6_phys_pose_lopo']:.3f}, "
         f"Boltz conf: {auroc['risk_neg_conf']:.3f}, "
+        f"Severe clash gate + conf: {auroc['risk_severe_clash_plus_conf']:.3f}, "
         f"ML4 LOFO: {auroc['risk_ml4_lofo']:.3f}."
     )
-    print("      Collapse taxonomy counts across 60 bound pools:")
+    print("      Collapse taxonomy counts across 60 bound pools (the columns are the four outcome types of t8;")
+    print("      Compressive / Permissive_Collapse_0of5 = no accurate sample, with / without a steric clash):")
     print(t8_df.groupby(["arm", "regime"]).size().unstack(fill_value=0).to_string())
 
 
 def step_robustness(paths: StudyPaths, tables: Tables) -> None:
     """Write t9 (threshold sensitivity) and t10 (paired AUROC differences)."""
     oof_df = table_from_earlier_step(tables, paths, OOF_PREDICTIONS_CSV, "evaluate")
-    t9_df, t10_df = build_robustness_tables(oof_df, paths, n_boot=N_BOOTSTRAP)
+    t9_df, t10_df = build_robustness_tables(oof_df, paths, n_boot=DEFAULT_N_BOOTSTRAP)
     print(f"      Wrote t9 threshold sensitivity ({len(t9_df)} rows) and t10 paired AUROC deltas ({len(t10_df)} rows).")
 
 
@@ -149,11 +160,11 @@ def step_tables(paths: StudyPaths, tables: Tables) -> None:
 
 def step_figures(paths: StudyPaths, tables: Tables) -> None:
     """Draw fig1..fig6. figures.py reads its numbers from the table files, so check first that they exist."""
-    csv_from_earlier_step(paths, "t7_selective_prediction_lopo_lofo.csv", "evaluate")
-    csv_from_earlier_step(paths, "t8_collapse_regime_taxonomy.csv", "evaluate")
+    csv_from_earlier_step(paths, T7_CSV, "evaluate")
+    csv_from_earlier_step(paths, T8_CSV, "evaluate")
     csv_from_earlier_step(paths, OOF_PREDICTIONS_CSV, "evaluate")
-    csv_from_earlier_step(paths, "t1_benchmark_grounding_and_controls.csv", "tables")
-    csv_from_earlier_step(paths, "t2_matched_triple_master_and_sde.csv", "tables")
+    csv_from_earlier_step(paths, T1_CSV, "tables")
+    csv_from_earlier_step(paths, T2_CSV, "tables")
     for svg_path, png_path in generate_all_figures(paths):
         if png_path is None:
             print(f"      Wrote {svg_path.name}")

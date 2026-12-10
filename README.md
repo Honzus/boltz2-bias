@@ -174,8 +174,9 @@ make test                 # unit tests
   `rsvg-convert` they stay in place, and they remain correct as long as the SVG files do not
   change. After you change a figure you need `rsvg-convert` to refresh its PNG; without it the
   pipeline prints a warning that names the PNG that is now out of date.
-- `make help` lists all targets. `make check-inputs` verifies `data/` on its own. Use
-  `make PY=/path/to/python all` to pick an interpreter.
+- `make help` lists all targets. `make check-inputs` verifies `data/` on its own. `make clean`
+  removes the `__pycache__` directories. Use `make PY=/path/to/python all` to pick an
+  interpreter.
 - Each pipeline step has its own target. The Makefile does not enforce the order, so use this
   one: `make features`, `make evaluate`, `make robustness`, `make tables`, `make figures`. The
   message "... not found. Run the step '...' first" means an earlier step has not run.
@@ -266,6 +267,7 @@ How they were obtained:
 | `docs/GLOSSARY.md` | Every domain term in plain words |
 | `docs/PIPELINE.md` | Every pipeline step: command, module, inputs, outputs, what it computes and why |
 | `data/` | The inputs (section 4) |
+| `combined_study/__init__.py` | Marks `combined_study/` as a Python package and names its pipeline modules |
 | `combined_study/run_all.py` | Entry point. Runs the pipeline steps in order; `--only STEP[,STEP]` runs single steps, `--out-dir DIR` writes somewhere other than `results/` |
 | `combined_study/config.py` | Paths inside the repository, the superfamily of each Cohort A protein, the four shared proteins |
 | `combined_study/loading.py` | Shared helpers: read the Cohort A score tables, read one Cohort B table, pick the lowest-risk sample of an input |
@@ -419,7 +421,10 @@ What is not covered:
   prediction-time outputs only. The oracle picks the sample closest to the crystal. It cannot
   be used in practice; it shows whether a good sample existed at all.
 - **Sampling failure / selection failure**: none of the 5 samples is accurate (also "support
-  failure", "0/5") / an accurate sample exists but was not picked.
+  failure", "0/5") / an accurate sample exists but was not picked. `t8` and the summary that
+  `make all` prints use four names for the pools: `Rank0_Accurate`, `Selection_Miss`, and for
+  a sampling failure `Compressive_Collapse_0of5` (at least one sample has a steric clash) or
+  `Permissive_Collapse_0of5` (no sample has one).
 - **`confidence_score`, `ligand_iptm`, pLDDT**: confidence values that Boltz-2 reports for its
   own prediction: overall, for the protein-ligand interface, and per residue.
 - **Steric clash**: protein and ligand atoms placed closer than real atoms can be. The rule

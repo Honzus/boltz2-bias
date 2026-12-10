@@ -90,7 +90,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import fisher_exact, wilcoxon
 
-from combined_study.clash_features import BOUND_STATES
+from combined_study.clash_features import BOUND_STATES, SEVERE_CLASH_OVERLAP_A
 from combined_study.config import BRIDGE_TARGETS, MECHANISTIC_EXEMPLARS, StudyPaths
 from combined_study.loading import ARMS, cohort_b_table, load_scores
 
@@ -112,6 +112,13 @@ STAGE1_CLASS_OF_TIER: Dict[str, str] = {
     "secondary": "pass, flagged",
     "control": "not above floor",
 }
+
+# Names of the ways to pick one of the 5 samples of an input, as written in column `selector` of
+# the upstream table master_comparison_table.csv and therefore of t2.
+SELECTOR_RANK0 = "Highest Boltz confidence (rank 0)"
+SELECTOR_IPTM = "Highest ligand ipTM (bound only)"
+SELECTOR_ML_RISK = "Lowest held-out ML risk (bound only)"
+SELECTOR_ORACLE = "Best of 5 by crystal error (oracle)"
 
 # Number of proteins in Cohort A; the denominator of "12/15 proteins" in t2.
 N_COHORT_A_PROTEINS = 15
@@ -692,16 +699,16 @@ def build_t3_bridge_targets(
 # changed, cohort, targets, the numbers before and after, an upper bound or caveat, and a comment.
 
 
-def selector_row(t2_df: pd.DataFrame, arm: str, name_part: str) -> pd.Series:
-    """Row of t2 for one arm and the selector whose name contains `name_part`, e.g. "rank 0"."""
-    return t2_df[(t2_df["setting"] == arm) & (t2_df["selector"].str.contains(name_part))].iloc[0]
+def selector_row(t2_df: pd.DataFrame, arm: str, selector: str) -> pd.Series:
+    """The row of t2 for one arm and one way of picking a sample (one of the SELECTOR_ names)."""
+    return t2_df[(t2_df["setting"] == arm) & (t2_df["selector"] == selector)].iloc[0]
 
 
 def sampler_row(t2_df: pd.DataFrame) -> Dict[str, object]:
     """t4 row for the sampler setting step_scale (Cohort A): arm scale15 against arm scale12."""
-    rank0_scale15 = selector_row(t2_df, "scale15", "rank 0")
-    rank0_scale12 = selector_row(t2_df, "scale12", "rank 0")
-    iptm_scale12 = selector_row(t2_df, "scale12", "ligand ipTM")
+    rank0_scale15 = selector_row(t2_df, "scale15", SELECTOR_RANK0)
+    rank0_scale12 = selector_row(t2_df, "scale12", SELECTOR_RANK0)
+    iptm_scale12 = selector_row(t2_df, "scale12", SELECTOR_IPTM)
     return {
         "architectural_component": "Reverse-SDE Sampler",
         "intervention": "step_scale 1.5 -> 1.2 (k=5)",
@@ -723,9 +730,11 @@ def prior_row(apo_vs_holo: pd.DataFrame) -> Dict[str, object]:
     primary = apo_vs_holo[apo_vs_holo["tier"] == "primary"]
     n_close = int((primary["apo_ensemble_to_xtal_pc1_z"] < APO_NEAR_CRYSTAL_MAX_SD).sum())
     spread_ratio_apo_to_holo = primary["apo_self_floor"] / primary["holo_self_floor"]
+    # k = number of samples: the apo runs have 15 to 30 per target (column n_apo_draws), the holo runs 5.
+    k_apo_min, k_apo_max = int(primary["n_apo_draws"].min()), int(primary["n_apo_draws"].max())
     return {
         "architectural_component": "Prior / Conditioning",
-        "intervention": "Matched-MSA Apo (k=15-30) vs Holo (k=5)",
+        "intervention": f"Matched-MSA Apo (k={k_apo_min}-{k_apo_max}) vs Holo (k=5)",
         "cohort": "Cohort_B (Phase 2B)",
         "target_scope": T4_PRIOR_SCOPE,
         "baseline_metric": T4_PRIOR_BASELINE_TEMPLATE.format(n_close=n_close),
@@ -966,7 +975,7 @@ def cohort_a_clash_row(oof_df: pd.DataFrame) -> Dict[str, object]:
         "cohort": "Cohort_A",
         "target_or_scope": T5_CLASH_AUDIT_SCOPE,
         "n_cases": T5_CLASH_AUDIT_N_SAMPLES,
-        "primary_metric": f"PB clashes={len(clashing)}/{T5_CLASH_AUDIT_N_SAMPLES} ({wrong_pocket_share(clashing)}); severe(>=0.25A)={len(severe)} ({wrong_pocket_share(severe)})",
+        "primary_metric": f"PB clashes={len(clashing)}/{T5_CLASH_AUDIT_N_SAMPLES} ({wrong_pocket_share(clashing)}); severe(>={SEVERE_CLASH_OVERLAP_A}A)={len(severe)} ({wrong_pocket_share(severe)})",
         "secondary_metric": T5_CLASH_AUDIT_GRIN1_TEMPLATE.format(
             min_distance=grin1_b["min_interatomic_dist_A"].min(),
             max_overlap=grin1_b["max_vdw_overlap_A"].max(),

@@ -184,7 +184,7 @@ def auroc_without_grin1_row(df: pd.DataFrame, labels: np.ndarray) -> Dict[str, o
     keep = (df["protein"] != EXCLUDED_PROTEIN).to_numpy()
     return {
         "kind": "auroc_excluding_GRIN1",
-        "contrast": "Severe clash gate + conf vs Boltz conf, GRIN1 removed (280 rows)",
+        "contrast": f"Severe clash gate + conf vs Boltz conf, {EXCLUDED_PROTEIN} removed ({int(keep.sum())} rows)",
         "score_a": "risk_severe_clash_plus_conf",
         "score_b": "risk_neg_conf",
         "auroc_a": round(float(roc_auc_score(labels[keep], df["risk_severe_clash_plus_conf"].to_numpy()[keep])), 4),

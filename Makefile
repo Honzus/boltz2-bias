@@ -1,7 +1,8 @@
 # Rebuild every table and figure of this study from the input data in data/ (CPU only, about 2 minutes).
 # Usage: make help | make all        (pick another interpreter with  make PY=/path/to/python all)
 # Note: `python` must be Python 3.12 with requirements.txt installed (activate your venv, or pass PY=).
-# Targets do not declare prerequisites. Run order: features, evaluate, robustness, tables, figures.
+# The pipeline targets declare no prerequisites (only verify and verify-strict do: they run test first).
+# Run order: features, evaluate, robustness, tables, figures.
 # `make all` runs exactly this (after checking the inputs) in one Python process.
 PY ?= python
 export PYTHONPATH := .

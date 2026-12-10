@@ -128,9 +128,10 @@ BOOTSTRAP_SEED = 0
 # A 95% confidence interval runs from the 2.5th to the 97.5th percentile of the resampled values.
 CI95_PERCENTILES = (2.5, 97.5)
 
-# Texts of the `cv_regime` column of t7.
-LOPO_LABEL = "LOPO (15 proteins)"
-LOFO_LABEL = "LOFO (6 superfamilies)"
+# Texts of the `cv_regime` column of t7. The two counts are the numbers of cross-validation
+# folds: 15 proteins and 6 superfamilies (config.SUPERFAMILY_MAP).
+LOPO_LABEL = f"LOPO ({len(SUPERFAMILY_MAP)} proteins)"
+LOFO_LABEL = f"LOFO ({len(set(SUPERFAMILY_MAP.values()))} superfamilies)"
 NO_TRAINING_LABEL = "Zero-training (invariant)"
 
 

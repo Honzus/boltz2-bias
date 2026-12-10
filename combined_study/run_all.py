@@ -44,7 +44,7 @@ from combined_study.cross_study_tables import (
 from combined_study.figures import generate_all_figures
 from combined_study.loading import ARMS
 from combined_study.robustness import build_robustness_tables
-from combined_study.warning_evaluation import run_selective_uq_evaluation
+from combined_study.warning_evaluation import evaluate_warning_methods
 
 # Number of bootstrap resamples behind every confidence interval in t7 and t10.
 N_BOOTSTRAP = 5000
@@ -103,7 +103,7 @@ def step_features(paths: StudyPaths, tables: Tables) -> None:
 def step_evaluate(paths: StudyPaths, tables: Tables) -> None:
     """Score every warning method with cross-validation and write t7, t8 and the out-of-fold predictions."""
     features_df = table_from_earlier_step(tables, paths, FEATURES_CSV, "features")
-    t7_df, t8_df, oof_df = run_selective_uq_evaluation(features_df, paths, n_boot=N_BOOTSTRAP)
+    t7_df, t8_df, oof_df = evaluate_warning_methods(features_df, paths, n_boot=N_BOOTSTRAP)
     tables[OOF_PREDICTIONS_CSV] = oof_df
     severe_clashes = oof_df[oof_df["severe_clash_flag"] == 1]
     print(

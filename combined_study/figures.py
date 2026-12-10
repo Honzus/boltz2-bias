@@ -147,8 +147,9 @@ SPREAD_TIGHT_BELOW_A = 0.75
 #   upstream   a statement from a report of the upstream study; the number is not in data/
 # "Not reproduced" marks a number that the named column does not give with today's data/.
 #
-# Every text is one long line on purpose: it can be searched for as a whole, and the SVG files
-# must stay byte-identical. Do not reword these texts as part of a code clean-up.
+# Every text is one long line on purpose: it can be searched for as a whole. A reworded text
+# changes the bytes of its SVG file. That needs a deliberate update of results/MANIFEST.sha256
+# (docs/PIPELINE.md, step 8), of the PNG copy, and of the claims in claims.yaml that quote the text.
 # ==================================================================================================
 
 # --- fig1 -----------------------------------------------------------------------------------------
@@ -160,15 +161,18 @@ FIG1_TITLE = "Figure 1. Two-Scale Experimental Architecture and the Granularity 
 FIG1_SUBTITLE = "Residue-level partial rho = {mean_rho:.3f} ({n_positive}/{n_primary} primaries; p = 1/256 is the test floor) vs {both_own_rank0}/15 rank-0 two-ligand switches in Cohort A (Fisher p = {fisher_p:.2f} at target level)"
 
 # Panel A: one box per part of the study, as (top edge in pixels, background colour, border colour,
-# title, line 1, line 2, line 3). None of the numbers in these boxes is computed by the code.
+# title, line 1, line 2, line 3). Only {n_pdb_entries:,} is filled in by the code; every other
+# number in these boxes was typed by hand.
 FIG1_STUDY_BOXES: Tuple[Tuple[int, str, str, str, str, str, str], ...] = (
     # 5,714 units, 25 targets: B:stage1_verdicts, sum of n_units and number of rows.
-    # 3,507 entries: upstream. Not reproduced: the sum of B:stage1_verdicts n_entries is 3508.
+    # Filled in: t1 n_pdb_entries, summed over the three tiers (= the sum of B:stage1_verdicts
+    #   n_entries over the 25 targets, 3,508). The count is summed per target, so an entry that
+    #   is used by two targets is counted twice. The upstream report says 3,507.
     # 8 | 6 | 11: t1 n_targets of the tiers primary, secondary and control. The middle group is
     #   called "confounded" here; column `confounded` of B:stage1_verdicts is True for 10 targets
     #   (5 of the 6 in this group and 5 controls).
     (142, C_BLUE_BG, C_BLUE, "Cohort B: PDB Noise-Floor Grounding (Stage 1-3)",
-     "3,507 X-ray PDB entries -> 5,714 units (25 targets)",
+     "{n_pdb_entries:,} X-ray PDB entries -> 5,714 units (25 targets)",
      "Same-ligand & same-space-group noise floor (S/F):",
      "8 primary | 6 confounded | 11 controls (PKM2, TP53)"),
     # 15 triples: rows of A:cases. 45 crystals: three crystal structures per protein.
@@ -180,7 +184,8 @@ FIG1_STUDY_BOXES: Tuple[Tuple[int, str, str, str, str, str, str], ...] = (
      "apo / holo A / holo B with >=2.0 A C-alpha shifts",
      "450 H200 draws (scale 1.5 vs 1.2 x 5) + LOPO/LOFO UQ"),
     # 1,495 jobs and 559 counterfactuals: upstream. 300: rows of oof.
-    (410, C_AMBER_BG, C_AMBER, "Mechanistic Bridge: Stage 4 Ablations (exploratory)",
+    # The title is short on purpose: a longer one runs past the right edge of the box.
+    (410, C_AMBER_BG, C_AMBER, "Bridge: Stage 4 Ablations (exploratory)",
      "1,495 Stage 4 trunk GPU jobs (MSA, NAD, recycles)",
      "559 counterfactuals (push, null, cross-target decoys)",
      "+ 300-model zero-leakage PoseBusters clash audit"),
@@ -205,11 +210,12 @@ FIG1_VERDICT_NOTE = "Cohort B target verdict: {pass_primary}/{n_primary} pri vs 
 # --- fig2 -----------------------------------------------------------------------------------------
 FIG2_TITLE = "Figure 2. Reverse-SDE Drift Scaling (step_scale 1.5 vs. 1.2) and Support-vs.-Selection Breakdown"
 # Holm-adjusted p=0.10: upstream. /150: bound samples per arm. /30: bound inputs per arm.
-# "Single seed." describes how Cohort A was run; it is not a number from data/.
+# "Seed 0 only." describes the two arms used here (the upstream study later added seed 1); it is
+#   not a number from data/. The text must end before the right edge of the image (1320 pixels).
 # Filled in from t2: arm_mean_peer_pocket_rmsd_A of both arms and their ratio minus 1,
 #   arm_proteins_higher_spread_12vs15, arm_spread_wilcoxon_p_12vs15, arm_posebusters_clashes_of_150
 #   of both arms, arm_bound_0of5_sampling_misses (scale12).
-FIG2_SUBTITLE = "Lower step_scale raises mean ensemble spread {spread_change_pct:+.0f}% ({spread_15:.3f} -> {spread_12:.3f} A; {proteins_higher} proteins; Wilcoxon p={wilcoxon_p:.3f}, Holm-adjusted p=0.10), clashes flat ({clashes_15} vs {clashes_12}/150); {zero_of_5_inputs}/30 bound inputs stay 0/5. Single seed."
+FIG2_SUBTITLE = "Lower step_scale raises mean spread {spread_change_pct:+.0f}% ({spread_15:.3f} -> {spread_12:.3f} A; {proteins_higher} proteins; Wilcoxon p={wilcoxon_p:.3f}, Holm-adjusted p=0.10), clashes flat ({clashes_15} vs {clashes_12}/150); {zero_of_5_inputs}/30 bound inputs stay 0/5. Seed 0 only."
 # /15: rows of A:cases. Filled in from t2: apo_accurate_of_15 of the two oracle rows and
 #   arm_raw_bound_error_pct of both arms (scale15 -> scale12).
 FIG2_ORACLE_NOTE = "Apo Oracle jumps {apo_oracle_15}/15 -> {apo_oracle_12}/15 at step_scale 1.2; raw draw error {error_pct_15:.1f}% -> {error_pct_12:.1f}%."
@@ -257,8 +263,9 @@ FIG4_SWEEP_TITLE = "M1a ipTM Decoy Gate Sweep (4 Primaries): tau={tau_loose:.2f}
 FIG4_REJECTION_LEGEND = "Decoy rejection ({rejected_loose_pct:.0f}% @ {tau_loose:.2f} -> {rejected_selected_pct:.0f}% @ {tau_selected:.2f})"
 # Filled in: cognate_retention x 100 at IPTM_GATE_SELECTED.
 FIG4_RETENTION_LEGEND = "Cognate retention ({kept_selected_pct:.0f}% @ {tau_selected:.2f})"
-# No number. "pot" = potentials (see make_fig4).
-FIG4_PANEL_B_SUBTITLE = "Same root cause (stiff backbone prior) yields steric overlap (pot OFF) or ligand ejection (pot ON)"
+# No number. "pot" = potentials (see make_fig4). The sentence is a hypothesis of the authors: no
+#   experiment here or upstream tests whether the two behaviours have one cause.
+FIG4_PANEL_B_SUBTITLE = "Hypothesis (not tested): a stiff backbone prior gives steric overlap (pot OFF) or ejection (pot ON)"
 # Filled in: rows of oof.
 FIG4_CLASH_BOX_TITLE = "Regime 1: Potentials OFF (Cohort A, {n_samples} Bound Draws) -> Steric Clash"
 # Filled in from oof, the samples of FIG4_CLASH_EXAMPLE: number of samples, sum of
@@ -266,8 +273,10 @@ FIG4_CLASH_BOX_TITLE = "Regime 1: Potentials OFF (Cohort A, {n_samples} Bound Dr
 FIG4_EXAMPLE_CLASH_NOTE = "GRIN1_B: {example_clashing}/{example_samples} draws clash (up to {example_max_overlap:.2f} A)"
 FIG4_EXAMPLE_IPTM_NOTE = "ligand_iptm = {example_iptm_min:.3f}-{example_iptm_max:.3f}"
 # "all wrong pocket": oof wrong_pocket is 1 for every sample with severe_clash_flag = 1.
+# "in-sample cut-off": the cut-off was chosen on these same samples.
 # Filled in: SEVERE_CLASH_OVERLAP_A; oof severe_clash_flag = 1, number of samples and of inputs.
-FIG4_SEVERE_NOTE = ">={severe_overlap} A: {severe_samples} draws from {severe_inputs} inputs, all wrong pocket (cut-off chosen in-sample)"
+# The text is short on purpose: it must end inside the plot (a longer one ran past the image edge).
+FIG4_SEVERE_NOTE = ">={severe_overlap} A: {severe_samples} draws, {severe_inputs} inputs, all wrong (in-sample cut-off)"
 # Filled in: oof wrong_pocket over the samples with posebusters_clash_flag = 1 (the plotted dots).
 FIG4_SCATTER_KEY = "X: PoseBusters vdW overlap (A) | Y: ligand_iptm | Red = wrong ({clashing_wrong}/{clashing}), Teal = accurate ({clashing_right}/{clashing})"
 # Filled in: rows of B:stage4_phase3_push.
@@ -284,11 +293,12 @@ FIG5_TITLE = "Figure 5. Selective Prediction Under Domain Shift (LOPO vs. LOFO) 
 # 6 non-kinase proteins: SUPERFAMILY_MAP in config.py.
 # Filled in: t7 pooled_auroc of risk_ml4_lofo (the 5- and 6-feature models have 0.53 and 0.59).
 FIG5_SUBTITLE = "No feature set beats Boltz confidence (paired protein-bootstrap deltas include 0; t10); a 4-6 coefficient model fit on 6 non-kinase proteins (LOFO) does not transfer (AUROC {lofo_auroc:.2f})"
-# 5-sample pools: every input has 5 samples. "best within": t7 within_input_top1_regret_A is the
-#   lowest of the 6 scores plotted in panel B. Two scores of t7 that are not plotted are lower
-#   (risk_ml6_phys_pose_lopo and risk_peer_rmsd).
+# "lowest pooled AUROC": t7 pooled_auroc of risk_neg_iptm is the lowest of all 12 rows of t7.
+# "lowest regret of the 6 scores shown": t7 within_input_top1_regret_A is the lowest of the 6
+#   scores plotted in panel B (FIG5_SCATTER_POINTS). Two scores of t7 that are not plotted are
+#   lower (risk_ml6_phys_pose_lopo and risk_peer_rmsd), so the text does not say "best".
 # Filled in: t7 pooled_auroc of risk_neg_iptm.
-FIG5_PANEL_B_SUBTITLE = "ligand_iptm is weakest globally (AUROC {iptm_auroc:.3f}) yet best within 5-sample pools"
+FIG5_PANEL_B_SUBTITLE = "ligand_iptm: lowest pooled AUROC ({iptm_auroc:.3f}), yet lowest regret of the 6 scores shown"
 # Top 2 / 10: TOP_K_WARNINGS in warning_evaluation.py; a protein has 10 bound samples per arm.
 # Filled in: t7 top2_warnings.
 FIG5_BUDGET_TITLE = "Equal-Effort Budget (Top 2 / 10 per protein & arm = {n_warnings} warnings):"
@@ -314,15 +324,18 @@ FIG6_ANCHOR_LABEL = "self_floor={anchor_spread:.2f} A"
 
 # Callouts: a short line from a group of points to a label, as (line start: spread, error; line
 # end: spread, error; colour; label). The positions are in Angstrom and were placed by hand.
+# A label must end before the points to its right, so the labels are kept short.
 FIG6_CALLOUTS: Tuple[Tuple[float, float, float, float, str, str], ...] = (
     # 9.2-10.1 A: oof own_pocket_rmsd, range over the 10 samples of AURKA with ligand B.
     # 0 clash: oof posebusters_clash_flag of these samples.
     (1.15, 9.55, 1.42, 9.55, C_RED, "AURKA_B (IIIb Permissive: 9.2-10.1 A, 0 clash)"),
-    # pLDDT 97: oof local_pocket_plddt of HSP90AA1 with ligand B (97.4-97.8).
-    #   Not reproduced for PYL2 with ligand B (93.6-94.8). 0 clash: oof posebusters_clash_flag of both.
-    (0.45, 3.26, 0.84, 4.85, C_RED, "HSP90AA1_B & PYL2_B (IIIb: pLDDT 97, 0 clash)"),
-    # 1.18 A: oof max_vdw_overlap_A, largest value of GRIN1 with ligand B.
-    (0.32, 2.60, 0.84, 3.65, C_PURPLE, "GRIN1_B (IIIa Compressive: 1.18 A vdW overlap)"),
+    # Filled in: the mean of oof local_pocket_plddt over the 10 samples of HSP90AA1 with ligand B,
+    #   then the same for PYL2 with ligand B (in this order). IIIb = permissive collapse: all 5
+    #   samples of a pool are wrong and none has a clash (oof posebusters_clash_flag is 0 for both
+    #   inputs). The label ends before the dashed 2.0 A line, which would otherwise cross a digit.
+    (0.45, 3.26, 0.84, 4.85, C_RED, "HSP90AA1_B & PYL2_B (IIIb: pLDDT {plddt_hsp90aa1_b:.0f} / {plddt_pyl2_b:.0f})"),
+    # 1.18 A: oof max_vdw_overlap_A, largest value of GRIN1 with ligand B. IIIa = compressive collapse.
+    (0.32, 2.60, 0.84, 3.65, C_PURPLE, "GRIN1_B (IIIa: 1.18 A vdW overlap)"),
     # 0.66 A: oof own_pocket_rmsd of the best sample of MAPK14 with ligand A (arm scale15).
     (1.80, 0.80, 2.08, 1.25, C_AMBER, "MAPK14_A true minority (0.66 A, outvoted)"),
     # r0 = rank 0 (of REN with ligand B, arm scale12). No number.
@@ -331,6 +344,7 @@ FIG6_CALLOUTS: Tuple[Tuple[float, float, float, float, str, str], ...] = (
 
 # The four cards of the summary panel, as (top edge in pixels, background colour, border colour,
 # title, line 1, line 2). None of the numbers in these cards is computed by the code.
+# A card is 326 pixels wide, so a line must stay below about 50 characters.
 FIG6_REGIME_CARDS: Tuple[Tuple[int, str, str, str, str, str], ...] = (
     # > 2 A: SPREAD_UNSTABLE_ABOVE_A. 3.05 A: B:stage4_mitigation_m1_stability holo_self_floor (PPARG).
     # 1 of 11: flagged_unstable over the 11 rows of that table.
@@ -339,16 +353,18 @@ FIG6_REGIME_CARDS: Tuple[Tuple[int, str, str, str, str, str], ...] = (
      "Examples: PPARG (3.05 A), REN_B outlier",
      "Flags PPARG, 1 of 11 (cut-off set on same panel)."),
     # 2/5 true, 3/5 wrong: oof wrong_pocket of MAPK14 with ligand A, arm scale15 (arm scale12 has 1/5 true).
-    # n=1 pool: that one pool.
+    # n=1 pool: that one pool. "Top ligand_iptm draw is wrong": in that pool the sample with the
+    #   highest oof ligand_iptm has wrong_pocket = 1; the two accurate samples are 3rd and 5th of 5.
     (238, C_AMBER_BG, C_AMBER, "Regime II: Bimodal Minority-Mode Trap",
      "Example: MAPK14_A (2/5 true, 3/5 wrong)",
-     "Within-pool ligand_iptm kept the true draw here (n=1 pool)."),
+     "Top ligand_iptm draw is wrong here (n=1 pool)."),
     # 0/5: t8 n_accurate_of_5. GRIN1_B, CDK2_A: t8 rows with regime Compressive_Collapse_0of5 in both
     #   arms (arm scale15 has a third such row, EGFR_A).
     # 2 inputs (10 draws): oof severe_clash_flag = 1 (GRIN1_B 9 samples, CDK2_A 1 sample).
+    # "all wrong": oof wrong_pocket is 1 for each of these 10 samples.
     (328, C_PURPLE_BG, C_PURPLE, "Regime IIIa: Compressive Collapse (0/5)",
      "Examples: GRIN1_B, CDK2_A (wrong tight pocket)",
-     "Severe clash in 2 inputs (10 draws), all wrong pocket."),
+     "Severe clash in 2 inputs (10 draws), all wrong."),
     # 0/5: t8 n_accurate_of_5. HSP90AA1_B, AURKA_B, PYL2_B: t8 rows with regime Permissive_Collapse_0of5.
     #   BACE1 is a Cohort B target and has no row in t8.
     # 6 features: ML6_FEATURES in warning_evaluation.py.
@@ -362,7 +378,8 @@ FIG6_LEGEND_ACCURATE = "Accurate (<={cutoff:.0f} A)"
 FIG6_LEGEND_ERROR = "Clash-free error (>{cutoff:.0f} A)"
 # "all error": oof wrong_pocket is 1 for every sample with severe_clash_flag = 1.
 # Filled in: SEVERE_CLASH_OVERLAP_A, and the number of inputs with a severe clash in oof.
-FIG6_LEGEND_SEVERE = "Severe PoseBusters clash (>={severe_overlap} A; {severe_inputs} inputs, all error)"
+# "Severe clash" is a PoseBusters clash with at least that overlap; the entry must end before the next one.
+FIG6_LEGEND_SEVERE = "Severe clash (>={severe_overlap} A; {severe_inputs} inputs, all error)"
 FIG6_LEGEND_MILD = "Mild clash error (<{severe_overlap} A)"
 
 # ==================================================================================================
@@ -446,18 +463,19 @@ def fig1_numbers(primary_targets: pd.DataFrame, t1: pd.DataFrame, t2: pd.DataFra
         "pass_control": int(control["boltz2_target_pass"]),
         "n_control": int(control["n_targets"]),
         "fisher_p": float(primary["fisher_primary_vs_control_p"]),
+        "n_pdb_entries": int(t1["n_pdb_entries"].sum()),
     }
 
 
-def fig1_panel_study_parts() -> List[str]:
+def fig1_panel_study_parts(numbers: Numbers) -> List[str]:
     """Panel A: three text boxes (Cohort B, Cohort A, the Stage 4 experiments) joined by arrows."""
     parts = [panel_frame(36, 92, 404, 492), panel_title(56, 122, "A. Unified Two-Cohort Architecture")]
     for top, background, border, title, line_1, line_2, line_3 in FIG1_STUDY_BOXES:
         parts.append(rect(54, top, 368, 106, background, rx=8, stroke=border, stroke_width=1.8))
         parts.append(text(66, top + 24, title, 12.2, border, weight=700))
-        parts.append(text(66, top + 46, line_1, 11.0, C_TEXT))
-        parts.append(text(66, top + 66, line_2, 11.0, C_TEXT))
-        parts.append(text(66, top + 86, line_3, 10.6, C_SUB, weight=600))
+        parts.append(text(66, top + 46, line_1.format(**numbers), 11.0, C_TEXT))
+        parts.append(text(66, top + 66, line_2.format(**numbers), 11.0, C_TEXT))
+        parts.append(text(66, top + 86, line_3.format(**numbers), 10.6, C_SUB, weight=600))
     for arrow_top in (250, 384):  # a short downward arrow from each box to the next
         parts.append(line(238, arrow_top, 238, arrow_top + 20, C_SLATE, width=2.2))
         parts.append(polygon(f"232,{arrow_top + 16} 244,{arrow_top + 16} 238,{arrow_top + 24}", C_SLATE))
@@ -579,7 +597,7 @@ def make_fig1(paths: StudyPaths) -> FigureFiles:
     numbers = fig1_numbers(primary_targets, t1, t2)
 
     parts = start_figure(620, FIG1_TITLE, FIG1_SUBTITLE.format(**numbers))
-    parts += fig1_panel_study_parts()
+    parts += fig1_panel_study_parts(numbers)
     parts += fig1_panel_residue_bars(primary_targets, numbers)
     parts += fig1_panel_two_ligand_outcomes(t2, numbers)
     return finish_figure(paths, "fig1_study_architecture_and_paradox", parts)
@@ -1163,13 +1181,14 @@ FIG5_AUROC_AXIS_MIN = 0.4
 FIG5_AUROC_AXIS_SPAN = 0.55
 
 # Panel B: one dot per score, as (score column, label, colour, label offset x, label offset y in pixels).
+# The offsets were chosen by hand so that no label touches another label or a dot.
 FIG5_SCATTER_POINTS: Tuple[Tuple[str, str, str, int, int], ...] = (
-    ("risk_neg_conf", "Boltz conf", C_BLUE, -66, 20),
+    ("risk_neg_conf", "Boltz conf", C_BLUE, -52, 22),
     ("risk_severe_clash_plus_conf", "Clash+Conf", C_PURPLE, -40, -12),
-    ("risk_ml4_lopo", "ML4 (LOPO)", C_TEAL, -74, 6),
-    ("risk_ml5_phys_lopo", "ML5+Clash", C_TEAL, -30, -12),
+    ("risk_ml4_lopo", "ML4 (LOPO)", C_TEAL, -80, 6),
+    ("risk_ml5_phys_lopo", "ML5+Clash", C_TEAL, -50, -12),
     ("risk_neg_plddt", "Pocket pLDDT", C_SLATE, -36, -12),
-    ("risk_neg_iptm", "ligand_iptm (in-pool best)", C_AMBER, 10, 4),
+    ("risk_neg_iptm", "ligand_iptm", C_AMBER, 10, 4),
 )
 
 
@@ -1337,6 +1356,11 @@ Scale = Callable[[float], float]
 def fig6_numbers(oof: pd.DataFrame, stability: pd.DataFrame) -> Numbers:
     """The numbers that fill the {...} parts of the fig6 texts. `stability` is indexed by target."""
     _, severe_inputs = severe_clash_counts(oof)
+
+    def mean_pocket_plddt(protein: str, state: str) -> float:
+        """Mean local pocket pLDDT over the samples of one input (both arms: 10 samples)."""
+        return float(oof[(oof["protein"] == protein) & (oof["state"] == state)]["local_pocket_plddt"].mean())
+
     return {
         "n_samples": len(oof),
         "n_pools": oof.groupby(["arm", "protein", "state"]).ngroups,
@@ -1345,6 +1369,8 @@ def fig6_numbers(oof: pd.DataFrame, stability: pd.DataFrame) -> Numbers:
         "cutoff": POCKET_CUTOFF_A,
         "severe_overlap": SEVERE_CLASH_OVERLAP_A,
         "severe_inputs": severe_inputs,
+        "plddt_hsp90aa1_b": mean_pocket_plddt("HSP90AA1", "B"),
+        "plddt_pyl2_b": mean_pocket_plddt("PYL2", "B"),
     }
 
 
@@ -1426,7 +1452,7 @@ def fig6_anchor_and_callouts(stability: pd.DataFrame, x_of: Scale, y_of: Scale, 
     for start_spread, start_error, end_spread, end_error, colour, label in FIG6_CALLOUTS:
         end_x, end_y = x_of(end_spread), y_of(end_error)
         parts.append(line(f1(x_of(start_spread)), f1(y_of(start_error)), f1(end_x), f1(end_y), colour, width=1.3))
-        parts.append(text(f1(end_x + 4), f1(end_y + 4), label, 10.6, colour, weight=700))
+        parts.append(text(f1(end_x + 4), f1(end_y + 4), label.format(**numbers), 10.6, colour, weight=700))
     return parts
 
 

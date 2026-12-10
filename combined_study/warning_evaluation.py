@@ -165,11 +165,13 @@ REGIME_RANK0_ACCURATE = "Rank0_Accurate"
 REGIME_SELECTION_MISS = "Selection_Miss"
 REGIME_COMPRESSIVE = "Compressive_Collapse_0of5"
 REGIME_PERMISSIVE = "Permissive_Collapse_0of5"
+# The part before the brackets is the rule that assigns the regime (see classify_pool). The
+# part in brackets of the last two notes is an interpretation: no pocket size is computed.
 REGIME_NOTES: Dict[str, str] = {
     REGIME_RANK0_ACCURATE: "Top-confidence draw within 2.0 A of own crystal",
     REGIME_SELECTION_MISS: "Accurate mode sampled in pool (>=1/5) but missed by rank 0",
-    REGIME_COMPRESSIVE: "0/5 accurate with PoseBusters steric clash (constricted wrong pocket)",
-    REGIME_PERMISSIVE: "0/5 accurate and 0/5 steric clashes (spacious/alternate wrong pocket)",
+    REGIME_COMPRESSIVE: "0/5 accurate with PoseBusters steric clash (interpretation, not measured: constricted wrong pocket)",
+    REGIME_PERMISSIVE: "0/5 accurate and 0/5 steric clashes (interpretation, not measured: spacious/alternate wrong pocket)",
 }
 
 # --- Output files ---------------------------------------------------------------------------------

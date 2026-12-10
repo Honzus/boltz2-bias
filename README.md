@@ -375,7 +375,9 @@ Figures are in `results/figures/`, each as `.svg` and `.png`.
 
 Three texts inside the generated files need a warning:
 
-- The subtitle "Same root cause" in panel B of fig4 is a hypothesis. It was not tested.
+- The subtitle of panel B of fig4 begins with "Hypothesis (not tested)". It names one possible
+  cause, a stiff backbone prior, for both the steric overlap and the ejected ligands. No
+  experiment in this repository tests it.
 - "Regime 1" and "Regime 2" in fig4 mean potentials off and potentials on. They are not
   related to Regimes I, II, IIIa and IIIb in fig6 and REPORT.md.
 - The column `regime` of `t8` uses other names. `Compressive_Collapse_0of5` is Regime IIIa and
@@ -400,8 +402,8 @@ What is checked:
   the tables.
 - `make verify` runs the unit tests and then the claim checker
   `combined_study/check_report_claims.py`. Each entry of `combined_study/claims.yaml` names a
-  document (`README.md`, `docs/GLOSSARY.md`, `docs/PIPELINE.md`, `REPORT.md` or a Python
-  source file), a snippet
+  document (`README.md`, `docs/GLOSSARY.md`, `docs/PIPELINE.md`, `REPORT.md`, a Python
+  source file, or a written table or figure under `results/`), a snippet
   of text in it, and the table cell that the number in the snippet must equal. This ties
   quoted numbers, and numbers typed by hand into table notes and figure texts, to the tables.
   It is a partial check: it covers the numbers listed in `claims.yaml`, not every number in
@@ -410,9 +412,12 @@ What is checked:
   being hidden. Such a claim records both numbers: the one in the table and the one the
   document prints. `make verify` does not fail on these claims; `make verify-strict` does, and
   is meant for a release. `tests/test_claims.py` fixes their number, so a new one cannot be
-  added unnoticed. At present every remaining known difference is in a sentence typed by hand
-  into a generated file: notes in `t3` and `t4`, and labels in fig1 and fig6. These texts are
-  known to disagree with the data, and the tables and figures still carry them.
+  added unnoticed. At present there is no known difference. The last 8 were in sentences typed
+  by hand into generated files (notes in `t3` and `t4`, labels in fig1 and fig6). They were
+  corrected in one deliberate change of these files: only text changed, no computed or plotted
+  value, and `results/MANIFEST.sha256` was rewritten for the files concerned (`t3`, `t4`, `t8`,
+  fig1, fig2, fig4, fig5 and fig6). Where it was possible, the code now fills such a number in
+  from the table instead of holding a typed copy.
 
 What is not covered:
 

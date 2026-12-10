@@ -140,9 +140,11 @@ IPTM_GATE_SELECTED = 0.98
 # ==================================================================================================
 # HAND-WRITTEN TEXT THAT CONTAINS NUMBERS
 # --------------------------------------------------------------------------------------------------
-# Each text below is copied into a table cell exactly as it is written here. The numbers inside
-# were typed by hand: the code does not compute them. The comment above a text says where each
-# number can be looked up, so that a checker can compare them with the data.
+# Each text below is copied into a table cell. A part in curly brackets, such as {sr_max:.2f},
+# is filled in by the code from an input table (the comment above the text says by which
+# function). Every other number in these texts was typed by hand: the code does not compute it.
+# The comment above a text says where each hand-typed number can be looked up, so that a checker
+# can compare them with the data.
 #
 # Short names used in these comments:
 #   B:<name>   data/cohort_b/tables/<name>.csv
@@ -151,19 +153,21 @@ IPTM_GATE_SELECTED = 0.98
 #   A:master   data/cohort_a/master_comparison_table.csv
 #   oof        results/tables/bound300_oof_predictions.csv (made by warning_evaluation.py)
 #   upstream   a statement from a report of the upstream study; the number is not in data/
-# "Not reproduced" marks a number that the named column does not give with today's data/.
 #
-# Every text is one long line on purpose: it can be searched for as a whole, and the tables
-# must stay byte-identical. Do not reword these texts as part of a code clean-up.
+# Every text is one long line on purpose: it can be searched for as a whole. A reworded text
+# changes the bytes of its table. That needs a deliberate update of results/MANIFEST.sha256
+# (docs/PIPELINE.md, step 8) and of the claims in claims.yaml that quote the text.
 # ==================================================================================================
 
 # --- t3, column `reconciliation_note`: the 4 proteins that are in both cohorts (key = Cohort A name)
+# The {...} parts of the t3 notes are filled in by `t3_note_numbers`.
 T3_BRIDGE_NOTES: Dict[str, str] = {
     # 0.28x, "of the 6 decoy targets": B:stage4_phase3_decoys ratio_decoy_to_cognate_ah (GRIA2; 6 rows).
-    # 0.66->1.00: B:stage4_mitigation_m3_multimsa var_ratio_pc1 (GRIA2), msa_full_k5 -> pool_best_iptm_k15;
-    #   the msa_d16 arm alone gives 0.98 (B:stage4_phase2_arms, ablation_2c_msa).
+    # 0.66->1.00: B:stage4_mitigation_m3_multimsa var_ratio_pc1 (GRIA2), msa_full_k5 -> pool_best_iptm_k15.
+    #   The pool puts the samples of three MSA depths together (full, d64, d16).
+    # Filled in: B:stage4_phase2_arms var_ratio_pc1 (GRIA2, ablation_2c_msa, arm msa_d16), the d16 arm alone.
     # "s9": a section of the upstream stage4_failure_report.md.
-    "GRIA2": "Consistent across cohorts: tracks crystal PC1, lowest decoy/cognate pocket-shift ratio of the 6 decoy targets (0.28x), and passes A/B switching in both step scales. The msa_d16 var_PC1 gain (0.66->1.00) is exploratory and within upstream run-to-run drift (stage4_failure_report.md s9).",
+    "GRIA2": "Consistent across cohorts: tracks crystal PC1, lowest decoy/cognate pocket-shift ratio of the 6 decoy targets (0.28x), and passes A/B switching in both step scales. The multi-MSA pool (full+d64+d16) var_PC1 gain (0.66->1.00; d16 alone {gria2_var_d16:.2f}) is exploratory and within upstream run-to-run drift (stage4_failure_report.md s9).",
     # prho=0.279: B:stage3_q2_per_residue prho_pred (MK14, atoms=all, variant=ident_matched).
     # 0.711, 1.34: B:stage4_subspace_pca abs_pearson_pc1, var_ratio_pc1 (MK14, atom_kind=ca).
     # 0.66 A, 2/5: A:scores own_pocket_rmsd, wrong_pocket (MAPK14, state A, arm scale15).
@@ -181,11 +185,11 @@ T3_BRIDGE_NOTES: Dict[str, str] = {
 T3_EXEMPLAR_NOTES: Dict[str, str] = {
     # 0.91-0.96: B:stage4_subspace_pca abs_pearson_pc1 (BACE1, atom_kind=ca: 0.91) and
     #   B:stage4_phase2_arms abs_pearson_pc1 (BACE1, msa_full: 0.96; the other BACE1 arms are 0.95-0.98).
-    # Sr<=0.49: B:stage4_phase2_arms Sr_matched (BACE1, ablation_2c_msa and ablation_2d_inference) and
-    #   B:stage4_mitigation_m3_multimsa Sr_matched (pool_oracle_k15). Not reproduced: three arms are
-    #   0.50-0.51 (msa_d64, msa_d16, pot_off_r3).
+    # Filled in: the largest Sr_matched of BACE1 over the arms of B:stage4_phase2_arms in the
+    #   experiments T3_BACE1_SR_ABLATIONS (MSA depths; potentials and recycles 1-10) and the row
+    #   pool_oracle_k15 of B:stage4_mitigation_m3_multimsa (the k=15 oracle).
     # 2.12x: B:stage4_phase3_decoys ratio_decoy_to_cognate_ah (BACE1). "seed 0", "H-Prior": upstream.
-    "BACE1": "Pose accurate (|r(PC1)|=0.91-0.96) with amplitude shrinkage Sr<=0.49 across MSA depths, recycles 1-10 and a k=15 oracle; decoy shift 2.12x. One target, seed 0; H-Prior was falsified upstream on this target, so the shrinkage is a stable observation, not a localized mechanism.",
+    "BACE1": "Pose accurate (|r(PC1)|=0.91-0.96) with amplitude shrinkage Sr<={bace1_sr_max:.2f} across MSA depths, recycles 1-10 and a k=15 oracle; decoy shift 2.12x. One target, seed 0; H-Prior was falsified upstream on this target, so the shrinkage is a stable observation, not a localized mechanism.",
     # 3/24->12/24: B:stage4_phase2_arms pose_success_rate x n_scored (INHA, ablation_2a_context,
     #   monomer_matched -> context_restored). ~0.01x: var_ratio_pc1 of the same two rows.
     # 7/10->2/10: B:stage4_phase3_push ejected (targets INHA_bare -> INHA_with_NAD). "H-Ctx-1": upstream.
@@ -204,6 +208,8 @@ T3_EXEMPLAR_NOTES: Dict[str, str] = {
     # 0/15, 9.10 A: B:stage4_phase3_null n_violations / n_edits, med_f_sample_p95 (PPARG).
     "PPARG": "Stochastic-instability false alarm: holo_self_floor=3.05 A (the only target of 11 above a 2.0 A cut-off chosen on the same panel), dPkt->xtal=-5.89 A, 0/15 null-edit violations against a 9.10 A self-noise ceiling.",
 }
+# The two experiments of B:stage4_phase2_arms (column `ablation`) that the BACE1 note of t3 covers.
+T3_BACE1_SR_ABLATIONS: Tuple[str, ...] = ("ablation_2c_msa", "ablation_2d_inference")
 
 # --- t4, row "Reverse-SDE Sampler" (Cohort A: step_scale 1.5 -> 1.2)
 # 15: number of Cohort A proteins (rows of A:cases).
@@ -213,10 +219,11 @@ T4_SAMPLER_SCOPE = "All 15 moving targets"
 T4_SAMPLER_SPREAD_CHANGE = "+38%"
 # 20/30, 5/15: A:master bound_accurate_of_30, both_own_of_15 (oracle rows; 5/15 is arm scale12).
 # 9/30: A:scores, inputs (protein x ligand) whose 5 samples all have wrong_pocket = 1 in both arms.
-T4_SAMPLER_ORACLE_CEILING = "20/30 bound, 5/15 both_own, 9/30 persistent 0/5 misses"
+T4_SAMPLER_ORACLE_CEILING = "20/30 bound, 5/15 both_own, 9/30 inputs 0/5 in both arms"
 # 12/15: t2 arm_proteins_higher_spread_12vs15. p=0.10 (Holm-adjusted): upstream.
-# 0/5: see 9/30 above. "Single seed." describes how Cohort A was run; it is not a number from data/.
-T4_SAMPLER_VERDICT = "Spread increases (12/15 proteins; Holm-adjusted p=0.10 upstream); accuracy unchanged; 0/5 inputs persist. Single seed."
+# 0/5: see 9/30 above. "Seed 0 only." describes the two arms used here (the upstream study later
+#   added seed 1); it is not a number from data/.
+T4_SAMPLER_VERDICT = "Spread increases (12/15 proteins; Holm-adjusted p=0.10 upstream); accuracy unchanged; 0/5 inputs persist. Seed 0 only."
 
 # --- t4, row "Prior / Conditioning" (Cohort B: predictions without and with the ligand)
 # 8 primaries, 3 controls: B:stage4_phase2b_q1 tier.
@@ -235,13 +242,14 @@ T4_PRIOR_VERDICT = "Apo and holo ensembles overlap on PC1 for 6/8 primaries; spr
 
 # --- t4, rows "Trunk Context Input" (Cohort B: a missing partner molecule is added to the input)
 # One entry per target, in table order. `added` is the partner molecule that was added back.
+# The {...} parts are filled in by `context_rows`.
 T4_CONTEXT_TEXT: Dict[str, Dict[str, str]] = {
     "INHA": {
         "added": "+NAD",
-        # Sr=0.36, var_PC1=0.01: B:stage4_phase2_arms Sr_matched, var_ratio_pc1 (INHA, ablation_2a_context,
-        #   context_restored). Not reproduced as a "k=5 oracle": B:stage4_mitigation_m2_selection
-        #   (INHA, oracle_best_k5) has Sr_matched 0.34.
-        "oracle_ceiling": "INHA k=5 oracle stays Sr=0.36, var_PC1=0.01",
+        # Filled in: B:stage4_mitigation_m2_selection Sr_matched and var_ratio_pc1 (INHA, oracle_best_k5):
+        #   the best of the 5 samples, picked with the crystal structure. (The +NAD arm itself is in
+        #   the `intervened_metric` cell of the same row.)
+        "oracle_ceiling": "INHA k=5 oracle stays Sr={inha_oracle_sr:.2f}, var_PC1={inha_oracle_var_pc1:.2f}",
         # 3/24->12/24: B:stage4_phase2_arms pose_success_rate x n_scored (monomer_matched -> context_restored).
         # ~0.01: var_ratio_pc1 of the same two rows. "H-Ctx-1": upstream.
         "ml_verdict": "EXPLORATORY (H-Ctx-1 NOT confirmed upstream): pose 3/24->12/24 on INHA while var_PC1 stays ~0.01",
@@ -262,18 +270,19 @@ T4_CONTEXT_TEXT: Dict[str, Dict[str, str]] = {
 }
 
 # --- t4, rows "Trunk Evolutionary Prior (MSA)", column `ml_verdict` (one entry per target, in table order)
+# The {...} parts are filled in by `msa_rows`, with the numbers of the target of that row.
 T4_MSA_VERDICTS: Dict[str, str] = {
-    # 0.44-0.50: B:stage4_phase2_arms Sr_matched (BACE1, ablation_2c_msa: msa_full .. msa_empty) and
-    #   B:stage4_mitigation_m3_multimsa Sr_matched (pool_oracle_k15). Not reproduced: those values
-    #   are 0.45-0.51. "H-Prior FALSIFIED": upstream.
-    "BACE1": "H-Prior FALSIFIED upstream on this target: Sr flat (0.44-0.50) from full MSA to empty MSA and k=15 oracle",
+    # Filled in: the smallest and the largest Sr_matched of BACE1 over the four arms of
+    #   ablation_2c_msa in B:stage4_phase2_arms (msa_full, msa_d64, msa_d16, msa_empty) and the row
+    #   pool_oracle_k15 of B:stage4_mitigation_m3_multimsa. "H-Prior FALSIFIED": upstream.
+    "BACE1": "H-Prior FALSIFIED upstream on this target: Sr flat ({sr_min:.2f}-{sr_max:.2f}) from full MSA to empty MSA and k=15 oracle",
     # 0.66->1.00, 0.69->0.91: B:stage4_mitigation_m3_multimsa var_ratio_pc1, abs_pearson_pc1 (GRIA2),
     #   msa_full_k5 -> pool_best_iptm_k15.
     # 0.75 vs 0.61: B:stage4_phase2_arms Sr_matched (GRIA2), arm holo_k5 vs arm msa_full.
     "GRIA2": "EXPLORATORY: d16 / multi-MSA pool raises var_PC1 0.66->1.00 and |r| 0.69->0.91, but the effect is within upstream run-to-run drift (holo_k5 vs msa_full Sr 0.75 vs 0.61)",
-    # 0.58->1.05: B:stage4_mitigation_m3_multimsa spread_skill_ratio (DOT1L), msa_full_k5 -> pool_best_iptm_k15.
-    #   Not reproduced: the second value is 0.96 (the `intervened_metric` cell of the same row prints it).
-    "DOT1L": "Multi-MSA best_iptm raises spread/skill (0.58->1.05); d16 alone drifts off-axis",
+    # Filled in: B:stage4_mitigation_m3_multimsa spread_skill_ratio (DOT1L), msa_full_k5 -> pool_best_iptm_k15.
+    #   The second value is also printed in the `intervened_metric` cell of the same row ("s/s=").
+    "DOT1L": "Multi-MSA best_iptm raises spread/skill ({spread_skill_full:.2f}->{spread_skill_pool:.2f}); d16 alone drifts off-axis",
     # e3rd=0.03 A: B:stage4_mitigation_m3_multimsa excess_3rd (PKM2, pool_best_iptm_k15).
     # 141.5x: B:stage4_phase2_arms var_ratio_pc1 (PKM2, ablation_2c_msa, msa_empty).
     "PKM2": "Rigid control stays null under d64/d16 (e3rd=0.03 A); msa_empty produces large off-axis variance (141.5x)",
@@ -586,7 +595,7 @@ def build_t2_matched_triple_master(
 
 
 def load_cohort_b_by_target(paths: StudyPaths) -> Dict[str, pd.DataFrame]:
-    """Read the seven Cohort B tables that t3 uses, each with one row per target (index = target name)."""
+    """Read the seven Cohort B tables behind the t3 columns, each with one row per target (index = target name)."""
     target_verdicts = cohort_b_table(paths, "stage3_q2_verdicts.csv")
     per_residue = cohort_b_table(paths, "stage3_q2_per_residue.csv")
     pca = cohort_b_table(paths, "stage4_subspace_pca.csv")
@@ -654,6 +663,22 @@ def cohort_a_columns(
     return columns
 
 
+def t3_note_numbers(paths: StudyPaths) -> Dict[str, float]:
+    """The numbers that fill the {...} parts of the hand-written t3 notes.
+
+    Reads stage4_phase2_arms and stage4_mitigation_m3_multimsa (the two tables that t4 also uses).
+    """
+    arms = cohort_b_table(paths, "stage4_phase2_arms.csv")
+    multi_msa = cohort_b_table(paths, "stage4_mitigation_m3_multimsa.csv")
+    bace1_arms = arms[(arms["target"] == "BACE1") & arms["ablation"].isin(T3_BACE1_SR_ABLATIONS)]
+    bace1_oracle = strategy_result(multi_msa, "BACE1", "pool_oracle_k15")
+    gria2_reduced_msa = ablation_arm(arms, "ablation_2c_msa", "msa_d16", "GRIA2")
+    return {
+        "bace1_sr_max": max(float(bace1_arms["Sr_matched"].max()), float(bace1_oracle["Sr_matched"])),
+        "gria2_var_d16": float(gria2_reduced_msa["var_ratio_pc1"]),
+    }
+
+
 def build_t3_bridge_targets(
     paths: StudyPaths,
     oof_df: pd.DataFrame,
@@ -661,9 +686,11 @@ def build_t3_bridge_targets(
     """Write t3: Cohort A and Cohort B numbers side by side for the proteins that are in both cohorts.
 
     4 rows for the shared proteins (BRIDGE_TARGETS) and 5 rows for further Cohort B targets
-    (MECHANISTIC_EXEMPLARS; their Cohort A columns are empty). Each row ends with a hand-written note.
+    (MECHANISTIC_EXEMPLARS; their Cohort A columns are empty). Each row ends with a hand-written
+    note; the {...} parts of a note are filled in from `t3_note_numbers`.
     """
     cohort_b = load_cohort_b_by_target(paths)
+    note_numbers = t3_note_numbers(paths)
     all_scores = load_scores(paths)
     cases = pd.read_csv(paths.require(paths.cohort_a_dir / "cases.csv")).set_index("case")
 
@@ -676,7 +703,7 @@ def build_t3_bridge_targets(
         }
         row.update(cohort_b_columns(cohort_b_target, cohort_b))
         row.update(cohort_a_columns(cohort_a_protein, cases, all_scores, oof_df))
-        row["reconciliation_note"] = T3_BRIDGE_NOTES[cohort_a_protein]
+        row["reconciliation_note"] = T3_BRIDGE_NOTES[cohort_a_protein].format(**note_numbers)
         rows.append(row)
 
     for cohort_b_target in MECHANISTIC_EXEMPLARS:
@@ -686,7 +713,7 @@ def build_t3_bridge_targets(
             "cohortB_target": cohort_b_target,
         }
         row.update(cohort_b_columns(cohort_b_target, cohort_b))
-        row["reconciliation_note"] = T3_EXEMPLAR_NOTES[cohort_b_target]
+        row["reconciliation_note"] = T3_EXEMPLAR_NOTES[cohort_b_target].format(**note_numbers)
         rows.append(row)
 
     table = pd.DataFrame(rows)
@@ -744,11 +771,17 @@ def prior_row(apo_vs_holo: pd.DataFrame) -> Dict[str, object]:
     }
 
 
-def context_rows(arms: pd.DataFrame) -> List[Dict[str, object]]:
+def context_rows(arms: pd.DataFrame, selection: pd.DataFrame) -> List[Dict[str, object]]:
     """t4 rows for three targets predicted without and with a partner molecule they have in the crystals.
 
     pose = share of units whose ligand is placed correctly; mispl = share placed more than 4 A off.
+    `selection` (stage4_mitigation_m2_selection) gives the k=5 oracle of INHA for its hand-written cell.
     """
+    inha_oracle = strategy_result(selection, "INHA", "oracle_best_k5")
+    text_numbers = {
+        "inha_oracle_sr": float(inha_oracle["Sr_matched"]),
+        "inha_oracle_var_pc1": float(inha_oracle["var_ratio_pc1"]),
+    }
     rows: List[Dict[str, object]] = []
     for target, text in T4_CONTEXT_TEXT.items():
         without = ablation_arm(arms, "ablation_2a_context", "monomer_matched", target)
@@ -760,7 +793,7 @@ def context_rows(arms: pd.DataFrame) -> List[Dict[str, object]]:
             "target_scope": target,
             "baseline_metric": f"pose={100*without['pose_success_rate']:.1f}%, mispl={100*without['frac_misplaced_4A']:.1f}%, Sr={without['Sr_matched']:.2f}, var_PC1={without['var_ratio_pc1']:.2f}",
             "intervened_metric": f"pose={100*restored['pose_success_rate']:.1f}%, mispl={100*restored['frac_misplaced_4A']:.1f}%, Sr={restored['Sr_matched']:.2f}, var_PC1={restored['var_ratio_pc1']:.2f}, |r|={restored['abs_pearson_pc1']:.2f}",
-            "oracle_ceiling": text["oracle_ceiling"],
+            "oracle_ceiling": text["oracle_ceiling"].format(**text_numbers),
             "ml_verdict": text["ml_verdict"],
         })
     return rows
@@ -780,6 +813,15 @@ def msa_rows(arms: pd.DataFrame, multi_msa: pd.DataFrame) -> List[Dict[str, obje
         pool_iptm = strategy_result(multi_msa, target, "pool_best_iptm_k15")
         pool_centroid = strategy_result(multi_msa, target, "pool_centroid_k15")
         pool_oracle = strategy_result(multi_msa, target, "pool_oracle_k15")
+        # The numbers that fill the {...} parts of the hand-written verdict of this target.
+        msa_arms = arms[(arms["ablation"] == "ablation_2c_msa") & (arms["target"] == target)]
+        sr_of_msa_arms_and_oracle = [float(sr) for sr in msa_arms["Sr_matched"]] + [float(pool_oracle["Sr_matched"])]
+        verdict_numbers = {
+            "sr_min": min(sr_of_msa_arms_and_oracle),
+            "sr_max": max(sr_of_msa_arms_and_oracle),
+            "spread_skill_full": float(strategy_result(multi_msa, target, "msa_full_k5")["spread_skill_ratio"]),
+            "spread_skill_pool": float(pool_iptm["spread_skill_ratio"]),
+        }
         rows.append({
             "architectural_component": "Trunk Evolutionary Prior (MSA)",
             "intervention": "MSA full -> d16 -> empty + pool(full+d64+d16, k=15)",
@@ -788,7 +830,7 @@ def msa_rows(arms: pd.DataFrame, multi_msa: pd.DataFrame) -> List[Dict[str, obje
             "baseline_metric": f"full: Sr={full['Sr_matched']:.2f}, |r|={full['abs_pearson_pc1']:.2f}, var={full['var_ratio_pc1']:.2f}, s/s={full['spread_skill_ratio']:.2f}",
             "intervened_metric": f"d16: Sr={reduced['Sr_matched']:.2f}, var={reduced['var_ratio_pc1']:.2f}; empty: var={empty['var_ratio_pc1']:.2f}; pool_iptm: Sr={pool_iptm['Sr_matched']:.2f}, var={pool_iptm['var_ratio_pc1']:.2f}, s/s={pool_iptm['spread_skill_ratio']:.2f}; centroid Sr={pool_centroid['Sr_matched']:.2f}",
             "oracle_ceiling": f"pool_oracle_k15: Sr={pool_oracle['Sr_matched']:.2f}, var_PC1={pool_oracle['var_ratio_pc1']:.2f}, med_err={pool_oracle['med_pocket_err']:.2f} A",
-            "ml_verdict": verdict,
+            "ml_verdict": verdict.format(**verdict_numbers),
         })
     return rows
 
@@ -850,7 +892,7 @@ def build_t4_intervention_table(
     multi_msa = cohort_b_table(paths, "stage4_mitigation_m3_multimsa.csv")
 
     rows: List[Dict[str, object]] = [sampler_row(t2_df), prior_row(apo_vs_holo)]
-    rows.extend(context_rows(arms))
+    rows.extend(context_rows(arms, selection))
     rows.extend(msa_rows(arms, multi_msa))
     rows.append(inference_row(arms))
     rows.append(averaging_row(selection))

@@ -27,13 +27,14 @@ from combined_study.check_report_claims import (
 # The number of claims marked known_difference in claims.yaml. Each one is an open disagreement
 # between a document and its table. Lower this number when one is resolved. Raising it means a
 # new disagreement was accepted instead of fixed, which should be a deliberate decision.
-# The 8 that are left are all in texts typed by hand into the code (figures.py: 3,
-# cross_study_tables.py: 5). These texts are written into the figures fig1 and fig6 and into the
-# tables t3 and t4, so correcting them changes result files and results/MANIFEST.sha256.
-# README.md, docs/GLOSSARY.md and REPORT.md have none.
-N_KNOWN_DIFFERENCES = 8
-# The only files in which a known difference may stand.
-DOCUMENTS_WITH_KNOWN_DIFFERENCES = {"combined_study/figures.py", "combined_study/cross_study_tables.py"}
+# None is left. The last 8 were in texts typed by hand into the code (figures.py: 3,
+# cross_study_tables.py: 5) and written into the figures fig1 and fig6 and the tables t3 and t4.
+# They were corrected in one deliberate change of those result files and of
+# results/MANIFEST.sha256; where possible the code now fills the number in from the table.
+N_KNOWN_DIFFERENCES = 0
+# The only files in which a known difference may stand. The set is empty: a new known difference
+# has to be added here as well as counted above.
+DOCUMENTS_WITH_KNOWN_DIFFERENCES: set[str] = set()
 
 
 class TestClaims(unittest.TestCase):

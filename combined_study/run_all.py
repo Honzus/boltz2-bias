@@ -38,7 +38,7 @@ from combined_study.cross_study_tables import (
     build_t1_benchmark_grounding,
     build_t2_matched_triple_master,
     build_t3_bridge_targets,
-    build_t4_causal_localization,
+    build_t4_intervention_table,
     build_t5_counterfactuals_and_physics,
 )
 from combined_study.figures import generate_all_figures
@@ -136,7 +136,7 @@ def step_tables(paths: StudyPaths, tables: Tables) -> None:
     t1_df = build_t1_benchmark_grounding(paths)
     t2_df = build_t2_matched_triple_master(paths, oof_df)
     t3_df = build_t3_bridge_targets(paths, oof_df)
-    t4_df = build_t4_causal_localization(paths, t2_df)
+    t4_df = build_t4_intervention_table(paths, t2_df)
     t5_df = build_t5_counterfactuals_and_physics(paths, oof_df)
     print(
         f"      Wrote t1 ({len(t1_df)} rows), t2 ({len(t2_df)} rows), t3 ({len(t3_df)} rows), "

@@ -1,58 +1,432 @@
-# Sensitivity Without Switching (`ml-project-combined`)
+# Sensitivity without switching: a combined study of Boltz-2 pocket predictions
 
-Unified, reproducible study combining:
-- **Cohort A (Main Experimental Spine, copied from `ml-project2-2` into `data/cohort_a/`):** 15 sequence-identical moving-pocket triples (`apo`, `holo A`, `holo B`, $\Delta \ge 2.0\text{ Å}$ Cα; 45 X-ray crystals, 44/45 pre-cutoff), 450 controlled NVIDIA H200 Boltz-2 diffusion draws (`step_scale` `1.5` vs. `1.2` $\times$ 5 samples), and 300-sample LOPO/LOFO selective-prediction evaluation.
-- **Cohort B (Population Grounding, Exploratory Stage 4 Ablations & Counterfactuals, copied from `ml-project2` into `data/cohort_b/`):** 25 tiered targets across 3,507 PDB entries (5,714 units, same-ligand & same-space-group noise floors, Stage 2 Flexpert-3D vs. B-factor baseline, Stage 3 per-residue partial $\rho$, 1,495 Stage 4 ablation GPU jobs (exploratory: upstream pre-registered tests H-Ctx-1/H-Init-1 not confirmed, H-Prior falsified; see REPORT.md §7), and 559 synthetic counterfactual complexes).
-- **New Zero-Leakage Physical Bridge (`combined_study/`):** AST-verified zero-leakage PoseBusters Bondi van der Waals steric-clash and peer ligand-pose dispersion extractor over all 300 Cohort A bound mmCIFs, unified 15-fold LOPO & 6-fold Leave-One-Superfamily-Out (LOFO) selective UQ benchmarks, Cohort A/B reconciliation tables (`t1`–`t8`) plus robustness tables `t9` (accuracy cut-off sensitivity) and `t10` (paired protein-clustered AUROC differences, severe-clash threshold sweep), and six publication-grade vector SVG + 240-DPI PNG figures.
+This repository combines two earlier studies of the protein structure predictor Boltz-2 and
+adds a new analysis on top of them. It rebuilds ten tables and six figures from input files
+stored in `data/`. You do not need biology knowledge. Terms are defined in
+[docs/GLOSSARY.md](docs/GLOSSARY.md) and in section 9 below. The full technical report is
+[REPORT.md](REPORT.md).
 
-## Start Reading
-- **[`REPORT_PLAIN.md`](REPORT_PLAIN.md)** — Plain-English report (revised 2026-12-07).
-- **[`REPORT.md`](REPORT.md)** — Unified technical report (methods, tables, literature, caveats and a provenance disclosure for Cohort B). Revised 2026-12-07 after an internal referee review.
-- **[`EXPLAINER.md`](EXPLAINER.md)** — Short 5-minute executive summary companion.
+## 1. What this project is
 
-## Repository Map
-| Path | Role |
-|---|---|
-| `data/cohort_a/`, `data/cohort_b/` | Input data copied from the two upstream repositories (Cohort A: 7 tables and 600 predicted-structure files; Cohort B: 22 tables). Each has a `SOURCE.md` stating where every file comes from |
-| `data/MANIFEST.sha256` | SHA-256 checksums of every input file (`make check-inputs`) |
-| `combined_study/config.py` | Repo-relative paths (`data/`, `results/`), 6-superfamily & 4-bridge-target registries |
-| `combined_study/clash_features.py` | Zero-leakage extractor for internal + PoseBusters steric clash + peer ligand RMSD features (AST-audited: zero crystal/label imports) |
-| `combined_study/warning_evaluation.py` | 15-fold LOPO & 6-fold LOFO evaluation, 5,000-replicate protein-clustered bootstraps, Simpson's paradox hierarchy, Compressive-vs.-Permissive taxonomy (`t7`, `t8`) |
-| `combined_study/robustness.py` | Robustness tables `t9` (accuracy cut-off sensitivity) and `t10` (paired AUROC differences, severe-clash threshold sweep) |
-| `combined_study/cross_study_tables.py` | Strict non-pooling cross-study tables (`t1`–`t5`) bridging Cohort A and Cohort B |
-| `combined_study/loading.py` | Shared helpers: read the Cohort A score tables, read one Cohort B table, pick the lowest-risk sample of an input |
-| `combined_study/figures.py` | Cohesive vector SVG + 240-DPI PNG generator for Figures 1–6 |
-| `combined_study/svg.py` | Drawing helpers used by `figures.py`: colour palette, text escaping, SVG header, and saving SVG + PNG |
-| `combined_study/sync_inputs.py` | Maintainer script that copies the inputs from checkouts of the upstream repositories into `data/` (not needed to reproduce the study) |
-| `combined_study/check_reproducible.py`, `checksums.py` | Checksum comparison of results (`make check-reproducible`) and inputs (`make check-inputs`) |
-| `combined_study/run_all.py` | Single deterministic entrypoint rebuilding tables `t1`–`t10` and `fig1`–`fig6` (`make all`, i.e. `python -m combined_study.run_all`); `--only STEP[,STEP]` runs single steps and `--out-dir DIR` writes somewhere other than `results/` |
-| `tests/test_clash_features.py`, `test_results.py`, `test_inputs.py` | Automated `unittest` suite: AST zero-leakage audit, Kabsch/vdW unit test and feature parity check; numbers in the committed tables; input checksums and completeness of the deliverables |
-| `results/MANIFEST.sha256` | SHA-256 checksums of every table CSV and figure SVG (`make check-reproducible`) |
-| `results/tables/t1..t10.csv` | All 10 study tables (+ `bound300_oof_predictions.csv`) |
-| `results/figures/fig1..fig6.{svg,png}` | All 6 publication figures |
+### The question
 
-## What the data support (short version)
-- Boltz-2 at default settings places both ligands nearer their own crystal in 3/15 proteins (rank 0) and 4–5/15 under a crystal oracle, although 44/45 reference structures pre-date its training cutoff.
-- 10/30 bound inputs per arm have no sample within 2 Å of the crystal; 8 of these 20 pools have a best sample at 2.0–2.5 Å (`t9`).
-- Boltz `confidence_score` is the best error flag tested (pooled AUROC 0.81); no learned model or physics gate is distinguishable from it (`t10`).
-- Lower `step_scale` widens ensemble spread (12/15 proteins; Holm-adjusted p = 0.10) without changing accuracy.
-- Cohort B Stage 4 ablation and counterfactual results are exploratory; the upstream repository's pre-registered tests were not confirmed and its provenance record is incomplete (REPORT.md §7).
+Boltz-2 is a neural network that predicts the 3D shape of a protein together with a small
+molecule (a ligand) bound to it. The ligand sits in a cavity of the protein called the pocket.
+Many pockets are flexible: the same protein can have one pocket shape when it is empty, another
+with ligand A, and another with ligand B.
 
-## Non-Destructive & Protocol Separation Rules
-1. The upstream repositories `ml-project2-2` and `ml-project2` are **never modified**; this repository works on its own copy of their files in `data/`.
-2. Cohort A (Cα matched-triple RMSD, `potentials OFF`) and Cohort B (heavy-atom P2P `S/F`, crystal-PCA, `potentials ON/OFF`) are **never pooled** into a single averaged metric.
+We ask two things:
 
-## Reproduce Everything Offline (~2 min on CPU)
-Needs Python 3.12 with the packages in `requirements.txt` (`pip install -r requirements.txt`) and, for the PNG copies of the figures, the system tool `rsvg-convert` (package `librsvg`); without it only the SVG figures are written. Run from the repository root:
+1. When the ligand is swapped, does Boltz-2 change the pocket to the shape that belongs to the
+   new ligand, or does it predict one pocket shape whatever ligand it gets?
+2. Can a wrong pocket be flagged at prediction time, using only what Boltz-2 outputs and never
+   the experimental answer?
+
+### The two cohorts
+
+The data come from two sibling studies. This repository calls them Cohort A and Cohort B.
+
+- **Cohort A** (from the repository `ml-project2-2`) is a controlled experiment on 15 proteins.
+  Each protein has three experimental (X-ray crystal) structures with the same sequence: one
+  without a ligand (apo), one with ligand A and one with ligand B. The pocket differs by at
+  least 2.0 Å between apo and A, and between A and B. Boltz-2 was run on all 45 inputs, 5
+  samples each, under two sampler settings ("arms"): `step_scale` 1.5 (the default) and 1.2.
+  That gives 450 predicted structures. The upstream study also scored every prediction against
+  the crystals. This repository works with the 300 ligand-bound predictions (15 proteins x 2
+  ligands x 2 arms x 5 samples) and with those scores.
+- **Cohort B** (from the repository `ml-project2`) is a population-scale benchmark: 25 protein
+  targets with many crystal structures each (3,507 PDB entries, 5,714 protein-ligand units).
+  It was analysed upstream in four stages. Stage 1 measures how much crystal pockets differ
+  between ligands, compared with the experimental noise. It sorts the targets into 8 primary
+  (the pocket clearly moves), 6 secondary (it moves, with a caveat) and 11 control (not above
+  the noise). Stage 2 tests a baseline flexibility predictor. Stage 3 compares Boltz-2 with the
+  crystals. Stage 4 holds follow-up experiments: ablation runs (Boltz-2 run again with one
+  input or setting changed) and synthetic counterfactual complexes (a protein paired with a
+  ligand that was changed on purpose). REPORT.md gives their counts. This repository reads only
+  the finished summary tables of that study.
+
+Four proteins occur in both cohorts (`GRIA2`, `MAPK14`, `EGFR`, `HSP90AA1`).
+
+### What this repository adds
+
+- Clash and ligand-spread features for the 300 ligand-bound Cohort A predictions, computed
+  from the predicted structures alone (table `t6`).
+- An evaluation of 12 warning scores under leave-one-protein-out (LOPO) and
+  leave-one-superfamily-out (LOFO) cross-validation (`t7`), and a sorting of the 60 pools of 5
+  samples into four outcome types (`t8`).
+- Two robustness tables (`t9`, `t10`).
+- Five cross-study tables that put the two cohorts side by side (`t1` to `t5`).
+- Six figures.
+
+Two rules hold everywhere. The upstream repositories are never modified: this repository
+works on its own copy of their files in `data/`. And the two cohorts are never pooled into one
+number, because they measure different things (see section 10).
+
+### Headline findings
+
+Each finding is given with the caveat that REPORT.md attaches to it. Full numbers and tests
+are in [REPORT.md](REPORT.md).
+
+- **Residue-level sensitivity, but little switching between pocket shapes.** In the 8 primary
+  targets of Cohort B, the per-residue movement that Boltz-2 predicts correlates with the
+  movement seen in crystals, after crystal softness and disorder are regressed out (partial
+  Spearman ρ = 0.468, positive in 8/8 targets, p = 0.0039). That p-value equals 1/256, the
+  smallest value an 8-target sign-flip test can return. At the level of whole targets the
+  result is not significant: 5/8 primary targets pass against 3/11 controls (Fisher p = 0.144).
+  In Cohort A, the top-ranked predictions (rank 0) place both ligands nearer their own crystal
+  in 3/15 proteins at `step_scale` 1.5 and in 2/15 at 1.2. In 10 and 12 of 15 proteins both
+  land nearer the same crystal. Picking the best of 5 samples with the crystal answer (an
+  oracle) gives 4/15 and 5/15. This happens although nearly all reference structures were
+  released before Boltz-2's training cutoff (REPORT.md gives the count). Overlap with the
+  training set was checked by release date only; ligand-level overlap was not checked.
+- **Lower `step_scale` widens the spread of the samples and does not change accuracy.** From
+  1.5 to 1.2 the mean pocket spread among the samples of an input grows by +38% (0.971 Å to
+  1.339 Å). It is higher in 12/15 proteins. The paired Wilcoxon test gives p = 0.026
+  unadjusted. REPORT.md adds that the upstream study ran several pre-specified paired tests
+  and that this p-value is above 0.05 after the Holm adjustment for them. Three proteins drive
+  the mean gain (`MET`, `MAP4K4`, `AURKA`); REPORT.md notes that the median per-protein spread
+  is unchanged. Rank-0 accuracy is 16/30 bound inputs in both arms. Picking the sample with
+  the highest `ligand_iptm` at `step_scale` 1.2 gives 18/30. That is the best of the six
+  selector x arm combinations, and REPORT.md reports that a sign test against rank 0 is far
+  from significant. It should be read as an observed maximum, not a validated improvement.
+  All predictions use one random seed.
+- **Most misses are sampling failures, not selection failures.** In each arm, 10/30 bound
+  inputs have no sample within 2 Å of their crystal. Most of these inputs fail in both arms.
+  No selection rule can repair such an input, so the oracle reaches only 20/30 where rank 0
+  reaches 16/30. The count depends on the cut-off: 8 of the 20 pools without an accurate
+  sample (10 per arm) have a best sample at 2.0–2.5 Å, and across cut-offs from 1.5 to 3.0 Å
+  rank-0 accuracy moves from 13 to 22 of 30 (`t9`).
+- **Boltz-2's own `confidence_score` is the best error flag tested.** Its pooled AUROC is 0.811
+  over the 300 bound samples, of which 133 are errors. The 4-feature logistic regression of
+  the upstream study reaches 0.743 under LOPO, and `confidence_score` beats it (paired
+  difference +0.068 [+0.018, +0.123]). Adding the clash and ligand-spread features gives 0.791.
+  That is not distinguishable from `confidence_score` alone (−0.020 [−0.067, +0.035]). A rule
+  that ranks severe clashes first and then low confidence has the highest pooled AUROC in the
+  table (0.828). But the paired difference is +0.017 [0.000, +0.055], and it vanishes when the
+  protein `GRIN1` is removed (0.804 against 0.803): the gain is one protein. The 10 samples
+  with a severe clash are all pocket errors, but they come from two inputs (`GRIN1_B`: 9,
+  `CDK2_A`: 1), and the 0.25 Å cut-off was chosen on the same data. This is two events, not a
+  precision estimate (`t10`). At equal effort, 31 of the 60 warnings issued by
+  `confidence_score` hit a wrong pocket.
+- **Holding out a whole superfamily lowers every learned model.** Under LOFO the learned
+  models drop to AUROC 0.53–0.59. The kinase fold is 180 of the 300 rows, so the model for that
+  fold is fit on 120 rows from 6 proteins. REPORT.md reads this primarily as a statement about
+  training-set size and intercept shift, not as evidence of a general cross-superfamily effect.
+- **`ligand_iptm` is a weak flag across proteins and a useful selector within a pool.** It has
+  the lowest pooled AUROC in `t7` (0.527), yet the best within-pool selection at `step_scale`
+  1.2 (18/30, with the caveat above).
+- **Some wrong pockets are not flagged by anything tested.** `t8` sorts the 60 pools into
+  descriptive categories: rank 0 accurate (32), selection miss (8), no accurate sample with a
+  steric clash (5), and no accurate sample without a clash (15). None of the six features
+  tested flags the clash-free pools. Whether other prediction-time signals could flag them was
+  not tested. The categories are labels for what was observed, not validated detectors.
+- **The Cohort B Stage 4 ablation and counterfactual results are exploratory.** Upstream, the
+  pre-registered tests H-Ctx-1 and H-Init-1 were not confirmed, and H-Prior was falsified on
+  its pre-registered targets. The runs use a single seed and at most 24 units per target. The
+  upstream provenance record is incomplete (REPORT.md section 7). REPORT.md therefore reports
+  these results as hypotheses. Two examples:
+  - On the target `BACE1`, the ratio `Sr` (predicted pocket difference between ligands, divided
+    by the crystal difference) stays at 0.44–0.50 across MSA depths, recycle counts, potentials
+    on or off, and a 15-sample oracle. This is a stable observation on one target. It is
+    consistent with, but does not prove, an origin in the model weights.
+  - One suite of the counterfactual complexes replaces the true ligand by foreign ligands of
+    matched size (decoys). `ligand_iptm` separates the true ligand from the decoys on four
+    targets (AUROC 0.92–1.00; 0.75 on `MAPK1`; 10 decoys per target). Yet the median decoy
+    score is still 0.945–0.964, and the predicted pocket still deforms by 91–212% of the
+    displacement seen with the true ligand (on `BACE1`, `MAPK1`, `DOT1L` and `PPARG`; not on
+    `GRIA2`). A cut-off of 0.98 rejects 95% of decoys, but it was selected on the same 136
+    complexes it is scored on, with no held-out targets.
+
+## 2. Quickstart
+
+No GPU is needed. All Boltz-2 predictions that the analysis reads are already in `data/`.
+
+Use Python 3.12. The Makefile runs the command `python` (`PY ?= python`), so the virtual
+environment must be active when you call `make`, or you must pass `PY=`.
+
 ```bash
-make all                 # rebuild tables t1..t10 and figures fig1..fig6 in results/ from data/
-make test                # unit tests
-make check-reproducible  # tables and SVG figures are byte-identical to results/MANIFEST.sha256
+git clone <repository-url> && cd <repository-directory>
+python3.12 -m venv .venv && source .venv/bin/activate   # `python` now means .venv/bin/python
+pip install -r requirements.txt
+make all                  # check the inputs, then rebuild tables t1..t10 and figures fig1..fig6
+make check-reproducible   # compare the rebuilt tables and SVG figures with results/MANIFEST.sha256
+make test                 # unit tests
+# Without activating the venv:  make PY=.venv/bin/python all
 ```
-`make help` lists all targets; `make check-inputs` verifies `data/`; `make PY=/path/to/python all` selects another interpreter.
 
-Each pipeline step also has its own target, in this order: `make features`, `make evaluate`, `make robustness`, `make tables`, `make figures`. To try a change without touching `results/`, write into another directory and compare it with the published checksums:
+- `make all` regenerates everything under `results/` from `data/`. It takes about 2 minutes on
+  a CPU. It first checks the input files against `data/MANIFEST.sha256` and stops if one
+  differs.
+- `make check-reproducible` regenerates nothing. Run it after `make all`. It prints any file
+  that differs from the committed checksums.
+- `make test` reads the tables in `results/`, so run it after `make all`. `make verify` runs
+  the same tests and then checks the numbers quoted in this file, in the glossary and in
+  REPORT.md against the tables (section 8).
+- PNG copies of the figures need the system tool `rsvg-convert` (package `librsvg`; it cannot
+  be installed with pip). Without it only the SVG figures are written. Nothing else depends on
+  the PNG files.
+- `make help` lists all targets. `make check-inputs` verifies `data/` on its own. Use
+  `make PY=/path/to/python all` to pick an interpreter.
+- Each pipeline step has its own target. The Makefile does not enforce the order, so use this
+  one: `make features`, `make evaluate`, `make robustness`, `make tables`, `make figures`. The
+  message "... not found. Run the step '...' first" means an earlier step has not run.
+
+To try a change without touching `results/`, write into another directory and compare it with
+the committed checksums:
+
 ```bash
 python -m combined_study.run_all --out-dir /tmp/try
 python -m combined_study.check_reproducible --results-dir /tmp/try
 ```
+
+## 3. Pipeline
+
+```
+ data/cohort_a/   Cohort A: score tables, 300 predicted structures + confidence files
+ data/cohort_b/   Cohort B: 22 finished summary tables
+        |
+        v   (first step of make all)   combined_study.run_all            -> nothing written
+   inputs: stop if a file under data/ differs from data/MANIFEST.sha256
+        |
+        v   make features              combined_study.clash_features     -> results/tables/t6
+   10 features per bound sample, from the predicted structure alone (no crystal information)
+        |
+        v   make evaluate              combined_study.warning_evaluation -> t7, t8,
+   12 warning scores, LOPO and LOFO cross-validation, outcome types        bound300_oof_predictions.csv
+        |
+        v   make robustness            combined_study.robustness         -> t9, t10
+   other cut-offs, paired AUROC differences, the comparison without GRIN1
+        |
+        v   make tables                combined_study.cross_study_tables -> t1, t2, t3, t4, t5
+   Cohort A and Cohort B side by side, never pooled
+        |
+        v   make figures               combined_study.figures (+ svg)    -> results/figures/fig1..fig6
+   hand-written SVG; PNG copies if rsvg-convert is installed
+        |
+        v   make check-reproducible    combined_study.check_reproducible    (checks results/)
+        v   make test                  tests/test_*.py
+        v   make verify                tests + combined_study.check_report_claims
+                                       (checks numbers quoted in README.md, docs/GLOSSARY.md and
+                                        REPORT.md, and numbers typed into the code)
+```
+
+`make all` runs the steps inputs, features, evaluate, robustness, tables and figures in one
+Python process (`python -m combined_study.run_all`). It does not run `check-reproducible`,
+`test` or `verify`. A longer description of every step is in [docs/PIPELINE.md](docs/PIPELINE.md).
+
+## 4. The inputs in `data/`
+
+This repository does not run Boltz-2 and does not read crystal structures. Both happened in
+the upstream studies. The inputs here are their outputs, copied into `data/` so that a clone
+of this repository is enough to rebuild everything.
+
+| Path | Content |
+|---|---|
+| `data/cohort_a/scores/scores_scale15.csv`, `scores_scale12.csv` | One row per predicted structure (225 per arm). Boltz confidence values and the distance (RMSD) of the predicted pocket from each crystal. These distances are the ground-truth labels of this study |
+| `data/cohort_a/predictions/<arm>/<PROTEIN>_<A or B>/` | The predicted structures of the ligand-bound inputs (mmCIF files) and Boltz's confidence files (JSON): 600 files |
+| `data/cohort_a/cases.csv` | One row per protein (15 rows): the three crystal structures, the two ligands, the pocket residues |
+| `data/cohort_a/master_comparison_table.csv` | Upstream's comparison of ways to choose one of the 5 samples (8 rows) |
+| `data/cohort_a/features_bound.csv` | Upstream's own four features of the 300 bound predictions. Read only by a test, which checks that this repository computes the same values |
+| `data/cohort_a/reference_origins.csv`, `heldout_risk_scores.csv` | Kept as a record. No code reads them |
+| `data/cohort_b/tables/stage*.csv` | The 22 summary tables of Cohort B, one or more per stage. Five of them are kept as a record only |
+| `data/cohort_a/SOURCE.md`, `data/cohort_b/SOURCE.md` | Where every file comes from: upstream repository, commit, original path |
+| `data/MANIFEST.sha256` | SHA-256 checksum of every file under `data/` |
+
+How they were obtained:
+
+- `python -m combined_study.sync_inputs` copies the files from checkouts of the two upstream
+  repositories. Its `PATH_MAP` lists every upstream path and its local path. You do not need to
+  run it to reproduce the study. It has no make target.
+- The two `SOURCE.md` files record the upstream repository, the commit and the date of the
+  copy. The Cohort A file also lists what was left out (for example the apo predictions and
+  the crystal structures).
+- The Cohort B tables are not committed in their upstream repository. They existed only as
+  files in a working tree, so `data/cohort_b/tables/` is their only versioned copy. See
+  `data/cohort_b/SOURCE.md` and the provenance disclosure in REPORT.md section 7.
+
+## 5. Repository layout
+
+| Path | Contents |
+|---|---|
+| `README.md` | This file |
+| `REPORT.md` | The full technical report with every result and its caveats |
+| `Makefile` | One target per pipeline step (`make help`) |
+| `requirements.txt` | Pinned Python packages |
+| `docs/GLOSSARY.md` | Every domain term in plain words |
+| `docs/PIPELINE.md` | Every pipeline step: command, module, inputs, outputs, what it computes and why |
+| `data/` | The inputs (section 4) |
+| `combined_study/run_all.py` | Entry point. Runs the pipeline steps in order; `--only STEP[,STEP]` runs single steps, `--out-dir DIR` writes somewhere other than `results/` |
+| `combined_study/config.py` | Paths inside the repository, the superfamily of each Cohort A protein, the four shared proteins |
+| `combined_study/loading.py` | Shared helpers: read the Cohort A score tables, read one Cohort B table, pick the lowest-risk sample of an input |
+| `combined_study/clash_features.py` | Features from the predicted structures alone (`t6`) |
+| `combined_study/warning_evaluation.py` | Warning scores, LOPO and LOFO cross-validation, outcome types (`t7`, `t8`) |
+| `combined_study/robustness.py` | Robustness tables (`t9`, `t10`) |
+| `combined_study/cross_study_tables.py` | Cross-study tables (`t1` to `t5`) |
+| `combined_study/figures.py`, `svg.py` | The six figures and the SVG drawing helpers |
+| `combined_study/sync_inputs.py` | Maintainer script that copies the inputs from the upstream repositories into `data/` |
+| `combined_study/check_reproducible.py`, `checksums.py` | Checksum comparison of results and inputs |
+| `combined_study/check_report_claims.py`, `claims.yaml` | The claim checker and its list of checked numbers (section 8) |
+| `tests/` | `test_clash_features.py` (leakage audit, geometry unit test, parity with upstream features), `test_results.py` (selected numbers in the tables), `test_inputs.py` (input checksums, all output files present) |
+| `results/tables/` | The generated tables `t1` to `t10` and `bound300_oof_predictions.csv` |
+| `results/figures/` | The generated figures `fig1` to `fig6` as `.svg` and `.png` |
+| `results/MANIFEST.sha256` | SHA-256 checksum of every table CSV and figure SVG |
+
+## 6. Where to start reading the code
+
+1. `combined_study/run_all.py`: the six steps and which table each one writes. Short.
+2. `combined_study/config.py` and `combined_study/loading.py`: where the files are, the lists
+   of proteins, and the three shared helpers.
+3. `combined_study/clash_features.py`: how one predicted structure becomes one row of
+   features. Its docstring explains the geometry terms.
+4. `combined_study/warning_evaluation.py`: the logistic regression, the cross-validation, the
+   measures in `t7`, and the four outcome types in `t8`. This is the main machine-learning
+   part.
+5. `combined_study/robustness.py`: the cut-off sweeps and the paired bootstrap.
+6. `combined_study/cross_study_tables.py`: how the Cohort B summary tables are selected and
+   joined. Many cells are sentences written by hand; they are collected in one block.
+7. `combined_study/figures.py`, then `combined_study/svg.py`: one function per figure panel.
+8. `tests/test_clash_features.py`: the leakage audit shows what "zero leakage" means in code.
+
+## 7. The tables and figures
+
+Tables are in `results/tables/`. The file names are kept from the first version of the study
+because REPORT.md cites them.
+
+| File | Rows | Content |
+|---|---|---|
+| `t1_benchmark_grounding_and_controls.csv` | 3 | Cohort B, one row per tier: number of targets and the main result of each upstream stage |
+| `t2_matched_triple_master_and_sde.csv` | 8 | Cohort A: ways to pick one of the 5 samples (rank 0, highest `ligand_iptm`, lowest model risk, crystal oracle) in each arm, plus per-arm spread, error rate, clash counts and misses |
+| `t3_bridge_targets_reconciliation.csv` | 9 | The 4 proteins that are in both cohorts and 5 more Cohort B targets: the numbers of both cohorts side by side, with a note |
+| `t4_causal_trunk_and_oracle_wall.csv` | 11 | One row per intervention (a changed setting or input of Boltz-2): before, after, upper bound, comment. Exploratory |
+| `t5_counterfactuals_and_physics_duality.csv` | 16 | Cohort B tests with artificially changed ligands, two filters built on them, and the Cohort A clash counts. Exploratory |
+| `t6_bound300_physics_features.csv` | 300 | One row per ligand-bound Cohort A sample: the features computed from the prediction alone |
+| `t7_selective_prediction_lopo_lofo.csv` | 12 | One row per warning score: pooled AUROC with interval, AUPRC, Brier score, equal-effort warnings, within-protein and within-pool measures |
+| `t8_collapse_regime_taxonomy.csv` | 60 | One row per pool of 5 samples: its outcome type and summary numbers |
+| `t9_threshold_sensitivity.csv` | 12 | The accuracy counts of each arm, repeated for six cut-offs on the pocket error |
+| `t10_paired_auroc_deltas.csv` | 14 | Paired AUROC differences with bootstrap intervals, the clash comparison without `GRIN1`, and a sweep of the severe-clash cut-off |
+| `bound300_oof_predictions.csv` | 300 | One row per sample: features, labels and all 12 warning scores. Later steps read it |
+
+Figures are in `results/figures/`, each as `.svg` and `.png`.
+
+| File | Content |
+|---|---|
+| `fig1_study_architecture_and_paradox` | The two cohorts; per-residue agreement in Cohort B; two-ligand outcomes in Cohort A |
+| `fig2_matched_triple_sde_and_support` | Ways to pick one of 5 samples; rank-0 error and best-of-5 error of every bound input |
+| `fig3_causal_trunk_localization_and_oracle_wall` | Three Cohort B experiments that change the input or the settings of Boltz-2 (exploratory) |
+| `fig4_counterfactuals_and_clash_ejection_duality` | Cohort B tests with foreign ligands; clashing and ejected ligands (exploratory) |
+| `fig5_selective_prediction_lopo_lofo_simpson` | How well each warning score finds wrong pockets; ranking across proteins against ranking within one pool |
+| `fig6_three_regime_uq_and_collapse_taxonomy` | All 300 bound samples: agreement among the samples of an input against the true pocket error |
+
+[docs/PIPELINE.md](docs/PIPELINE.md) says how to read each figure.
+
+## 8. Reproducibility guarantees and their limits
+
+What is checked:
+
+- `results/MANIFEST.sha256` holds the SHA-256 checksum of every table CSV and figure SVG (17
+  files). `make check-reproducible` fails if any of them differs by one byte, is missing, or is
+  not listed.
+- `data/MANIFEST.sha256` holds the checksum of every input file under `data/`.
+  `make check-inputs` compares them, and `make all` does the same before it computes anything.
+- `make test` runs the unit tests. They include a leakage audit of `clash_features.py`, a check
+  that four feature columns equal the upstream values, and checks of selected numbers in the
+  tables.
+- `make verify` runs the unit tests and then the claim checker
+  `combined_study/check_report_claims.py`. Each entry of `combined_study/claims.yaml` names a
+  document (`README.md`, `docs/GLOSSARY.md`, `REPORT.md` or a Python source file), a snippet
+  of text in it, and the table cell that the number in the snippet must equal. This ties
+  quoted numbers, and numbers typed by hand into table notes and figure texts, to the tables.
+  It is a partial check: it covers the numbers listed in `claims.yaml`, not every number in
+  REPORT.md, and it says nothing about wording or interpretation. Where a document and its
+  table disagree, the claim is marked `known_difference` and printed on every run instead of
+  being hidden.
+
+What is not covered:
+
+- PNG figures are excluded from the manifest. Their bytes depend on the local `rsvg-convert`
+  version. The SVG files they are rendered from are checked.
+- The Boltz-2 predictions are inputs. This repository does not rerun Boltz-2, so it cannot
+  confirm them. The same holds for the pocket errors in the Cohort A score tables, which the
+  upstream study computed from the crystal structures.
+- The Cohort B tables cannot be retrieved from the upstream git history (section 4). The
+  checksums show that the copy here has not changed. They say nothing about how the tables
+  were made.
+- Some cells of `t3`, `t4`, `t5` and some figure texts are sentences written by hand. The
+  numbers inside them are typed, not computed. They are collected in blocks named
+  "HAND-WRITTEN TEXT THAT CONTAINS NUMBERS" in `cross_study_tables.py` and `figures.py`, with a
+  comment that says where each number can be looked up.
+- The checksums were made with the package versions in `requirements.txt`. Other versions may
+  give different bytes.
+
+## 9. Key definitions
+
+- **Pocket**: the cavity of the protein where a ligand binds. In the features of this
+  repository: the residues with an atom within 5 Å of the ligand.
+- **Apo / holo**: the protein without a ligand / with a ligand. `A` and `B` are the two holo
+  inputs of a Cohort A protein.
+- **Crystal structure**: a 3D structure measured by experiment. Here it is the ground truth.
+- **RMSD**: root-mean-square distance between matching atoms of two structures, in Å. One Å is
+  0.1 nanometre.
+- **Pocket error** (`own_pocket_rmsd`): the RMSD between the pocket of a prediction and the
+  pocket of its own crystal, after the rigid part of the protein has been aligned. Above 2.0 Å
+  the prediction counts as an error (`wrong_pocket` = 1); otherwise it is accurate.
+- **Sample, rank 0, pool, arm**: Boltz-2 draws 5 samples per input. Rank 0 is the one it is
+  most confident about. A pool is the 5 samples of one input in one arm. An arm is one sampler
+  setting: `scale15` (`step_scale` 1.5) or `scale12` (1.2).
+- **`both_own` / `both_same`**: per protein, the pick for ligand A and the pick for ligand B
+  are each nearer their own crystal (`both_own`), or both are nearer the same crystal
+  (`both_same`). `both_same` means one pocket shape was predicted for both ligands.
+- **Usable selector / crystal oracle**: a usable selector picks one of the 5 samples from
+  prediction-time outputs only. The oracle picks the sample closest to the crystal. It cannot
+  be used in practice; it shows whether a good sample existed at all.
+- **Sampling failure / selection failure**: none of the 5 samples is accurate (also "support
+  failure", "0/5") / an accurate sample exists but was not picked.
+- **`confidence_score`, `ligand_iptm`, pLDDT**: confidence values that Boltz-2 reports for its
+  own prediction: overall, for the protein-ligand interface, and per residue.
+- **Steric clash**: protein and ligand atoms placed closer than real atoms can be. The rule
+  used here comes from the PoseBusters checks. A "severe" clash has an overlap of at least
+  0.25 Å.
+- **Zero leakage**: a feature is computed from the prediction alone, never from the crystal or
+  from a label. A test enforces this for `clash_features.py`.
+- **LOPO / LOFO**: leave-one-protein-out and leave-one-superfamily-out cross-validation. All
+  samples of one protein (or of one group of related proteins) are held out together.
+- **AUROC**: the probability that a wrong pocket gets a higher warning score than an accurate
+  one. 0.5 is chance, 1.0 is perfect. "Pooled" means over all 300 samples at once.
+- **Equal-effort warnings**: every score flags the 2 riskiest of the 10 samples of each
+  protein in each arm, 60 warnings in total, and is judged by how many hit a wrong pocket.
+- **Noise floor, S/F** (Cohort B): how much the pocket differs between crystals that hold the
+  same ligand (F), and the difference between crystals with different ligands divided by it.
+- **Exploratory**: a result observed after the data were in, without a test fixed in advance.
+  It can suggest a hypothesis. It is not a confirmed finding.
+
+More terms: [docs/GLOSSARY.md](docs/GLOSSARY.md). Step-by-step pipeline:
+[docs/PIPELINE.md](docs/PIPELINE.md).
+
+## 10. Limitations
+
+The full discussion is in [REPORT.md](REPORT.md) section 7. That section also has a table of
+practical recommendations and says for each how strong its evidence is. In short:
+
+- **The two cohorts are never pooled.** Cohort A measures the pocket error of the Cα atoms
+  against paired crystals, with inference potentials off. Cohort B measures heavy-atom
+  differences relative to a noise floor, with potentials on. No number is averaged over both.
+- **Cohort A is small and selected.** Its 15 proteins were chosen because their pockets move
+  by at least 2.0 Å, and 9/15 are protein kinases. Differences of 1 or 2 proteins are reported
+  as descriptive, not as statistically significant.
+- **Training-set overlap.** Nearly all Cohort A reference structures were released before
+  Boltz-2's training cutoff (REPORT.md gives the count). The proteins that pass cannot be
+  claimed as generalization to unseen data. Overlap was checked by release date only.
+- **One random seed.** REPORT.md states that all Boltz-2 runs in both cohorts use a single
+  seed, so run-to-run variation is not measured.
+- **Thresholds chosen on the same data.** The 0.25 Å severe-clash cut-off and the 0.98
+  `ligand_iptm` cut-off were chosen on the data they are scored on.
+- **Cohort B provenance.** An upstream audit found that the Cohort B pipeline was changed and
+  re-run without a dated record, and that its Stage 3 and Stage 4 are not committed. Its
+  pre-registered Stage 4 tests were not confirmed or were falsified. All Cohort B Stage 4
+  numbers are exploratory re-analysis.
+- **Crystals are static.** Crystal structures show that the pocket differs between ligands.
+  They cannot show whether the ligand pushed the pocket into shape (induced fit) or bound a
+  shape that already occurred (conformational selection). In 10/15 Cohort A proteins the apo
+  and B crystals are within 1.1 Å of each other, so an apo-like prediction scores as an
+  accurate B pocket. The threshold-free two-ligand comparison is the discriminating test, not
+  the accuracy count.

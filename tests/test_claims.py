@@ -27,7 +27,13 @@ from combined_study.check_report_claims import (
 # The number of claims marked known_difference in claims.yaml. Each one is an open disagreement
 # between a document and its table. Lower this number when one is resolved. Raising it means a
 # new disagreement was accepted instead of fixed, which should be a deliberate decision.
-N_KNOWN_DIFFERENCES = 30
+# The 8 that are left are all in texts typed by hand into the code (figures.py: 3,
+# cross_study_tables.py: 5). These texts are written into the figures fig1 and fig6 and into the
+# tables t3 and t4, so correcting them changes result files and results/MANIFEST.sha256.
+# README.md, docs/GLOSSARY.md and REPORT.md have none.
+N_KNOWN_DIFFERENCES = 8
+# The only files in which a known difference may stand.
+DOCUMENTS_WITH_KNOWN_DIFFERENCES = {"combined_study/figures.py", "combined_study/cross_study_tables.py"}
 
 
 class TestClaims(unittest.TestCase):
@@ -40,11 +46,12 @@ class TestClaims(unittest.TestCase):
         return check_claim({"id": "probe", "doc": "probe", **claim}, document, self.tables)[0]
 
     def test_known_differences_are_pinned(self) -> None:
-        """claims.yaml has exactly N_KNOWN_DIFFERENCES known differences, each with the document's own number."""
+        """claims.yaml has exactly N_KNOWN_DIFFERENCES known differences, each with the document's own number, and none in a document."""
         known = [claim for claim in self.claims if "known_difference" in claim]
         self.assertEqual(len(known), N_KNOWN_DIFFERENCES)
         for claim in known:
             self.assertIn("document_says", claim, claim["id"])
+            self.assertIn(claim["doc"], DOCUMENTS_WITH_KNOWN_DIFFERENCES, claim["id"])
 
     def test_empty_selection_is_an_error(self) -> None:
         """A count or sum over no rows fails unless the claim says allow_empty: a mistyped value must not pass as 0."""

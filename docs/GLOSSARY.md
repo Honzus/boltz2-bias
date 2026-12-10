@@ -146,7 +146,7 @@ These are aids for intuition. They are not measured mechanisms.
 
 **`both_own`, `both_same`, swap.** Per protein, take one pick for ligand A and one for ligand B and compare their `nearer_holo` values. `both_own`: the A pick is nearer crystal A and the B pick nearer crystal B, so the model told the ligands apart. `both_same`: both picks are nearer the same crystal, so the model gave one pocket shape for both ligands. Swap: A is nearer B and B nearer A. REPORT.md calls the `both_own` count the two-ligand preference and writes the outcomes as `A/B` (both own), `A/A` or `B/B` (both same).
 
-**Why the two-ligand test matters.** In 10 of the 15 triples the apo and B crystals are within 1.1 Å of each other. An apo-like prediction then scores as an accurate B pocket. The accuracy count alone can therefore look better than the model's ability to switch. The `nearer_holo` comparison does not have this problem.
+**Why the two-ligand test matters.** In 9 of the 15 triples the apo and B crystals are within 1.1 Å of each other (a tenth, `REN`, is at 1.105 Å). An apo-like prediction then scores as an accurate B pocket. The accuracy count alone can therefore look better than the model's ability to switch. The `nearer_holo` comparison does not have this problem.
 
 **Usable selector.** A rule that picks 1 of the 5 samples using prediction-time outputs only. Examples: rank 0, highest `ligand_iptm`, lowest risk from a warning model.
 
@@ -220,7 +220,7 @@ These are labels for what was observed, not validated detectors.
 
 **Target.** One protein (or one binding site of a protein) of Cohort B.
 
-**Unit.** One protein chain with its ligand in one crystal structure. Cohort B has 5,714 units from 3,507 PDB entries.
+**Unit.** One protein chain with its ligand in one crystal structure. Cohort B has 5,714 units from 3,508 PDB entries. The entry count is the sum of the per-target counts, so an entry used by two targets is counted twice.
 
 **Stages 1 to 4.** Stage 1: how much crystal pockets differ between ligands, compared with the noise floor. Stage 2: a learned flexibility predictor against a B-factor baseline. Stage 3: Boltz-2 predictions against crystals, per target and per residue. Stage 4: exploratory follow-up experiments on Boltz-2.
 

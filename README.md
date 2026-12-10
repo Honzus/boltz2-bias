@@ -40,7 +40,9 @@ commit that each input file was copied from is recorded in `data/cohort_a/SOURCE
   the crystals. This repository works with the 300 ligand-bound predictions (15 proteins x 2
   ligands x 2 arms x 5 samples) and with those scores.
 - **Cohort B** (from the repository `ml-project2`) is a population-scale benchmark: 25 protein
-  targets with many crystal structures each (3,507 PDB entries, 5,714 protein-ligand units).
+  targets with many crystal structures each (3,508 PDB entries, 5,714 protein-ligand units).
+  The entry count is the sum of the per-target counts, so an entry used by two targets is
+  counted twice.
   It was analysed upstream in four stages. Stage 1 measures how much crystal pockets differ
   between ligands, compared with the experimental noise. It sorts the targets into 8 primary
   (the pocket clearly moves), 6 secondary (it moves, with a caveat) and 11 control (not above
@@ -135,7 +137,7 @@ are in [REPORT.md](REPORT.md).
   upstream provenance record is incomplete (REPORT.md section 7). REPORT.md therefore reports
   these results as hypotheses. Two examples:
   - On the target `BACE1`, the ratio `Sr` (predicted pocket difference between ligands, divided
-    by the crystal difference) stays at 0.44–0.50 across MSA depths, recycle counts, potentials
+    by the crystal difference) stays at 0.43–0.51 across MSA depths, recycle counts, potentials
     on or off, and a 15-sample oracle. This is a stable observation on one target. It is
     consistent with, but does not prove, an origin in the model weights.
   - One suite of the counterfactual complexes replaces the true ligand by foreign ligands of
@@ -500,7 +502,7 @@ practical recommendations and says for each how strong its evidence is. In short
   numbers are exploratory re-analysis.
 - **Crystals are static.** Crystal structures show that the pocket differs between ligands.
   They cannot show whether the ligand pushed the pocket into shape (induced fit) or bound a
-  shape that already occurred (conformational selection). In 10/15 Cohort A proteins the apo
-  and B crystals are within 1.1 Å of each other, so an apo-like prediction scores as an
-  accurate B pocket. The threshold-free two-ligand comparison is the discriminating test, not
+  shape that already occurred (conformational selection). In 9/15 Cohort A proteins the apo
+  and B crystals are within 1.1 Å of each other (a tenth, `REN`, is at 1.105 Å). For these
+  proteins an apo-like prediction scores as an accurate B pocket. The threshold-free two-ligand comparison is the discriminating test, not
   the accuracy count.

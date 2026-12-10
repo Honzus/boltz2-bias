@@ -38,24 +38,39 @@ The three shapes of a claim (the header of claims.yaml has an example of each)
 Other fields
     check_in_snippet: false    skip condition 3. For numbers the document prints differently
                                from the table, e.g. "1/256" for 0.0039, or a word for a count.
+    before: "text"             the number must stand directly after this text in the snippet.
+                               Use it when the snippet holds the same number twice, or two
+                               numbers whose order matters ("13/150 vs. 15/150").
+    allow_empty: true          the key may select no rows. Without it, a count or sum over no
+                               rows is an error, because a mistyped row condition also selects
+                               no rows and would silently give 0.
     known_difference: "why"    the document and the table disagree, and this is recorded instead
-                               of hidden. `expect` then holds the TABLE value. The claim is
-                               reported as "known difference" on every run and does not fail,
-                               as long as the snippet is unchanged and the table still gives
+                               of hidden. `expect` then holds the TABLE value, and
+    document_says: "value"     (required with known_difference) holds the number the DOCUMENT
+                               prints, which must stand in the snippet. The claim is reported as
+                               "known difference" on every run and does not fail, as long as
+                               the snippet still says `document_says` and the table still gives
                                `expect`. Correcting the document makes the claim fail, which is
                                the reminder to turn it into a normal claim.
 
 Details
     - A minus sign typed as the Unicode character U+2212 in the document equals "-".
+    - A table value that is zero or positive is not found behind a minus sign: "fell by -0.811"
+      does not verify a table value of 0.811. A hyphen after a digit or a letter ("0.44-0.50",
+      "rank-0") is not read as a minus sign.
     - A table value that sits exactly on a rounding boundary may be printed either way
       (0.3675 as 0.367 or 0.368): the tables are themselves rounded, so both are consistent.
+    - The known differences are open points for the authors. `--strict` makes them fail too;
+      `make verify-strict` uses it and is meant for a release. tests/test_claims.py pins their
+      number, so a new one shows up as a change of that test.
 
 Reads   combined_study/claims.yaml, and the documents and CSV files named in it
         (the CSV files under results/ exist after `make all`)
 Writes  nothing; with `--out FILE` one CSV row per claim (do not put FILE inside results/)
 Run     make verify        (runs the unit tests first, then this check)
         = python -m combined_study.check_report_claims
-        Exit status is 1 if any claim fails. The last line printed is a one-line summary.
+        Exit status is 1 if any claim fails (with --strict also if a known difference is
+        left). The last line printed is a one-line summary.
 """
 from __future__ import annotations
 
@@ -70,13 +85,16 @@ from typing import Callable, Dict, List, Tuple
 import pandas as pd
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CLAIMS = Path(__file__).resolve().parent / "claims.yaml"
+from combined_study.config import StudyPaths
+
+ROOT = StudyPaths.resolve().combined_root
+DEFAULT_CLAIMS = ROOT / "combined_study" / "claims.yaml"
 
 # Every field a claim may have. Anything else is reported as an error, so a typo cannot
 # silently switch a check off.
 ALLOWED_FIELDS = {"id", "doc", "snippet", "source", "key", "format", "expect", "combine",
-                  "row", "cells", "check_in_snippet", "known_difference"}
+                  "row", "cells", "check_in_snippet", "known_difference", "document_says",
+                  "before", "allow_empty"}
 
 # What may follow "agg:" in a key: how to summarise a column over the selected rows.
 AGGREGATES: Dict[str, Callable[[pd.Series], object]] = {
@@ -146,10 +164,12 @@ def matching_rows(table: pd.DataFrame, conditions: str) -> pd.DataFrame:
     return table
 
 
-def lookup(tables: Dict[str, str], source: str, key: str):
+def lookup(tables: Dict[str, str], source: str, key: str, allow_empty: bool = False):
     """The table value a key points at: one cell, or an aggregate over the selected rows.
 
     `tables` maps the short table names of claims.yaml to file paths; `source` is one of those names.
+    An aggregate over no rows is an error unless `allow_empty` is set: a mistyped row condition
+    selects no rows too, and its count or sum would be a silent 0.
     """
     if source not in tables:
         raise ValueError(f"source {source!r} is not in the `tables:` list of the claims file")
@@ -159,6 +179,8 @@ def lookup(tables: Dict[str, str], source: str, key: str):
         conditions, aggregate = "", conditions
     rows = matching_rows(read_table(tables[source]), conditions)
     if aggregate:
+        if rows.empty and not allow_empty:
+            raise ValueError(f"key {key!r} selects no rows of {source}; if that is intended, add `allow_empty: true`")
         return AGGREGATES[aggregate.removeprefix("agg:")](rows[column])
     if len(rows) != 1:
         raise ValueError(f"key {key!r} selects {len(rows)} rows of {source}, expected exactly 1")
@@ -188,33 +210,60 @@ def printed_forms(value, spec: str) -> List[str]:
     return sorted({format_value(number * factor, spec) for factor in (1 - TIE_NUDGE, 1.0, 1 + TIE_NUDGE)})
 
 
-def find_number(expected: str, text: str, start: int = 0) -> int:
+def has_minus_sign_before(text: str, position: int) -> bool:
+    """True if the number that starts at `position` has a minus sign in front of it.
+
+    A "-" directly after a digit or a letter is a range or a compound word ("0.44-0.50",
+    "rank-0"), not a minus sign.
+    """
+    if position == 0 or text[position - 1] != "-":
+        return False
+    return position == 1 or not text[position - 2].isalnum()
+
+
+def find_number(expected: str, text: str, start: int = 0, before: str = "", reject_minus: bool = False) -> int:
     """Where `expected` ends in `text`, searching from `start`; -1 if it is not there.
 
     It must stand as a number of its own: "0.81" is not found inside "0.811", nor "5" inside "1.5".
+    With `before`, it must stand directly after that text. With `reject_minus`, an occurrence
+    that has a minus sign in front of it does not count.
     """
     not_inside_a_number_before = r"(?<![0-9.])(?<![0-9],)"
     not_inside_a_number_after = r"(?![0-9])(?![.,][0-9])"
-    pattern = not_inside_a_number_before + re.escape(expected) + not_inside_a_number_after
-    match = re.compile(pattern).search(text, start)
-    return match.end() if match else -1
+    # With `before`, the text in front of the number is given, so the first check is not needed.
+    in_front = f"(?:{re.escape(before)})" if before else not_inside_a_number_before
+    pattern = re.compile(in_front + "(" + re.escape(expected) + ")" + not_inside_a_number_after)
+    for match in pattern.finditer(text, start):
+        if reject_minus and has_minus_sign_before(text, match.start(1)):
+            continue
+        return match.end()
+    return -1
+
+
+def is_zero_or_positive(value) -> bool:
+    """True for a table value that is a number and not negative (text such as "12/15" gives False)."""
+    try:
+        return float(value) >= 0
+    except (TypeError, ValueError):
+        return False
 
 
 # --- Checking one claim -----------------------------------------------------------------------------
 
 def table_values(claim: dict, tables: Dict[str, str]) -> List[Tuple[object, str, str]]:
     """What a claim takes from its table(s): a list of (table value, format, expected text)."""
+    allow_empty = bool(claim.get("allow_empty", False))
     if "cells" in claim:  # several cells of one table row
         return [(lookup(tables, claim["source"], f"{column}@{claim['row']}"), spec, str(expect))
                 for column, spec, expect in claim["cells"]]
     if "combine" in claim:  # one number derived from two cells
         first_key, second_key = claim["key"]
         sources = claim["source"] if isinstance(claim["source"], list) else [claim["source"]] * 2
-        first = float(lookup(tables, sources[0], first_key))
-        second = float(lookup(tables, sources[1], second_key))
+        first = float(lookup(tables, sources[0], first_key, allow_empty))
+        second = float(lookup(tables, sources[1], second_key, allow_empty))
         value = COMBINE[claim["combine"]](first, second)
     else:
-        value = lookup(tables, claim["source"], claim["key"])
+        value = lookup(tables, claim["source"], claim["key"], allow_empty)
     return [(value, claim.get("format", DEFAULT_FORMAT), str(claim["expect"]))]
 
 
@@ -224,10 +273,19 @@ def check_claim(claim: dict, document: str, tables: Dict[str, str]) -> Tuple[str
     if snippet not in document:
         return FAIL, "", "the snippet is not in the document"
     searchable = snippet.replace(UNICODE_MINUS, "-")
+    before = str(claim.get("before", "")).replace(UNICODE_MINUS, "-")
     is_known_difference = "known_difference" in claim
     look_in_snippet = claim.get("check_in_snippet", True) and not is_known_difference
     found: List[str] = []
     reasons: List[str] = []
+    if is_known_difference:
+        # Record what the document says, so that a third value cannot hide behind the difference.
+        if "document_says" not in claim:
+            reasons.append("a claim with known_difference needs document_says (the number the document prints)")
+        elif find_number(str(claim["document_says"]).replace(UNICODE_MINUS, "-"), searchable, before=before) < 0:
+            reasons.append(f"the snippet does not contain document_says = {claim['document_says']}")
+    elif "document_says" in claim:
+        reasons.append("document_says belongs to a claim with known_difference")
     position = 0  # the cells of a table row must follow each other in the snippet
     for value, spec, expect in table_values(claim, tables):
         forms = printed_forms(value, spec)
@@ -235,11 +293,14 @@ def check_claim(claim: dict, document: str, tables: Dict[str, str]) -> Tuple[str
         if expect not in forms:
             reasons.append(f"the table gives {' or '.join(forms)}, the claim expects {expect}")
         if look_in_snippet:
-            end = find_number(expect, searchable, position)
+            # A value that is not negative must not be read off a number with a minus sign.
+            end = find_number(expect, searchable, position, before, reject_minus=is_zero_or_positive(value))
             if end < 0:
-                reasons.append(f"{expect} is not in the snippet" + (" after the previous cell" if position else ""))
+                where = (f" directly after {before!r}" if before else "") + (" after the previous cell" if position else "")
+                reasons.append(f"{expect} is not in the snippet{where} (as a number of its own, without a minus sign in front)"
+                               if is_zero_or_positive(value) else f"{expect} is not in the snippet{where}")
             position = max(position, end)
-        if is_known_difference and find_number(expect, searchable) >= 0:
+        if is_known_difference and find_number(expect, searchable, before=before) >= 0:
             reasons.append(f"the snippet now contains {expect}: the difference is gone, make this a normal claim")
     if reasons:
         return FAIL, "; ".join(found), "; ".join(reasons)
@@ -306,11 +367,12 @@ def print_results(results: pd.DataFrame, verbose: bool) -> None:
 
 
 def main() -> None:
-    """Check all claims, print the result, and exit with status 1 if any claim failed."""
+    """Check all claims, print the result, and exit with status 1 if any claim failed (--strict: or is a known difference)."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--claims", type=Path, default=DEFAULT_CLAIMS, help="the list of claims (default: combined_study/claims.yaml)")
     parser.add_argument("--out", type=Path, default=None, metavar="FILE", help="also write one CSV row per claim to FILE")
     parser.add_argument("--verbose", action="store_true", help="print every claim, not only failures and known differences")
+    parser.add_argument("--strict", action="store_true", help="also exit with status 1 if any known difference is left (for a release)")
     args = parser.parse_args()
 
     claims, tables = load_claims(args.claims)
@@ -321,6 +383,9 @@ def main() -> None:
     print_results(results, args.verbose)
     if (results["status"] == FAIL).any():
         sys.exit(1)
+    n_known_differences = int((results["status"] == KNOWN_DIFFERENCE).sum())
+    if args.strict and n_known_differences:
+        sys.exit(f"--strict: {n_known_differences} known differences between a document and its table are still open")
 
 
 if __name__ == "__main__":

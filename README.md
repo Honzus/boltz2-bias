@@ -277,7 +277,7 @@ How they were obtained:
 | `combined_study/sync_inputs.py` | Maintainer script that copies the inputs from the upstream repositories into `data/` |
 | `combined_study/check_reproducible.py`, `checksums.py` | Checksum comparison of results and inputs |
 | `combined_study/check_report_claims.py`, `claims.yaml` | The claim checker and its list of checked numbers (section 8) |
-| `tests/` | `test_clash_features.py` (leakage audit, geometry unit test, parity with upstream features), `test_results.py` (selected numbers in the tables), `test_inputs.py` (input checksums, all output files present) |
+| `tests/` | `test_clash_features.py` (leakage audit of the source, geometry unit test, parity with upstream features), `test_file_access.py` (which files the feature code and the builders of `t1` and `t2` open), `test_results.py` (selected numbers in the tables), `test_inputs.py` (input checksums, all output files present), `test_claims.py` (the claim checker and the number of known differences) |
 | `results/tables/` | The generated tables `t1` to `t10` and `bound300_oof_predictions.csv` |
 | `results/figures/` | The generated figures `fig1` to `fig6` as `.svg` and `.png` |
 | `results/MANIFEST.sha256` | SHA-256 checksum of every table CSV and figure SVG |
@@ -296,7 +296,8 @@ How they were obtained:
 6. `combined_study/cross_study_tables.py`: how the Cohort B summary tables are selected and
    joined. Many cells are sentences written by hand; they are collected in one block.
 7. `combined_study/figures.py`, then `combined_study/svg.py`: one function per figure panel.
-8. `tests/test_clash_features.py`: the leakage audit shows what "zero leakage" means in code.
+8. `tests/test_clash_features.py` and `tests/test_file_access.py`: the two leakage tests show
+   what "zero leakage" means in code.
 
 ## 7. The tables and figures
 
@@ -342,9 +343,11 @@ What is checked:
   `make check-inputs` compares them, and `make all` does the same before it computes anything.
   Both stop on a changed file, a missing file, and a file under `data/` that the manifest does
   not list.
-- `make test` runs the unit tests. They include a leakage audit of `clash_features.py`, a check
-  that four feature columns equal the upstream values, and checks of selected numbers in the
-  tables.
+- `make test` runs the unit tests. They include two leakage tests of `clash_features.py` (a
+  scan of its source, and a record of the files it opens when it runs), a test that the
+  builder of `t1` opens only Cohort B inputs and the builder of `t2` only Cohort A inputs, a
+  check that four feature columns equal the upstream values, and checks of selected numbers in
+  the tables.
 - `make verify` runs the unit tests and then the claim checker
   `combined_study/check_report_claims.py`. Each entry of `combined_study/claims.yaml` names a
   document (`README.md`, `docs/GLOSSARY.md`, `REPORT.md` or a Python source file), a snippet
@@ -353,7 +356,10 @@ What is checked:
   It is a partial check: it covers the numbers listed in `claims.yaml`, not every number in
   REPORT.md, and it says nothing about wording or interpretation. Where a document and its
   table disagree, the claim is marked `known_difference` and printed on every run instead of
-  being hidden.
+  being hidden. Such a claim records both numbers: the one in the table and the one the
+  document prints. `make verify` does not fail on these claims; `make verify-strict` does, and
+  is meant for a release. `tests/test_claims.py` fixes their number, so a new one cannot be
+  added unnoticed.
 
 What is not covered:
 
@@ -369,6 +375,10 @@ What is not covered:
   numbers inside them are typed, not computed. They are collected in blocks named
   "HAND-WRITTEN TEXT THAT CONTAINS NUMBERS" in `cross_study_tables.py` and `figures.py`, with a
   comment that says where each number can be looked up.
+- Numbers that REPORT.md takes from the upstream reports and that no file in this repository
+  holds cannot be checked here: for example the release dates of the crystal structures, the
+  numbers of GPU jobs and counterfactual complexes, and several p-values. The header of
+  `combined_study/claims.yaml` lists them.
 - The checksums were made with the package versions in `requirements.txt`. Other versions may
   give different bytes.
 - Two tables are not byte-identical on every CPU. `t6` and `bound300_oof_predictions.csv` are
@@ -416,7 +426,11 @@ What is not covered:
   used here comes from the PoseBusters checks. A "severe" clash has an overlap of at least
   0.25 Å.
 - **Zero leakage**: a feature is computed from the prediction alone, never from the crystal or
-  from a label. A test enforces this for `clash_features.py`.
+  from a label. Two tests check this for `clash_features.py`. One scans its source: it may
+  import only the standard library and four packages (`gemmi`, `numpy`, `pandas`, `scipy`),
+  and its text must not contain the names of the label files and label columns. A scan cannot
+  detect a label that is read through a name built at run time. The other test therefore runs
+  the feature code on a copy of some predictions and fails if it opens a file anywhere else.
 - **LOPO / LOFO**: leave-one-protein-out and leave-one-superfamily-out cross-validation. All
   samples of one protein (or of one group of related proteins) are held out together.
 - **AUROC**: the probability that a wrong pocket gets a higher warning score than an accurate

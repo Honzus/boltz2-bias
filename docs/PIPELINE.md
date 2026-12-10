@@ -49,7 +49,7 @@ All steps are run through one entry point, `combined_study/run_all.py`. The modu
   - From the structure file: the protein and ligand heavy atoms. The pocket is the set of residues with an atom within 5 Å of the ligand. `local_pocket_plddt` is the mean pLDDT of these residues.
   - Clash features: all protein-ligand atom distances are computed. An atom pair overlaps if its distance is below 0.75 x the sum of the two van der Waals radii (the PoseBusters rule). The largest overlap is `max_vdw_overlap_A`. Above 0 sets `posebusters_clash_flag`; at least 0.25 Å sets `severe_clash_flag`.
   - Agreement among the 5 samples of an input: every pair of samples is aligned on the Cα atoms outside the pocket (Kabsch alignment). The RMSD of the pocket Cα atoms and of the ligand atoms is measured. Each sample gets the median over its 4 peers: `peer_pocket_rmsd_median` and `peer_ligand_rmsd_median_A`.
-- Why: a warning method may only use what is known at prediction time. If a feature used the crystal structure, the method would look better than it can be in practice. The module therefore opens predicted files only, and a test scans its source for forbidden imports and names (step 7).
+- Why: a warning method may only use what is known at prediction time. If a feature used the crystal structure, the method would look better than it can be in practice. The module therefore opens predicted files only. One test scans its source for forbidden imports and names, and another records the files it opens when it runs (step 7).
 - Read: `parse_predicted_cif`, `compute_steric_metrics`, `peer_rmsds`, `compute_group_peer_metrics`, `featurize_job`.
 
 Columns of `t6`:
@@ -158,10 +158,12 @@ How to read each figure:
 - Purpose: check the code and a selection of the numbers in the tables.
 - Make target: `make test`. Command: `python -m unittest discover -s tests -v`. Run `make all` first, because the tests read `results/`.
 - Files:
-  - `tests/test_clash_features.py`: (1) the leakage audit: `clash_features.py` must not import a module that reads crystal structures, and its text must not contain the names of the reference folder, the label tables or the label columns; (2) a unit test of the Kabsch alignment and of the van der Waals overlap on made-up coordinates; (3) a parity test: four feature columns of `t6` equal the values that the upstream study computed itself (`data/cohort_a/features_bound.csv`).
-  - `tests/test_results.py`: selected numbers of `t1`, `t5`, `t7`, `t8`, `t9`, `t10` and the out-of-fold predictions, and that `t1` holds only Cohort B rows and `t2` only Cohort A rows.
+  - `tests/test_clash_features.py`: (1) the leakage audit of the source: `clash_features.py` may import only the standard library, `gemmi`, `numpy`, `pandas` and `scipy`, and its text must not contain the names of the reference folder, the label tables or the label columns; (2) every feature of a trained warning score is a column of `t6` and no label column, and the scores that need no training can be computed from `t6` alone; (3) a unit test of the Kabsch alignment and of the van der Waals overlap on made-up coordinates; (4) a parity test: four feature columns of `t6` equal the values that the upstream study computed itself (`data/cohort_a/features_bound.csv`).
+  - `tests/test_file_access.py`: records the files that the code opens while it runs. (1) The feature code, run on a copy of two inputs in an otherwise empty directory, opens files only in that directory and gives the same rows as `t6`. (2) Building `t1` opens no Cohort A input and building `t2` opens no Cohort B input. Limit: the `.cif` files are read inside the compiled library `gemmi`, which the record does not see; the import list in (1) above covers that side.
+  - `tests/test_results.py`: selected numbers of `t1`, `t5`, `t7`, `t8`, `t9`, `t10` and the out-of-fold predictions, and that the `cohort` column of `t1` and `t2` names one cohort.
+  - `tests/test_claims.py`: the claim checker of step 9 on small made-up texts (an empty row selection, two swapped numbers, a minus sign, an unrecorded document value), and the number of known differences in `claims.yaml`.
   - `tests/test_inputs.py`: the files under `data/` are exactly those of `data/MANIFEST.sha256` (none changed, missing or extra); all 11 table files and 12 figure files exist and are not empty.
-- Consequence of the leakage audit: do not write the forbidden names into `clash_features.py`, not even in a comment. The test lists them.
+- Consequence of the leakage audit: do not write the forbidden names into `clash_features.py`, not even in a comment. The test lists them. The word "structures" is one of them (it is the name of the upstream folder of crystal files); write "predicted models" or "samples" instead. The failure message names the word and the line.
 
 ## 8. Check reproducibility
 
@@ -177,11 +179,11 @@ How to read each figure:
 ## 9. Verify quoted numbers
 
 - Purpose: check that numbers quoted in README.md, GLOSSARY.md and REPORT.md, and numbers typed by hand into table notes and figure texts, still equal the table values they were copied from.
-- Make target: `make verify`. It runs the unit tests first and then `python -m combined_study.check_report_claims`.
+- Make target: `make verify`. It runs the unit tests first and then `python -m combined_study.check_report_claims`. `make verify-strict` does the same with `--strict`.
 - Module: `combined_study/check_report_claims.py`; the list of checked numbers is `combined_study/claims.yaml`.
 - Inputs: `claims.yaml`, and the documents and CSV files named in it. The CSV files under `results/` exist after `make all`.
 - Output: a report on the claims that ends with a one-line summary; exit status 1 if a claim fails.
-- What and why: each claim names a document, a snippet of text that must occur in it, a table cell (or a count, sum or mean over rows), and the value as the document prints it. The claim fails if the text was changed or if the table no longer gives that value. A claim marked `known_difference` records a place where a document and its table disagree; it is printed on every run and does not fail. This is a partial check. It covers the numbers listed in `claims.yaml`, not every number, and it says nothing about wording or interpretation. The docstring of the module describes the format of a claim.
+- What and why: each claim names a document, a snippet of text that must occur in it, a table cell (or a count, sum or mean over rows), and the value as the document prints it. The claim fails if the text was changed or if the table no longer gives that value. A claim marked `known_difference` records a place where a document and its table disagree, with both numbers (`expect` from the table, `document_says` from the document); it is printed on every run and does not fail. With `--strict` it does fail, which is the setting for a release. Three guards keep a claim from passing by accident: a count or sum over no rows is an error unless the claim says `allow_empty`; `before` fixes the text that must stand directly in front of the number; and a table value that is not negative is not accepted behind a minus sign. This is a partial check. It covers the numbers listed in `claims.yaml`, not every number, and it says nothing about wording or interpretation. The docstring of the module describes the format of a claim.
 
 ## Trying a change without touching `results/`
 

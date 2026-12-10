@@ -156,7 +156,7 @@ These are aids for intuition. They are not measured mechanisms.
 
 **Selection failure (selection miss).** At least one sample of the pool is accurate, but rank 0 is not. Informally: a "failure of judgment".
 
-**Zero leakage.** A feature is zero-leakage if it is computed from the prediction alone (its `.cif` and confidence file), never from a crystal structure or a label. A warning method built on such features can run on a protein with no known structure. `tests/test_clash_features.py` enforces it: the test reads the source of `clash_features.py` and fails if it imports crystal-scoring code or mentions the label files or label columns.
+**Zero leakage.** A feature is zero-leakage if it is computed from the prediction alone (its `.cif` and confidence file), never from a crystal structure or a label. A warning method built on such features can run on a protein with no known structure. Two tests check it. `tests/test_clash_features.py` reads the source of `clash_features.py` and fails if it imports anything but the standard library and four packages (`gemmi`, `numpy`, `pandas`, `scipy`), or mentions the label files or label columns. A scan of the source cannot see a file name that is built at run time, so `tests/test_file_access.py` runs the feature code on a copy of some predictions and fails if it opens a file outside that copy.
 
 **The features (table `t6`).** `clash_features.py` computes them per sample:
 1. `confidence_score`: Boltz-2's overall score.

@@ -49,12 +49,14 @@ class TestResults(unittest.TestCase):
         self.assertEqual(int((t8["regime"] == "Rank0_Accurate").sum()), 32)
         self.assertEqual(int((t8["regime"] == "Selection_Miss").sum()), 8)
 
-    def test_upstream_ensemble_parity_and_non_pooling(self) -> None:
-        """t1 and t5 hold the Cohort B numbers the report quotes; t1 and t2 each belong to one cohort only.
+    def test_cohort_b_numbers_and_cohort_column(self) -> None:
+        """t1 and t5 hold the Cohort B numbers the report quotes; the `cohort` column of t1 and t2 names one cohort.
 
         Reads the committed tables in results/tables/ (not the Cohort B inputs). The `cohort`
-        column of t1 is Cohort B in every row and that of t2 is Cohort A in every row, i.e. the
-        two cohorts are never mixed in one table.
+        column of t1 says Cohort B in every row and that of t2 says Cohort A in every row. This
+        checks the label only: the builders write that text into every row. That the two
+        tables are really built from one cohort each is tested in test_file_access.py, which
+        records the input files each builder opens.
         """
         t1 = pd.read_csv(self.paths.tables_dir / "t1_benchmark_grounding_and_controls.csv").set_index("tier")
         self.assertEqual(int(t1.loc["primary", "boltz2_target_pass"]), 5)
@@ -70,7 +72,7 @@ class TestResults(unittest.TestCase):
         t5 = pd.read_csv(self.paths.tables_dir / "t5_counterfactuals_and_physics_duality.csv")
         self.assertTrue(t5["primary_metric"].str.contains("3.05").any())
 
-    def test_robustness_tables_support_the_softened_claims(self) -> None:
+    def test_t9_t10_quoted_numbers(self) -> None:
         """t9 and t10 hold the robustness numbers behind the cautious wording of the report.
 
         t10: the 95% interval of the AUROC difference "severe-clash gate minus Boltz confidence"

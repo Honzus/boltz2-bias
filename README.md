@@ -25,6 +25,11 @@ We ask two things:
 ### The two cohorts
 
 The data come from two sibling studies. This repository calls them Cohort A and Cohort B.
+Their repositories are named here by the folder name of the local checkout: `ml-project2-2`
+for Cohort A (its remote is <https://github.com/Honzus/ml-project2-new>, so the remote has
+another name) and `ml-project2` for Cohort B (<https://github.com/floribau/ml-project2>). The
+commit that each input file was copied from is recorded in `data/cohort_a/SOURCE.md` and
+`data/cohort_b/SOURCE.md`.
 
 - **Cohort A** (from the repository `ml-project2-2`) is a controlled experiment on 15 proteins.
   Each protein has three experimental (X-ray crystal) structures with the same sequence: one
@@ -107,7 +112,11 @@ are in [REPORT.md](REPORT.md).
   with a severe clash are all pocket errors, but they come from two inputs (`GRIN1_B`: 9,
   `CDK2_A`: 1), and the 0.25 Å cut-off was chosen on the same data. This is two events, not a
   precision estimate (`t10`). At equal effort, 31 of the 60 warnings issued by
-  `confidence_score` hit a wrong pocket.
+  `confidence_score` hit a wrong pocket. To read that number: the model with the clash and
+  ligand-spread features hits 32, the 4-feature model and the clash rule hit 31 each, at most
+  47 of the 60 warnings can hit (some proteins have fewer than 2 wrong samples in an arm),
+  and warnings placed at random would hit about 27 (60 x 133/300). The values of each score
+  are in `t7`, the paired differences in `t10`.
 - **Holding out a whole superfamily lowers every learned model.** Under LOFO the learned
   models drop to AUROC 0.53–0.59. The kinase fold is 180 of the 300 rows, so the model for that
   fold is fit on 120 rows from 6 proteins. REPORT.md reads this primarily as a statement about
@@ -143,6 +152,19 @@ No GPU is needed. All Boltz-2 predictions that the analysis reads are already in
 
 Use Python 3.12. The Makefile runs the command `python` (`PY ?= python`), so the virtual
 environment must be active when you call `make`, or you must pass `PY=`.
+
+Python 3.13 does not work, because the pinned packages have no builds for it:
+`pip install -r requirements.txt` stops with "No matching distribution found for
+gemmi==0.6.5" (`numpy==1.26.4` and `scipy==1.13.1` fail the same way). Versions older than
+3.12 were not tested. If the command `python3.12` does not exist on your machine, create an
+environment that has it, for example with conda, and skip the `venv` line below:
+
+```bash
+conda create -n boltz-study python=3.12 && conda activate boltz-study
+```
+
+With uv, `uv venv --python 3.12 .venv && source .venv/bin/activate` replaces the `venv` line,
+and `uv pip install -r requirements.txt` replaces the `pip` line.
 
 ```bash
 git clone <repository-url> && cd <repository-directory>
@@ -265,7 +287,7 @@ How they were obtained:
 | `requirements.txt` | Pinned Python packages |
 | `.gitattributes`, `.gitignore` | Git settings: no line-ending conversion (the checksums depend on exact bytes); files git ignores |
 | `docs/GLOSSARY.md` | Every domain term in plain words |
-| `docs/PIPELINE.md` | Every pipeline step: command, module, inputs, outputs, what it computes and why |
+| `docs/PIPELINE.md` | Every pipeline step: command, module, inputs, outputs, what it computes and why. Its last section says how to add a feature or a warning score |
 | `data/` | The inputs (section 4) |
 | `combined_study/__init__.py` | Marks `combined_study/` as a Python package and names its pipeline modules |
 | `combined_study/run_all.py` | Entry point. Runs the pipeline steps in order; `--only STEP[,STEP]` runs single steps, `--out-dir DIR` writes somewhere other than `results/` |
@@ -300,6 +322,10 @@ How they were obtained:
 7. `combined_study/figures.py`, then `combined_study/svg.py`: one function per figure panel.
 8. `tests/test_clash_features.py` and `tests/test_file_access.py`: the two leakage tests show
    what "zero leakage" means in code.
+
+To add a feature to the warning model, or a new warning score, and evaluate it, follow the
+section "Adding a new feature or warning score" at the end of
+[docs/PIPELINE.md](docs/PIPELINE.md).
 
 ## 7. The tables and figures
 

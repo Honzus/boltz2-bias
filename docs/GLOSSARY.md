@@ -277,7 +277,15 @@ These are labels for what was observed, not validated detectors.
 
 **`e3rd`.** A column of the M3 table (`excess_3rd`). REPORT.md quotes it to show that the rigid control `PKM2` stays still when MSA depths are pooled (0.03 Å).
 
-**H-Ctx-1, H-Init-1, H-Prior, H-Inf-1.** Names of hypotheses that the Cohort B study wrote down before testing. H-Ctx-1 belongs to the context experiments (Phase 2A) and H-Init-1 to the apo-against-holo comparison (2B); neither was confirmed. H-Prior belongs to the MSA experiments (2C) and was falsified on its pre-registered targets. H-Inf-1 belongs to the inference-settings experiments (2D) and was triggered on `PPARG`. The exact wording of the hypotheses is in the upstream reports, not in this repository; REPORT.md gives the outcomes.
+**H-Ctx-1, H-Init-1, H-Prior, H-Inf-1.** Names of hypotheses that the Cohort B study wrote down before testing. H-Ctx-1 belongs to the context experiments (Phase 2A) and H-Init-1 to the apo-against-holo comparison (2B); neither was confirmed. H-Prior belongs to the MSA experiments (2C) and was falsified on its pre-registered targets. H-Inf-1 belongs to the inference-settings experiments (2D) and was triggered on `PPARG`. REPORT.md gives the outcomes.
+
+What the hypotheses said. The statements below are quoted word for word from the upstream pre-registration, `ml-project2/reports/stage4_preregistration.md` (section 3). That file is not committed in the upstream repository and is not part of this one; the quotations were taken from the upstream working tree on 2026-12-10. The outcomes are those of the upstream `stage4_failure_report.md`, section 9, which REPORT.md cites. Upstream splits H-Prior into two parts.
+
+- H-Ctx-1: "Restoring native context increases `pose_success_rate` (`lig_rmsd_pocketfit < 2.0 Å`) by **≥ +30 percentage points** on `INHA` and **≥ +30 pp** on `IDH1`, and cuts `frac_misplaced_4A` by **≥ 50% relative** on both."
+- H-Init-1: "Recompute Q1 Forms 1–4 using the 5-sample apo ensemble vs. 5-sample holo ensemble on identical MSAs. If the primary-tier median apo→holo displacement minus `F_sample` floor remains **≤ +0.10 Å** (`p > 0.05`) and apo centroid remains within **< 1.0 SD** of the crystal holo mean on ≥ 6/8 primaries, then Q1's near-zero excess is confirmed as **true holo-prior bias**, not a `k = 1` or MSA-mismatch artifact."
+- H-Prior-1: "On `BACE1` and `MAPK1`, `msa_d64` or `msa_d16` increases `spread_skill_ratio` by **≥ +0.15** and reduces `PIT outside` by **≥ −0.15** while keeping `pose_success_rate` within **−10 pp** of `msa_full`."
+- H-Prior-2: "On `BACE1`, `msa_d64`/`msa_d16` increases pair-matched `Sr_matched` by **≥ +0.15** (toward 1.0) without causing `PKM2` to falsely pass (`n_moved_1p0 < 3` on `PKM2`) and without inflating `F_sample` on `PKM2` by > 2×."
+- H-Inf-1: "Turning potentials off changes `Sr_matched` on `BACE1`/`MAPK1` by **|ΔSr| ≥ 0.10** or changes `PPARG`'s off-axis `var_ratio_total` by **≥ 25%** (testing whether inference-time potentials damp induced fit or amplify `PPARG` drift), monitored alongside steric clash / PoseBusters-style ligand validity."
 
 ## Statistics used
 

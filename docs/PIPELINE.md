@@ -200,4 +200,8 @@ A refactoring that should not change any number must leave every file identical.
 1. Compute the feature in `clash_features.py` from the predicted `.cif` and confidence file only, and add it to the row built in `featurize_job`. The leakage audit (step 7) must still pass.
 2. In `warning_evaluation.py`, add a feature list next to `ML4_FEATURES`, an entry in `TRAINED_SCORES` (score column, features, `"protein"` for LOPO or `"superfamily"` for LOFO), and an entry in `WARNING_METHODS` (the row of `t7`). For a score that needs no training, add a column in `add_training_free_scores` and an entry in `WARNING_METHODS`.
 3. To compare it with another score, add a pair to `PAIRED_AUROC_CONTRASTS` in `robustness.py`.
-4. Run `make all`. The tables will change, so `make check-reproducible` and some tests will fail until the manifest, the tests and the quoted numbers are updated on purpose (step 8).
+4. Run `make all`. What to expect afterwards:
+   - `make check-reproducible` reports `DIFFERS` for `t7` and `bound300_oof_predictions.csv` (a new row and a new column), for `t6` if you added a feature column, and for `t10` if you added a contrast.
+   - The unit tests still pass, unless you changed a number they check. `make verify` fails on the count claims: "12 warning scores" in README.md and GLOSSARY.md, the row count of `t7`, and the row count of `t10` if you added a contrast. The messages name the claim and the new value.
+   - fig5 does not change. It plots a fixed list of scores: `FIG5_SCORE_ROWS` and `FIG5_SCATTER_POINTS` in `figures.py`. Add your score to these lists to see it in the figure.
+5. When the change is intended, update on purpose: the manifest (`python -m combined_study.check_reproducible --write`, step 8), the counts in README.md and GLOSSARY.md, and the matching entries of `claims.yaml`.

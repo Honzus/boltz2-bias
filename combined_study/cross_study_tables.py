@@ -4,7 +4,9 @@ What it does
     This repository combines two upstream studies of Boltz-2, a model that predicts the 3D
     structure of a protein together with a small molecule (the "ligand") bound to it.
       Cohort A   15 proteins, each with three inputs (no ligand, ligand A, ligand B), each
-                 predicted 5 times in two sampler settings ("arms"): 450 predicted samples.
+                 predicted 5 times in each of the two sampler settings ("arms") used here:
+                 450 predicted samples. The upstream study has six more arms that are not
+                 used here.
                  Every sample is compared with the experimental structure of the same input.
       Cohort B   25 proteins ("targets") with many experimental structures each, analysed
                  upstream in four stages. Only its finished summary tables are used here.

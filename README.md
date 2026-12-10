@@ -38,7 +38,11 @@ commit that each input file was copied from is recorded in `data/cohort_a/SOURCE
   samples each, under two sampler settings ("arms"): `step_scale` 1.5 (the default) and 1.2.
   That gives 450 predicted structures. The upstream study also scored every prediction against
   the crystals. This repository works with the 300 ligand-bound predictions (15 proteins x 2
-  ligands x 2 arms x 5 samples) and with those scores.
+  ligands x 2 arms x 5 samples) and with those scores. These two arms are the original
+  experiment. Both use random seed 0 and an MSA of 256 sequences (an MSA, multiple sequence
+  alignment, is a list of related protein sequences that Boltz-2 reads as extra input). The
+  upstream study later grew to 8 arms and 1,800 predicted structures. The six later arms are
+  not analysed here (see "What the Cohort A study added afterwards" below).
 - **Cohort B** (from the repository `ml-project2`) is a population-scale benchmark: 25 protein
   targets with many crystal structures each (3,508 PDB entries, 5,714 protein-ligand units).
   The entry count is the sum of the per-target counts, so an entry used by two targets is
@@ -96,9 +100,21 @@ are in [REPORT.md](REPORT.md).
   the highest `ligand_iptm` at `step_scale` 1.2 gives 18/30. That is the best of the six
   selector x arm combinations, and REPORT.md reports that a sign test against rank 0 is far
   from significant. It should be read as an observed maximum, not a validated improvement.
-  All predictions use one random seed.
+  All predictions analysed here use random seed 0. The +38% is measured with the peer pocket
+  RMSD (`peer_pocket_rmsd_median`): for each bound sample, the median pocket RMSD to the other
+  4 samples of its input, after alignment on the Cα atoms outside the pocket. The upstream
+  study later added a second seed and reports a second measure of spread: the mean pairwise
+  pocket RMSD of the 5 samples of an input after alignment on the rigid core, over all 45
+  inputs. On the same two arms that measure rises from 0.832 Å to 1.108 Å (+33%). Averaged
+  over both MSA depths (256 and 32 sequences) it rises by +26.0% with seed 0 and by +21.1%
+  with seed 1. With seed 1 the peer measure itself does not rise (1.248 Å at `step_scale` 1.5
+  and 1.200 Å at 1.2, with 256-sequence MSAs). So the wider spread is seen on the
+  core-aligned measure in both seeds, and the size of +38% is a seed-0 result.
 - **Most misses are sampling failures, not selection failures.** In each arm, 10/30 bound
   inputs have no sample within 2 Å of their crystal. Most of these inputs fail in both arms.
+  The upstream study lists the 9 inputs that fail in both arms. In the six arms that it added
+  later, 6 of them have no accurate sample in any arm, and 3 get at least one accurate sample
+  (`GRIN1_B`, `FGFR1_B`, `CSNK2A1_A`).
   No selection rule can repair such an input, so the oracle reaches only 20/30 where rank 0
   reaches 16/30. The count depends on the cut-off: 8 of the 20 pools without an accurate
   sample (10 per arm) have a best sample at 2.0–2.5 Å, and across cut-offs from 1.5 to 3.0 Å
@@ -127,7 +143,10 @@ are in [REPORT.md](REPORT.md).
   `confidence_score`: the interval of the clash rule starts at 0.000, and the interval of the
   larger model contains zero. No paired test was run on the hit counts. Their intervals in
   `t7` are wide and overlap: 0.30 to 0.73 of the 60 warnings for `confidence_score`, and
-  0.30 to 0.77 for the larger model.
+  0.30 to 0.77 for the larger model. All of these are scores for flagging or picking one
+  structure. The upstream study later tested another use of the 5 samples, keeping two of
+  them. It was not evaluated in this repository (see "What the Cohort A study added
+  afterwards" below).
 - **Holding out a whole superfamily lowers every learned model.** Under LOFO the learned
   models drop to AUROC 0.53–0.59. The kinase fold is 180 of the 300 rows, so the model for that
   fold is fit on 120 rows from 6 proteins. REPORT.md reads this primarily as a statement about
@@ -156,6 +175,58 @@ are in [REPORT.md](REPORT.md).
     displacement seen with the true ligand (on `BACE1`, `MAPK1`, `DOT1L` and `PPARG`; not on
     `GRIA2`). A cut-off of 0.98 rejects 95% of decoys, but it was selected on the same 136
     complexes it is scored on, with no held-out targets.
+
+### What the Cohort A study added afterwards
+
+This repository analyses the two original arms of the Cohort A study: random seed 0,
+256-sequence MSAs, `step_scale` 1.5 and 1.2. The upstream study later grew to 8 arms: 2 seeds
+x 2 MSA depths (256 and 32 sequences) x 2 `step_scale` values, which gives 1,800 predicted
+structures. The six later arms are not analysed here. Three summary tables of the whole
+upstream study are stored in `data/cohort_a/upstream_summaries/`, so that the upstream numbers
+quoted in this file can be checked with `make verify`. No table or figure of this repository
+is computed from them.
+
+What the upstream tables show for the 8 arms:
+
+- **Lower `step_scale` widens the spread in both seeds.** The upstream study measures spread
+  as the mean pairwise pocket RMSD of the 5 samples of an input, after alignment on the rigid
+  core, over all 45 inputs. Averaged over both MSA depths, this spread is +26.0% higher at
+  `step_scale` 1.2 than at 1.5 with seed 0, and +21.1% higher with seed 1.
+- **Accuracy does not rise.** Summed over the four arms with the same `step_scale`, rank 0 is
+  accurate for 65 of 120 bound inputs at 1.5 and for 64 of 120 at 1.2. Summed over the four
+  arms with the same MSA depth, it is accurate for 66 of 120 with 256 sequences and for 63 of
+  120 with 32 sequences.
+- **Most inputs that fail here also fail in the later arms.** 9 bound inputs have no accurate
+  sample in both arms used here. 6 of them have no accurate sample in any of the 8 arms. The
+  other 3 get at least one accurate sample in a later arm.
+- **Keeping two structures instead of one.** The upstream study tested a rule that keeps two
+  of the 5 samples: rank 0, plus the sample whose predicted pocket differs most from rank 0.
+  Over the 8 arms, at least one of the two is accurate for 158 of 240 bound inputs. The rank-0
+  structure alone gives 129, but that compares two tries with one. An average random pair
+  gives 151.6, and the two most confident samples give 146. For both of these comparisons
+  the upstream 95% interval of the difference reaches zero, so a gain over them is not
+  established. The best of all 5 samples, picked with the crystal answer, gives 167. The rule
+  does not say which of its two structures is the accurate one. It was not evaluated in this
+  repository.
+
+The tables and figures of this repository still use only the two original arms, that is 300
+ligand-bound predictions. They remain valid for three reasons. First, their input files have
+not changed: a new copy from the current upstream commit gave the same bytes for every file
+(`data/MANIFEST.sha256`). Second, every Cohort A number here is a statement about these two
+arms, and the text says so. Third, the later arms add evidence next to these numbers; they do
+not replace any of them. What the later arms do change is how far three statements reach: the
+size of the spread gain (+38%) is a seed-0 result, "fails in both arms" does not mean "fails
+in every run", and run-to-run variation is measured upstream, not here.
+
+The upstream repository has also taken over the two added features of this repository, the
+clash feature and the ligand-spread feature, together with the 5-feature and 6-feature
+logistic regressions. It recomputes them with its own code: see its REPORT.md, section 5,
+subsection "Supplementary: Two Extra Features From the Predicted Ligand (ML5 and ML6)", and
+its output files `results/supplementary/pose_features_*.csv` and
+`results/supplementary/pose_features_summary.json` (written by `make pose_features`). The
+upstream report states that its point values equal those of this repository to the four
+decimals printed, and that its bootstrap intervals differ in the second or third decimal
+because it uses another random seed for the bootstrap.
 
 ## 2. Quickstart
 
@@ -272,6 +343,7 @@ of this repository is enough to rebuild everything.
 | `data/cohort_a/master_comparison_table.csv` | Upstream's comparison of ways to choose one of the 5 samples (8 rows) |
 | `data/cohort_a/features_bound.csv` | Upstream's own four features of the 300 bound predictions. Read only by a test, which checks that this repository computes the same values |
 | `data/cohort_a/reference_origins.csv`, `heldout_risk_scores.csv` | Kept as a record. No code reads them |
+| `data/cohort_a/upstream_summaries/*.csv` | Three summary tables of all 8 arms of the upstream Cohort A study. No pipeline step reads them. Only the claim checker reads them, to check the upstream numbers quoted in the documents (section 8) |
 | `data/cohort_b/tables/stage*.csv` | The 22 summary tables of Cohort B, one or more per stage. Five of them are kept as a record only |
 | `data/cohort_a/SOURCE.md`, `data/cohort_b/SOURCE.md` | Where every file comes from: upstream repository, commit, original path |
 | `data/MANIFEST.sha256` | SHA-256 checksum of every file under `data/` |
@@ -402,10 +474,13 @@ What is checked:
   the tables.
 - `make verify` runs the unit tests and then the claim checker
   `combined_study/check_report_claims.py`. Each entry of `combined_study/claims.yaml` names a
-  document (`README.md`, `docs/GLOSSARY.md`, `docs/PIPELINE.md`, `REPORT.md`, a Python
-  source file, or a written table or figure under `results/`), a snippet
+  document (`README.md`, `docs/GLOSSARY.md`, `docs/PIPELINE.md`, `REPORT.md`,
+  `data/cohort_a/SOURCE.md`, a Python source file, or a written table or figure under
+  `results/`), a snippet
   of text in it, and the table cell that the number in the snippet must equal. This ties
   quoted numbers, and numbers typed by hand into table notes and figure texts, to the tables.
+  The numbers quoted about the later arms of the upstream Cohort A study are checked in the
+  same way, against the three tables in `data/cohort_a/upstream_summaries/`.
   It is a partial check: it covers the numbers listed in `claims.yaml`, not every number in
   REPORT.md, and it says nothing about wording or interpretation. Where a document and its
   table disagree, the claim is marked `known_difference` and printed on every run instead of
@@ -520,8 +595,13 @@ practical recommendations and says for each how strong its evidence is. In short
 - **Training-set overlap.** Nearly all Cohort A reference structures were released before
   Boltz-2's training cutoff (REPORT.md gives the count). The proteins that pass cannot be
   claimed as generalization to unseen data. Overlap was checked by release date only.
-- **One random seed.** REPORT.md states that all Boltz-2 runs in both cohorts use a single
-  seed, so run-to-run variation is not measured.
+- **One random seed in this repository.** Every Boltz-2 run analysed here uses seed 0, so
+  this repository does not measure run-to-run variation. The Cohort A study later added a
+  second seed. With seed 1 and the same 256-sequence MSAs, rank 0 is accurate for 18 of 30
+  bound inputs at `step_scale` 1.5 and for 16 at 1.2 (seed 0: 16 and 16). The best of 5
+  samples is accurate for 22 and 23 (seed 0: 20 and 20). The upstream report states that the
+  seed-1 runs used a different GPU model, so the effect of the seed cannot be separated from
+  the hardware.
 - **Thresholds chosen on the same data.** The 0.25 Å severe-clash cut-off and the 0.98
   `ligand_iptm` cut-off were chosen on the data they are scored on.
 - **Cohort B provenance.** An upstream audit found that the Cohort B pipeline was changed and

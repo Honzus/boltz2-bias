@@ -80,7 +80,7 @@ These are aids for intuition. They are not measured mechanisms.
 
 **Trunk (Pairformer).** The first stage of Boltz-2. A deterministic network reads the sequence, the MSA and the ligand, and produces internal representations (written `s` and `z` in REPORT.md). It runs once per input and seed.
 
-**MSA and MSA depth.** A multiple sequence alignment lists sequences of the same protein from many species, lined up position by position. The model reads it as extra input. MSA depth is the number of sequences given. Cohort A uses 256. Cohort B also tests reduced depths: `d64` and `d16` (64 and 16 sequences) and `msa_empty` (none).
+**MSA and MSA depth.** A multiple sequence alignment lists sequences of the same protein from many species, lined up position by position. The model reads it as extra input. MSA depth is the number of sequences given. The Cohort A arms used here have 256. The upstream study later added arms with 32 sequences, a random subset of the 256; they are not used here. Cohort B also tests reduced depths: `d64` and `d16` (64 and 16 sequences) and `msa_empty` (none).
 
 **Recycling (recycles).** How many times the trunk feeds its own output back in as input. Cohort A uses 3. Cohort B also tests 1 and 10.
 
@@ -90,13 +90,13 @@ These are aids for intuition. They are not measured mechanisms.
 
 **`step_scale` (η).** A setting of the sampler. During denoising, a deterministic pull toward the model's preferred shape is mixed with small random nudges (stochastic churn). `step_scale` sets how strong the pull is. 1.5 is the default and concentrates the samples around one shape. 1.2 loosens the pull, so the samples of one input differ more. It is the one setting that Cohort A varies.
 
-**Arm.** One sampler setting applied to all inputs. Cohort A has two arms in this repository: `scale15` (`step_scale` 1.5) and `scale12` (`step_scale` 1.2). In the Cohort B tables an "arm" is one variant of a Stage 4 experiment.
+**Arm.** One sampler setting applied to all inputs. Cohort A has two arms in this repository: `scale15` (`step_scale` 1.5) and `scale12` (`step_scale` 1.2). The upstream study has 8. In the Cohort B tables an "arm" is one variant of a Stage 4 experiment.
 
 **Sample (draw), K.** One structure produced by the sampler. Boltz-2 draws K structures per input; K is 5 in Cohort A. Informally: a "sketch".
 
 **Rank, rank 0.** Boltz-2 sorts the samples of an input by its own `confidence_score`, best first, and writes them as `<job>_model_0.cif` to `_model_4.cif`. Rank 0 is the structure Boltz-2 would show as its answer.
 
-**Seed.** The random seed of a run. REPORT.md states that all Boltz-2 runs in both cohorts use one seed (0), so variation of the trunk between runs is not measured.
+**Seed.** The random seed of a run. Every Boltz-2 run analysed in this repository uses seed 0, so this repository does not measure variation between runs. The Cohort A study later added runs with seed 1; they are not analysed here.
 
 **Inference potentials (steering potentials).** Optional correction terms that Boltz-2 can add during sampling to push clashing atoms apart. They are off in Cohort A, so that the raw network output is visible. They are on in Cohort B, which also tests on against off.
 
@@ -108,6 +108,8 @@ These are aids for intuition. They are not measured mechanisms.
 
 **Ensemble spread (peer disagreement).** How much the 5 samples of one input differ from each other. A model that is unsure should show a large spread. Two features measure it: `peer_pocket_rmsd_median` (pocket) and `peer_ligand_rmsd_median_A` (ligand position). See the feature list below.
 
+**Core-aligned spread (`core_pair_mean_all45_A`).** A second measure of ensemble spread, used by the upstream Cohort A study as its main one. The 5 samples of an input are aligned on the rigid core (see "Core and pocket"), the pocket RMSD of every pair of samples is measured, and the mean is taken over the pairs and then over all 45 inputs. `peer_pocket_rmsd_median` aligns on the Cα atoms outside the pocket instead and covers the bound inputs only, so the two measures give different numbers. This repository does not compute the core-aligned spread. It quotes it from `data/cohort_a/upstream_summaries/grid_master_table.csv`.
+
 **Mode collapse (single-structure bias).** A protein has two valid ligand-bound pocket shapes, A and B. Mode collapse means the model predicts the same shape whichever ligand it is given. REPORT.md calls it conditional mode collapse, because the output does not follow the condition (the ligand).
 
 **Trunk variance and sampler variance.** By the law of total variance, the variation of the predicted structure splits into two parts: the variation among the samples drawn from one trunk output, and the variation of the trunk output itself. Drawing K samples from one trunk run only probes the first part. If the trunk output is wrong, all K samples can agree with each other and still be wrong. REPORT.md section 1 states this formally and uses the words aleatoric (noise of the sampler) and epistemic (uncertainty of the model itself).
@@ -118,7 +120,7 @@ These are aids for intuition. They are not measured mechanisms.
 
 ## The two cohorts
 
-**Cohort A.** The controlled experiment of the repository `ml-project2-2`: 15 proteins x 3 inputs (apo, A, B) x 2 arms x 5 samples = 450 predictions, each scored against the crystal structures. This repository uses the 300 ligand-bound predictions. Files: `data/cohort_a/`.
+**Cohort A.** The controlled experiment of the repository `ml-project2-2`. The part used here is its two original arms: 15 proteins x 3 inputs (apo, A, B) x 2 arms x 5 samples = 450 predictions, each scored against the crystal structures. This repository uses the 300 ligand-bound predictions. The upstream study later grew to 8 arms (1,800 predictions); the other six arms are not used here. Files: `data/cohort_a/`.
 
 **Cohort B.** The benchmark of the repository `ml-project2`: 25 protein targets with many crystal structures each, analysed in four stages. This repository reads only its summary tables. Files: `data/cohort_b/tables/`.
 

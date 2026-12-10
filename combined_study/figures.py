@@ -6,69 +6,24 @@ and read-only upstream tables so that figure text matches the tables in results/
 
 from __future__ import annotations
 
-import html
 import math
-import subprocess
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
 
 from combined_study.config import StudyPaths
+from combined_study.loading import cohort_b_table
+from combined_study.svg import (
+    C_AMBER, C_AMBER_BG, C_AXIS, C_BLUE, C_BLUE_BG, C_GRID, C_MUTED, C_PANEL, C_PURPLE,
+    C_PURPLE_BG, C_RED, C_RED_BG, C_SLATE, C_SUB, C_TEAL, C_TEAL_BG, C_TEXT, esc, save_fig, svg_open,
+)
 
 
-# Colorblind-safe NeurIPS academic palette
-C_BG = "#FFFFFF"
-C_PANEL = "#F8FAFC"
-C_TEXT = "#0F172A"
-C_SUB = "#475569"
-C_MUTED = "#64748B"
-C_GRID = "#E2E8F0"
-C_AXIS = "#94A3B8"
-C_TEAL = "#0F766E"
-C_TEAL_BG = "#CCFBF1"
-C_BLUE = "#1D4ED8"
-C_BLUE_BG = "#DBEAFE"
-C_AMBER = "#D97706"
-C_AMBER_BG = "#FEF3C7"
-C_RED = "#DC2626"
-C_RED_BG = "#FEE2E2"
-C_PURPLE = "#7C3AED"
-C_PURPLE_BG = "#EDE9FE"
-C_SLATE = "#475569"
-
-FONT = "DejaVu Sans, Arial, Helvetica, sans-serif"
-
-
-def esc(text: object) -> str:
-    return html.escape(str(text))
-
-
-def svg_open(w: int, h: int) -> str:
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-        f'viewBox="0 0 {w} {h}" style="background:{C_BG}; font-family:{FONT};">\n'
-        f'<rect width="{w}" height="{h}" fill="{C_BG}"/>\n'
-    )
-
-
-def save_fig(paths: StudyPaths, name: str, svg_body: str, dpi: int = 240) -> Tuple[Path, Path]:
-    paths.figures_dir.mkdir(parents=True, exist_ok=True)
-    svg_path = paths.figures_dir / f"{name}.svg"
-    png_path = paths.figures_dir / f"{name}.png"
-    svg_path.write_text(svg_body, encoding="utf-8")
-    subprocess.run(
-        ["/usr/bin/rsvg-convert", "-d", str(dpi), "-p", str(dpi), "-b", "white", str(svg_path), "-o", str(png_path)],
-        check=True,
-    )
-    return svg_path, png_path
-
-
-def make_fig1(paths: StudyPaths) -> Tuple[Path, Path]:
+def make_fig1(paths: StudyPaths) -> Tuple[Path, Optional[Path]]:
     """Figure 1: Two-Scale Study Funnel & The Granularity Paradox (Local Sensitivity vs Mode Switching)."""
-    ens = paths.cohort_b_tables_dir
-    s3_r = pd.read_csv(ens / "stage3_q2_per_residue.csv")
+    s3_r = cohort_b_table(paths, "stage3_q2_per_residue.csv")
     s3_r = s3_r[(s3_r["atoms"] == "all") & (s3_r["variant"] == "ident_matched") & (s3_r["tier"] == "primary")].sort_values("prho_pred", ascending=True)
     t2 = pd.read_csv(paths.tables_dir / "t2_matched_triple_master_and_sde.csv")
 
@@ -197,10 +152,10 @@ def make_fig1(paths: StudyPaths) -> Tuple[Path, Path]:
     p.append(f'<text x="926" y="568" font-size="11" font-weight="600" fill="{C_RED}">Cohort B target verdict: 5/8 pri vs 3/11 ctrl (p=0.144)</text>')
 
     p.append("</svg>\n")
-    return save_fig(paths, "fig1_study_architecture_and_paradox", "".join(p))
+    return save_fig(paths.figures_dir, "fig1_study_architecture_and_paradox", "".join(p))
 
 
-def make_fig2(paths: StudyPaths) -> Tuple[Path, Path]:
+def make_fig2(paths: StudyPaths) -> Tuple[Path, Optional[Path]]:
     """Figure 2: Matched-Triple Diffusion Benchmark (step_scale 1.5 vs 1.2) & 4-Regime Barbell Landscape."""
     t2 = pd.read_csv(paths.tables_dir / "t2_matched_triple_master_and_sde.csv")
     t8 = pd.read_csv(paths.tables_dir / "t8_collapse_regime_taxonomy.csv")
@@ -301,17 +256,16 @@ def make_fig2(paths: StudyPaths) -> Tuple[Path, Path]:
         p.append(f'<text x="{lx+14}" y="696" font-size="11" font-weight="600" fill="{C_TEXT}">{esc(txt)}</text>')
 
     p.append("</svg>\n")
-    return save_fig(paths, "fig2_matched_triple_sde_and_support", "".join(p))
+    return save_fig(paths.figures_dir, "fig2_matched_triple_sde_and_support", "".join(p))
 
 
-def make_fig3(paths: StudyPaths) -> Tuple[Path, Path]:
+def make_fig3(paths: StudyPaths) -> Tuple[Path, Optional[Path]]:
     """Figure 3: Causal Trunk Localization (Holo-Prior Quenching, +NAD Pose vs Loop Freeze, MSA & Oracle Wall)."""
-    ens = paths.cohort_b_tables_dir
-    p2b = pd.read_csv(ens / "stage4_phase2b_q1.csv")
+    p2b = cohort_b_table(paths, "stage4_phase2b_q1.csv")
     p2b_pri = p2b[p2b["tier"] == "primary"].sort_values("apo_ensemble_to_xtal_pc1_z", ascending=True)
-    p2a = pd.read_csv(ens / "stage4_phase2_arms.csv")
+    p2a = cohort_b_table(paths, "stage4_phase2_arms.csv")
     p2a = p2a[p2a["ablation"] == "ablation_2a_context"]
-    m3 = pd.read_csv(ens / "stage4_mitigation_m3_multimsa.csv")
+    m3 = cohort_b_table(paths, "stage4_mitigation_m3_multimsa.csv")
 
     W, H = 1320, 620
     p: List[str] = [svg_open(W, H)]
@@ -412,16 +366,15 @@ def make_fig3(paths: StudyPaths) -> Tuple[Path, Path]:
     p.append(f'<text x="876" y="566" font-size="10.0" fill="{C_SUB}">Dashed line = 1.0 (crystal parity). L2 centroid shrinks Sr on every primary.</text>')
 
     p.append("</svg>\n")
-    return save_fig(paths, "fig3_causal_trunk_localization_and_oracle_wall", "".join(p))
+    return save_fig(paths.figures_dir, "fig3_causal_trunk_localization_and_oracle_wall", "".join(p))
 
 
-def make_fig4(paths: StudyPaths) -> Tuple[Path, Path]:
+def make_fig4(paths: StudyPaths) -> Tuple[Path, Optional[Path]]:
     """Figure 4: Cross-Target Decoys (Head-vs-Coordinate Split) & Clash-vs-Ejection Physics Duality."""
-    ens = paths.cohort_b_tables_dir
-    dec = pd.read_csv(ens / "stage4_phase3_decoys.csv")
-    gate = pd.read_csv(ens / "stage4_mitigation_m1_gate_sweep.csv")
+    dec = cohort_b_table(paths, "stage4_phase3_decoys.csv")
+    gate = cohort_b_table(paths, "stage4_mitigation_m1_gate_sweep.csv")
     gate_p4 = gate[gate["scope"] == "primary_4"].sort_values("threshold")
-    push = pd.read_csv(ens / "stage4_phase3_push.csv")
+    push = cohort_b_table(paths, "stage4_phase3_push.csv")
     oof = pd.read_csv(paths.tables_dir / "bound300_oof_predictions.csv")
 
     W, H = 1320, 620
@@ -534,10 +487,10 @@ def make_fig4(paths: StudyPaths) -> Tuple[Path, Path]:
     p.append(f'<text x="724" y="560" font-size="9.8" fill="{C_SUB}">H-&gt;Ph push: monotonic direction (rho 0.57-0.71), weak yield; +NAD cuts INHA ejection 70%-&gt;20%.</text>')
 
     p.append("</svg>\n")
-    return save_fig(paths, "fig4_counterfactuals_and_clash_ejection_duality", "".join(p))
+    return save_fig(paths.figures_dir, "fig4_counterfactuals_and_clash_ejection_duality", "".join(p))
 
 
-def make_fig5(paths: StudyPaths) -> Tuple[Path, Path]:
+def make_fig5(paths: StudyPaths) -> Tuple[Path, Optional[Path]]:
     """Figure 5: Selective Prediction Under Protein (LOPO) & Superfamily (LOFO) Shift + Simpson's Paradox."""
     t7 = pd.read_csv(paths.tables_dir / "t7_selective_prediction_lopo_lofo.csv").set_index("score_col")
 
@@ -624,14 +577,13 @@ def make_fig5(paths: StudyPaths) -> Tuple[Path, Path]:
     p.append(f'<text x="780" y="560" font-size="10.8" fill="{C_SUB}">Oracle catchable max = 47 errors; 13/60 warning slots fall in 0-error blocks.</text>')
 
     p.append("</svg>\n")
-    return save_fig(paths, "fig5_selective_prediction_lopo_lofo_simpson", "".join(p))
+    return save_fig(paths.figures_dir, "fig5_selective_prediction_lopo_lofo_simpson", "".join(p))
 
 
-def make_fig6(paths: StudyPaths) -> Tuple[Path, Path]:
+def make_fig6(paths: StudyPaths) -> Tuple[Path, Optional[Path]]:
     """Figure 6: The Three-Regime Generative Uncertainty Phase Diagram."""
     oof = pd.read_csv(paths.tables_dir / "bound300_oof_predictions.csv")
-    ens = paths.cohort_b_tables_dir
-    stab = pd.read_csv(ens / "stage4_mitigation_m1_stability.csv").set_index("target")
+    stab = cohort_b_table(paths, "stage4_mitigation_m1_stability.csv").set_index("target")
     pparg_floor = float(stab.loc["PPARG", "holo_self_floor"])
 
     W, H = 1320, 640
@@ -746,10 +698,10 @@ def make_fig6(paths: StudyPaths) -> Tuple[Path, Path]:
     p.append(f'<rect x="936" y="600" width="11" height="11" fill="{C_BLUE}"/><text x="954" y="610" font-size="11" fill="{C_TEXT}">Cohort B stability anchor (PPARG)</text>')
 
     p.append("</svg>\n")
-    return save_fig(paths, "fig6_three_regime_uq_and_collapse_taxonomy", "".join(p))
+    return save_fig(paths.figures_dir, "fig6_three_regime_uq_and_collapse_taxonomy", "".join(p))
 
 
-def generate_all_figures(paths: StudyPaths) -> List[Tuple[Path, Path]]:
+def generate_all_figures(paths: StudyPaths) -> List[Tuple[Path, Optional[Path]]]:
     """Render all six publication figures as vector SVG and 240-DPI PNG."""
     return [
         make_fig1(paths),

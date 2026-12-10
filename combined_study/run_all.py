@@ -1,14 +1,35 @@
-"""Single deterministic entrypoint rebuilding all tables (t1-t10) and figures from the inputs in data/.
+"""Rebuild every table (t1..t10) and figure (fig1..fig6) of the study from the inputs in data/.
 
-Usage (from the repository root):
-    make all
-which runs
-    PYTHONPATH=. python -m combined_study.run_all
+The pipeline is six named steps, always run in this order:
+
+    inputs      check the input files in data/ against data/MANIFEST.sha256
+    features    predicted structures -> confidence and clash features           -> t6
+    evaluate    cross-validated warning scores and the failure taxonomy         -> t7, t8, bound300_oof_predictions.csv
+    robustness  threshold sensitivity and paired AUROC differences              -> t9, t10
+    tables      cross-study summary tables                                      -> t1..t5
+    figures     six SVG figures (plus PNG copies if rsvg-convert is installed)  -> fig1..fig6
+
+Reads   data/ (inputs). A step also reads the tables that earlier steps wrote.
+Writes  results/tables/ and results/figures/, or DIR/tables/ and DIR/figures/ with --out-dir DIR.
+
+Usage (from the repository root; `make all` runs the first line):
+    python -m combined_study.run_all                            all steps, outputs in results/
+    python -m combined_study.run_all --only features,evaluate   only the named steps
+    python -m combined_study.run_all --out-dir /tmp/try         outputs in /tmp/try, results/ is not touched
+
+A step that needs a table from an earlier step takes it from memory if that step ran in the same
+command, and otherwise reads the CSV file from the output directory. So `--only robustness` works
+once `features` and `evaluate` have been run into the same directory.
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
+from pathlib import Path
+from typing import Callable, Dict, List, Optional, Tuple
+
+import pandas as pd
 
 from combined_study.checksums import DATA_MANIFEST, compare_with_manifest, input_files
 from combined_study.clash_features import extract_bound_physics_features
@@ -24,33 +45,64 @@ from combined_study.figures import generate_all_figures
 from combined_study.robustness import build_robustness_tables
 from combined_study.warning_evaluation import run_selective_uq_evaluation
 
+# Number of bootstrap resamples behind every confidence interval in t7 and t10.
+N_BOOTSTRAP = 5000
 
-def main() -> None:
-    paths = StudyPaths.resolve()
+# Tables that one step writes and a later step reads.
+FEATURES_CSV = "t6_bound300_physics_features.csv"
+OOF_PREDICTIONS_CSV = "bound300_oof_predictions.csv"
+
+# Tables made so far in this run, by file name. Lets a later step reuse them without re-reading.
+Tables = Dict[str, pd.DataFrame]
+
+
+def csv_from_earlier_step(paths: StudyPaths, file_name: str, step: str) -> Path:
+    """Path of a table that the earlier step `step` wrote; stop with a clear message if it is not there."""
+    csv_path = paths.tables_dir / file_name
+    if not csv_path.is_file():
+        sys.exit(f"{csv_path} not found. Run the step '{step}' first (with the same --out-dir).")
+    return csv_path
+
+
+def table_from_earlier_step(tables: Tables, paths: StudyPaths, file_name: str, step: str) -> pd.DataFrame:
+    """Return a table that the earlier step `step` produced: from memory, or else from its CSV file."""
+    if file_name not in tables:
+        # float_precision="round_trip" reads every number back exactly as it was written, so a
+        # step run on its own gives the same output bytes as a full run.
+        tables[file_name] = pd.read_csv(csv_from_earlier_step(paths, file_name, step), float_precision="round_trip")
+    return tables[file_name]
+
+
+def step_inputs(paths: StudyPaths, tables: Tables) -> None:
+    """Stop if any input file under data/ differs from data/MANIFEST.sha256."""
     root = paths.combined_root
-    print(f"[1/5] Checking the input files in data/ against {DATA_MANIFEST}...")
     files = input_files(root)
     differs, missing, unlisted = compare_with_manifest(root / DATA_MANIFEST, root, files)
     if differs or missing:
         sys.exit(f"Input files differ from {DATA_MANIFEST}; run `make check-inputs` for the list.")
     print(f"      Verified {len(files) - len(unlisted)} input files.")
-    paths.tables_dir.mkdir(parents=True, exist_ok=True)
-    paths.figures_dir.mkdir(parents=True, exist_ok=True)
 
-    print("[2/5] Running zero-leakage physical clash & ligand dispersion extractor on 300 bound CIFs...")
+
+def step_features(paths: StudyPaths, tables: Tables) -> None:
+    """Compute the per-sample features from the 300 predicted structures and write t6."""
     phys_df = extract_bound_physics_features(
         predictions_root=paths.cohort_a_predictions_dir,
         arms=("scale15", "scale12"),
-        output_csv=paths.tables_dir / "t6_bound300_physics_features.csv",
+        output_csv=paths.tables_dir / FEATURES_CSV,
     )
+    tables[FEATURES_CSV] = phys_df
     print(
         f"      Extracted {len(phys_df)} bound rows (incomplete={int(phys_df['flag_incomplete_features'].sum())}, "
         f"PoseBusters clashes={int(phys_df['posebusters_clash_flag'].sum())}, "
         f"severe clashes={int(phys_df['severe_clash_flag'].sum())})."
     )
 
-    print("[3/5] Running LOPO (15-protein) & LOFO (6-superfamily) selective UQ and collapse taxonomy...")
-    t7_df, t8_df, oof_df = run_selective_uq_evaluation(phys_df, paths, n_boot=5000)
+
+def step_evaluate(paths: StudyPaths, tables: Tables) -> None:
+    """Score every warning method with cross-validation and write t7, t8 and the out-of-fold predictions."""
+    phys_df = table_from_earlier_step(tables, paths, FEATURES_CSV, "features")
+    t7_df, t8_df, oof_df = run_selective_uq_evaluation(phys_df, paths, n_boot=N_BOOTSTRAP)
+    tables[OOF_PREDICTIONS_CSV] = oof_df
     sev_sub = oof_df[oof_df["severe_clash_flag"] == 1]
     print(
         f"      Severe clash error precision: {int(sev_sub['wrong_pocket'].sum())}/{len(sev_sub)} "
@@ -66,9 +118,17 @@ def main() -> None:
     print("      Collapse taxonomy counts across 60 bound pools:")
     print(t8_df.groupby(["arm", "regime"]).size().unstack(fill_value=0).to_string())
 
-    t9_df, t10_df = build_robustness_tables(oof_df, paths, n_boot=5000)
+
+def step_robustness(paths: StudyPaths, tables: Tables) -> None:
+    """Write t9 (threshold sensitivity) and t10 (paired AUROC differences)."""
+    oof_df = table_from_earlier_step(tables, paths, OOF_PREDICTIONS_CSV, "evaluate")
+    t9_df, t10_df = build_robustness_tables(oof_df, paths, n_boot=N_BOOTSTRAP)
     print(f"      Wrote t9 threshold sensitivity ({len(t9_df)} rows) and t10 paired AUROC deltas ({len(t10_df)} rows).")
-    print("[4/5] Building cross-study harmonization tables t1..t5 (strict Cohort A / B separation)...")
+
+
+def step_tables(paths: StudyPaths, tables: Tables) -> None:
+    """Write the cross-study tables t1..t5 (Cohort A and Cohort B are never pooled)."""
+    oof_df = table_from_earlier_step(tables, paths, OOF_PREDICTIONS_CSV, "evaluate")
     t1_df = build_t1_benchmark_grounding(paths)
     t2_df = build_t2_matched_triple_master(paths, oof_df)
     t3_df = build_t3_bridge_targets(paths, oof_df)
@@ -79,10 +139,62 @@ def main() -> None:
         f"t4 ({len(t4_df)} rows), t5 ({len(t5_df)} rows)."
     )
 
-    print("[5/5] Generating six publication SVG + 240-DPI PNG figures...")
-    figs = generate_all_figures(paths)
-    for svg_p, png_p in figs:
-        print(f"      Wrote {svg_p.name} and {png_p.name}")
+
+def step_figures(paths: StudyPaths, tables: Tables) -> None:
+    """Draw fig1..fig6. figures.py reads its numbers from the table files, so check first that they exist."""
+    csv_from_earlier_step(paths, "t7_selective_prediction_lopo_lofo.csv", "evaluate")
+    csv_from_earlier_step(paths, "t8_collapse_regime_taxonomy.csv", "evaluate")
+    csv_from_earlier_step(paths, OOF_PREDICTIONS_CSV, "evaluate")
+    csv_from_earlier_step(paths, "t2_matched_triple_master_and_sde.csv", "tables")
+    for svg_path, png_path in generate_all_figures(paths):
+        if png_path is None:
+            print(f"      Wrote {svg_path.name}")
+        else:
+            print(f"      Wrote {svg_path.name} and {png_path.name}")
+
+
+# Step name -> (what is printed when it starts, the function that runs it), in pipeline order.
+STEPS: Dict[str, Tuple[str, Callable[[StudyPaths, Tables], None]]] = {
+    "inputs": (f"Checking the input files in data/ against {DATA_MANIFEST}...", step_inputs),
+    "features": ("Extracting confidence, clash and ligand-spread features from 300 predicted structures (t6)...", step_features),
+    "evaluate": ("Running leave-one-protein-out and leave-one-superfamily-out evaluation and the collapse taxonomy (t7, t8)...", step_evaluate),
+    "robustness": ("Building the robustness tables (t9, t10)...", step_robustness),
+    "tables": ("Building the cross-study tables t1..t5 (Cohort A and Cohort B kept separate)...", step_tables),
+    "figures": ("Drawing six SVG figures (and 240-DPI PNG copies)...", step_figures),
+}
+
+
+def parse_only(only: Optional[str]) -> List[str]:
+    """Turn the --only value ("features,evaluate") into step names in pipeline order; no value means all steps."""
+    if only is None:
+        return list(STEPS)
+    wanted = {name.strip() for name in only.split(",") if name.strip()}
+    unknown = sorted(wanted - STEPS.keys())
+    if unknown or not wanted:
+        sys.exit(f"--only: unknown step(s) {', '.join(unknown) or '(none given)'}. Choose from: {', '.join(STEPS)}.")
+    return [name for name in STEPS if name in wanted]
+
+
+def main() -> None:
+    """Run the chosen steps in pipeline order."""
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--only", metavar="STEP[,STEP]", default=None,
+                        help=f"run only these steps (comma-separated): {', '.join(STEPS)}")
+    parser.add_argument("--out-dir", type=Path, default=None, metavar="DIR",
+                        help="write tables/ and figures/ under DIR instead of results/")
+    args = parser.parse_args()
+
+    step_names = parse_only(args.only)
+    paths = StudyPaths.resolve(out_dir=args.out_dir.resolve() if args.out_dir is not None else None)
+    paths.tables_dir.mkdir(parents=True, exist_ok=True)
+    paths.figures_dir.mkdir(parents=True, exist_ok=True)
+    print(f"Output directory: {paths.results_dir}")
+
+    tables: Tables = {}
+    for number, name in enumerate(step_names, start=1):
+        message, run_step = STEPS[name]
+        print(f"[{number}/{len(step_names)}] {name}: {message}")
+        run_step(paths, tables)
     print("Done.")
 
 

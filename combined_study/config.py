@@ -2,14 +2,15 @@
 
 Every path is relative to the repository. Inputs are read from data/ (a copy of the files this
 study needs from the two upstream repositories; see data/cohort_a/SOURCE.md and
-data/cohort_b/SOURCE.md) and outputs are written to results/.
+data/cohort_b/SOURCE.md) and outputs are written to results/, or to another directory if one
+is given (`python -m combined_study.run_all --out-dir DIR`).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 
 SUPERFAMILY_MAP: Dict[str, str] = {
@@ -50,13 +51,15 @@ MECHANISTIC_EXEMPLARS: Tuple[str, ...] = (
 
 @dataclass(frozen=True)
 class StudyPaths:
-    """Filesystem paths of the study: inputs under data/, outputs under results/."""
+    """Filesystem paths of the study: inputs under data/, outputs under results/ (or under `out_dir`)."""
 
     combined_root: Path
+    out_dir: Optional[Path] = None  # write tables/ and figures/ here instead of results/ (None = results/)
 
     @classmethod
-    def resolve(cls) -> "StudyPaths":
-        return cls(combined_root=Path(__file__).resolve().parents[1])
+    def resolve(cls, out_dir: Optional[Path] = None) -> "StudyPaths":
+        """Paths of this repository; `out_dir` redirects the outputs (inputs always come from data/)."""
+        return cls(combined_root=Path(__file__).resolve().parents[1], out_dir=out_dir)
 
     @property
     def cohort_a_dir(self) -> Path:
@@ -75,6 +78,9 @@ class StudyPaths:
 
     @property
     def results_dir(self) -> Path:
+        """Output directory: results/ in the repository unless `out_dir` was given."""
+        if self.out_dir is not None:
+            return self.out_dir
         return self.combined_root / "results"
 
     @property

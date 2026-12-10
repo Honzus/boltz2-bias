@@ -20,10 +20,12 @@ Unified, reproducible study combining:
 | `combined_study/warning_evaluation.py` | 15-fold LOPO & 6-fold LOFO evaluation, 5,000-replicate protein-clustered bootstraps, Simpson's paradox hierarchy, Compressive-vs.-Permissive taxonomy (`t7`, `t8`) |
 | `combined_study/robustness.py` | Robustness tables `t9` (accuracy cut-off sensitivity) and `t10` (paired AUROC differences, severe-clash threshold sweep) |
 | `combined_study/cross_study_tables.py` | Strict non-pooling cross-study tables (`t1`–`t5`) bridging Cohort A and Cohort B |
+| `combined_study/loading.py` | Shared helpers: read the Cohort A score tables, read one Cohort B table, pick the lowest-risk sample of an input |
 | `combined_study/figures.py` | Cohesive vector SVG + 240-DPI PNG generator for Figures 1–6 |
+| `combined_study/svg.py` | Drawing helpers used by `figures.py`: colour palette, text escaping, SVG header, and saving SVG + PNG |
 | `combined_study/sync_inputs.py` | Maintainer script that copies the inputs from checkouts of the upstream repositories into `data/` (not needed to reproduce the study) |
 | `combined_study/check_reproducible.py`, `checksums.py` | Checksum comparison of results (`make check-reproducible`) and inputs (`make check-inputs`) |
-| `combined_study/run_all.py` | Single deterministic entrypoint rebuilding tables `t1`–`t10` and `fig1`–`fig6` (`make all`, i.e. `python -m combined_study.run_all`) |
+| `combined_study/run_all.py` | Single deterministic entrypoint rebuilding tables `t1`–`t10` and `fig1`–`fig6` (`make all`, i.e. `python -m combined_study.run_all`); `--only STEP[,STEP]` runs single steps and `--out-dir DIR` writes somewhere other than `results/` |
 | `tests/test_clash_features.py`, `test_results.py`, `test_inputs.py` | Automated `unittest` suite: AST zero-leakage audit, Kabsch/vdW unit test and feature parity check; numbers in the committed tables; input checksums and completeness of the deliverables |
 | `results/MANIFEST.sha256` | SHA-256 checksums of every table CSV and figure SVG (`make check-reproducible`) |
 | `results/tables/t1..t10.csv` | All 10 study tables (+ `bound300_oof_predictions.csv`) |
@@ -41,10 +43,16 @@ Unified, reproducible study combining:
 2. Cohort A (Cα matched-triple RMSD, `potentials OFF`) and Cohort B (heavy-atom P2P `S/F`, crystal-PCA, `potentials ON/OFF`) are **never pooled** into a single averaged metric.
 
 ## Reproduce Everything Offline (~2 min on CPU)
-Needs Python 3.12 with the packages in `requirements.txt` (`pip install -r requirements.txt`) and the system tool `rsvg-convert` (expected at `/usr/bin/rsvg-convert`), which renders the PNG figures. Run from the repository root:
+Needs Python 3.12 with the packages in `requirements.txt` (`pip install -r requirements.txt`) and, for the PNG copies of the figures, the system tool `rsvg-convert` (package `librsvg`); without it only the SVG figures are written. Run from the repository root:
 ```bash
 make all                 # rebuild tables t1..t10 and figures fig1..fig6 in results/ from data/
 make test                # unit tests
 make check-reproducible  # tables and SVG figures are byte-identical to results/MANIFEST.sha256
 ```
 `make help` lists all targets; `make check-inputs` verifies `data/`; `make PY=/path/to/python all` selects another interpreter.
+
+Each pipeline step also has its own target, in this order: `make features`, `make evaluate`, `make robustness`, `make tables`, `make figures`. To try a change without touching `results/`, write into another directory and compare it with the published checksums:
+```bash
+python -m combined_study.run_all --out-dir /tmp/try
+python -m combined_study.check_reproducible --results-dir /tmp/try
+```

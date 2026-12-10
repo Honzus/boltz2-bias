@@ -21,6 +21,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from combined_study.config import SUPERFAMILY_MAP, StudyPaths
+from combined_study.loading import load_scores, lowest_risk_sample
 from combined_study.clash_features import INTERNAL_FEATURE_COLS
 
 
@@ -33,9 +34,7 @@ def _build_lr_pipeline() -> Pipeline:
 
 def load_bound_with_labels(physics_df: pd.DataFrame, paths: StudyPaths) -> pd.DataFrame:
     """Join zero-leakage bound features with crystal evaluation scores strictly for evaluation."""
-    s15 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale15.csv", "scores_scale15.csv"))
-    s12 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale12.csv", "scores_scale12.csv"))
-    scores = pd.concat([s15, s12], ignore_index=True)
+    scores = load_scores(paths)
     scores_b = scores[scores["state"].isin(["A", "B"])].copy()
 
     keys = ["protein", "state", "job", "arm", "rank"]
@@ -165,7 +164,7 @@ def _hierarchical_diagnostics(df: pd.DataFrame, risk_col: str) -> Dict[str, floa
             val = float(spearmanr(r_vals, e_vals).statistic)
             if np.isfinite(val):
                 within_rhos.append(val)
-        picked = grp.sort_values([risk_col, "rank"], ascending=[True, True], kind="mergesort").iloc[0]
+        picked = lowest_risk_sample(grp, risk_col)
         regrets.append(float(picked["own_pocket_rmsd"] - e_vals.min()))
 
     return {
@@ -182,7 +181,7 @@ def _best_of_five_selection(df: pd.DataFrame, risk_col: str, arm: str) -> Dict[s
     sub = df[df["arm"] == arm]
     picks = []
     for _, grp in sub.groupby(["protein", "state"], sort=True):
-        picks.append(grp.sort_values([risk_col, "rank"], ascending=[True, True], kind="mergesort").iloc[0])
+        picks.append(lowest_risk_sample(grp, risk_col))
     pdf = pd.DataFrame(picks)
     acc = int((pdf["wrong_pocket"] == 0).sum())
     both_own = both_same = neither = 0

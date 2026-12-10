@@ -17,16 +17,16 @@ import pandas as pd
 from scipy.stats import fisher_exact, wilcoxon
 
 from combined_study.config import BRIDGE_TARGETS, MECHANISTIC_EXEMPLARS, StudyPaths
+from combined_study.loading import cohort_b_table, load_scores
 
 
 def build_t1_benchmark_grounding(paths: StudyPaths) -> pd.DataFrame:
     """Table 1: Tier-level PDB noise-floor grounding, Stage 2 intrinsic baseline, Stage 3 & 4 W0."""
-    ens = paths.cohort_b_tables_dir
-    s1 = pd.read_csv(paths.require(ens / "stage1_verdicts.csv"))
-    s2 = pd.read_csv(paths.require(ens / "stage2_primary.csv"))
-    s3_v = pd.read_csv(paths.require(ens / "stage3_q2_verdicts.csv"))
-    s3_t = pd.read_csv(paths.require(ens / "stage3_q2_per_tier.csv"))
-    s4_a = pd.read_csv(paths.require(ens / "stage4_audit_per_tier.csv"))
+    s1 = cohort_b_table(paths, "stage1_verdicts.csv")
+    s2 = cohort_b_table(paths, "stage2_primary.csv")
+    s3_v = cohort_b_table(paths, "stage3_q2_verdicts.csv")
+    s3_t = cohort_b_table(paths, "stage3_q2_per_tier.csv")
+    s4_a = cohort_b_table(paths, "stage4_audit_per_tier.csv")
 
     s3_v_all = s3_v[s3_v["atoms"] == "all"]
 
@@ -101,9 +101,7 @@ def build_t2_matched_triple_master(
 ) -> pd.DataFrame:
     """Table 2: Cohort A master selector/oracle comparison augmented with SDE spread & clash parity."""
     master = pd.read_csv(paths.require(paths.cohort_a_dir / "master_comparison_table.csv"))
-    s15 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale15.csv"))
-    s12 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale12.csv"))
-    all_scores = pd.concat([s15, s12], ignore_index=True)
+    all_scores = load_scores(paths)
 
     # Compute per-arm intra-ensemble pocket diversity (mean peer_pocket_rmsd_median across 15 proteins)
     prot_spread = oof_df.groupby(["arm", "protein"])["peer_pocket_rmsd_median"].mean().unstack(0)
@@ -153,21 +151,19 @@ def build_t3_bridge_targets(
     oof_df: pd.DataFrame,
 ) -> pd.DataFrame:
     """Table 3: Reconciliation of the 4 shared bridge targets + 5 Cohort B mechanistic exemplars."""
-    ens = paths.cohort_b_tables_dir
-    s1 = pd.read_csv(paths.require(ens / "stage1_verdicts.csv")).set_index("target")
-    s3_v = pd.read_csv(paths.require(ens / "stage3_q2_verdicts.csv"))
+    s1 = cohort_b_table(paths, "stage1_verdicts.csv").set_index("target")
+    s3_v = cohort_b_table(paths, "stage3_q2_verdicts.csv")
     s3_v = s3_v[s3_v["atoms"] == "all"].set_index("target")
-    s3_r = pd.read_csv(paths.require(ens / "stage3_q2_per_residue.csv"))
+    s3_r = cohort_b_table(paths, "stage3_q2_per_residue.csv")
     s3_r = s3_r[(s3_r["atoms"] == "all") & (s3_r["variant"] == "ident_matched")].set_index("target")
-    s4_pca = pd.read_csv(paths.require(ens / "stage4_subspace_pca.csv"))
+    s4_pca = cohort_b_table(paths, "stage4_subspace_pca.csv")
     s4_pca = s4_pca[s4_pca["atom_kind"] == "ca"].set_index("target")
-    s4_cal = pd.read_csv(paths.require(ens / "stage4_calibration_targets.csv")).set_index("target")
-    s4_2b = pd.read_csv(paths.require(ens / "stage4_phase2b_q1.csv")).set_index("target")
-    s4_dec = pd.read_csv(paths.require(ens / "stage4_phase3_decoys.csv")).set_index("target")
+    s4_cal = cohort_b_table(paths, "stage4_calibration_targets.csv").set_index("target")
+    s4_2b = cohort_b_table(paths, "stage4_phase2b_q1.csv").set_index("target")
+    s4_dec = cohort_b_table(paths, "stage4_phase3_decoys.csv").set_index("target")
 
     # Cohort A summaries per protein
-    s15 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale15.csv"))
-    s12 = pd.read_csv(paths.require(paths.cohort_a_dir / "scores" / "scores_scale12.csv"))
+    all_scores = load_scores(paths)
     cases = pd.read_csv(paths.require(paths.cohort_a_dir / "cases.csv")).set_index("case")
 
     def _cohort_a_summary(prot: str) -> Dict[str, object]:
@@ -175,8 +171,8 @@ def build_t3_bridge_targets(
         res: Dict[str, object] = {
             "cohortA_A_vs_B_xtal_A": round(float(c["A_B_A"]), 2),
         }
-        for arm_name, sdf in (("s15", s15), ("s12", s12)):
-            sub = sdf[sdf["protein"] == prot]
+        for arm_name, arm in (("s15", "scale15"), ("s12", "scale12")):
+            sub = all_scores[(all_scores["arm"] == arm) & (all_scores["protein"] == prot)]
             for st in ("apo", "A", "B"):
                 g = sub[sub["state"] == st].sort_values("rank")
                 res[f"cohortA_{arm_name}_{st}_r0_A"] = round(float(g.iloc[0]["own_pocket_rmsd"]), 2)
@@ -260,11 +256,10 @@ def build_t4_causal_localization(
     t2_df: pd.DataFrame,
 ) -> pd.DataFrame:
     """Table 4: Architectural localization across Reverse-SDE sampler and Pairformer trunk levers."""
-    ens = paths.cohort_b_tables_dir
-    p2 = pd.read_csv(paths.require(ens / "stage4_phase2_arms.csv"))
-    p2b = pd.read_csv(paths.require(ens / "stage4_phase2b_q1.csv"))
-    m2 = pd.read_csv(paths.require(ens / "stage4_mitigation_m2_selection.csv"))
-    m3 = pd.read_csv(paths.require(ens / "stage4_mitigation_m3_multimsa.csv"))
+    p2 = cohort_b_table(paths, "stage4_phase2_arms.csv")
+    p2b = cohort_b_table(paths, "stage4_phase2b_q1.csv")
+    m2 = cohort_b_table(paths, "stage4_mitigation_m2_selection.csv")
+    m3 = cohort_b_table(paths, "stage4_mitigation_m3_multimsa.csv")
 
     rows: List[Dict[str, object]] = []
 
@@ -379,12 +374,11 @@ def build_t5_counterfactuals_and_physics(
     oof_df: pd.DataFrame,
 ) -> pd.DataFrame:
     """Table 5: Synthetic counterfactuals (559 complexes) + Clash-vs-Ejection Physics Duality."""
-    ens = paths.cohort_b_tables_dir
-    push = pd.read_csv(paths.require(ens / "stage4_phase3_push.csv"))
-    null = pd.read_csv(paths.require(ens / "stage4_phase3_null.csv"))
-    dec = pd.read_csv(paths.require(ens / "stage4_phase3_decoys.csv"))
-    gate = pd.read_csv(paths.require(ens / "stage4_mitigation_m1_gate_sweep.csv"))
-    stab = pd.read_csv(paths.require(ens / "stage4_mitigation_m1_stability.csv"))
+    push = cohort_b_table(paths, "stage4_phase3_push.csv")
+    null = cohort_b_table(paths, "stage4_phase3_null.csv")
+    dec = cohort_b_table(paths, "stage4_phase3_decoys.csv")
+    gate = cohort_b_table(paths, "stage4_mitigation_m1_gate_sweep.csv")
+    stab = cohort_b_table(paths, "stage4_mitigation_m1_stability.csv")
 
     rows: List[Dict[str, object]] = []
 

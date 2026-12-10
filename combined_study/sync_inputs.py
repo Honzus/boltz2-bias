@@ -44,7 +44,8 @@ HAND_WRITTEN_FILES: Tuple[str, ...] = ("data/cohort_a/SOURCE.md", "data/cohort_b
 # `source` is "a" for ml-project2-2 and "b" for ml-project2. An upstream path with a `*` is a
 # pattern; each file it matches is copied to <local path>/<its directory name>/<its file name>.
 # The patterns select the predicted structures (.cif) and Boltz confidence files (.json) of the
-# two ligand-bound inputs of every protein (<PROTEIN>_A, <PROTEIN>_B), for both sampling arms.
+# two ligand-bound inputs of every protein (<PROTEIN>_A, <PROTEIN>_B), for the two sampling arms
+# that this repository analyses (upstream has six more arms; their predictions are not copied).
 PATH_MAP: Tuple[Tuple[str, str, str], ...] = (
     ("a", "data/cases.csv", "data/cohort_a/cases.csv"),
     ("a", "data/reference_origins.csv", "data/cohort_a/reference_origins.csv"),
@@ -53,6 +54,12 @@ PATH_MAP: Tuple[Tuple[str, str, str], ...] = (
     ("a", "results/features_bound.csv", "data/cohort_a/features_bound.csv"),
     ("a", "results/pocket_warning/heldout_risk_scores.csv", "data/cohort_a/heldout_risk_scores.csv"),
     ("a", "results/benchmark/master_comparison_table.csv", "data/cohort_a/master_comparison_table.csv"),
+    # Three small summary tables of the whole upstream study (all 8 of its arms, see SOURCE.md).
+    # No pipeline step reads them. They are here so that the claim checker can verify the upstream
+    # numbers that README.md and REPORT.md quote about the six arms this repository does not analyse.
+    ("a", "results/msa_grid/grid_master_table.csv", "data/cohort_a/upstream_summaries/grid_master_table.csv"),
+    ("a", "results/msa_grid/grid_persistent_misses_audit.csv", "data/cohort_a/upstream_summaries/grid_persistent_misses_audit.csv"),
+    ("a", "results/selection_top2/top2_pooled_tests.csv", "data/cohort_a/upstream_summaries/top2_pooled_tests.csv"),
     ("a", "runs/scale15/boltz_results_inputs/predictions/*_[AB]/*.cif", "data/cohort_a/predictions/scale15"),
     ("a", "runs/scale15/boltz_results_inputs/predictions/*_[AB]/confidence_*.json", "data/cohort_a/predictions/scale15"),
     ("a", "runs/scale12/boltz_results_inputs/predictions/*_[AB]/*.cif", "data/cohort_a/predictions/scale12"),

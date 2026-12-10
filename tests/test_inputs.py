@@ -30,7 +30,7 @@ class TestInputs(unittest.TestCase):
         root = self.paths.combined_root
         manifest_path = root / DATA_MANIFEST
         self.assertTrue(manifest_path.is_file())
-        self.assertGreaterEqual(len(read_manifest(manifest_path)), 629)  # 600 prediction files + 29 tables
+        self.assertGreaterEqual(len(read_manifest(manifest_path)), 632)  # 600 prediction files + 32 tables
         differs, missing, unlisted = compare_with_manifest(manifest_path, root, input_files(root))
         self.assertEqual(differs, [], "Input files differ from data/MANIFEST.sha256")
         self.assertEqual(missing, [], "Input files listed in data/MANIFEST.sha256 are missing")

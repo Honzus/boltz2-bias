@@ -84,10 +84,10 @@ class TestClashFeatures(unittest.TestCase):
                     f"and {sorted(ALLOWED_PACKAGES)} are allowed",
                 )
 
-        # "structures" is the upstream folder of crystal files; the next five are tables that
+        # "structures" is the upstream folder of crystal files; the next nine are tables that
         # hold labels or values computed from the crystals (the two score tables, the case list,
-        # and three upstream result tables); the last three are label columns. The scan ignores
-        # upper/lower case.
+        # three upstream result tables, and the folder and the three summary tables of all 8
+        # upstream arms); the last three are label columns. The scan ignores upper/lower case.
         forbidden_tokens = (
             "structures",
             "cases.csv",
@@ -95,6 +95,10 @@ class TestClashFeatures(unittest.TestCase):
             "heldout_risk_scores",
             "features_bound",
             "master_comparison",
+            "upstream_summaries",
+            "grid_master_table",
+            "grid_persistent_misses",
+            "top2_pooled_tests",
             "own_pocket_rmsd",
             "wrong_pocket",
             "nearer_holo",

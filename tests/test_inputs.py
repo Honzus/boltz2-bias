@@ -1,5 +1,10 @@
 """Test that the input data match data/MANIFEST.sha256 and that every table and figure file exists.
 
+Two tests:
+- the files under data/ are exactly the files of data/MANIFEST.sha256: none changed, none
+  missing, none extra;
+- all 11 table files and 12 figure files (6 SVG, 6 PNG) exist and are not empty.
+
 Run with `make test` (after `make all`, which writes the tables and figures).
 """
 
@@ -16,16 +21,27 @@ class TestInputs(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.paths = StudyPaths.resolve()
 
-    def test_deliverables_complete(self) -> None:
-        """Check the inputs against data/MANIFEST.sha256, and that all 10 tables and 12 figure files exist and are non-empty."""
+    def test_inputs_match_manifest(self) -> None:
+        """The files under data/ are exactly those listed in data/MANIFEST.sha256, with the same content.
+
+        An extra file fails too: the feature step reads every folder under
+        data/cohort_a/predictions/, so a file the manifest does not know could change the results.
+        """
         root = self.paths.combined_root
         manifest_path = root / DATA_MANIFEST
         self.assertTrue(manifest_path.is_file())
         self.assertGreaterEqual(len(read_manifest(manifest_path)), 629)  # 600 prediction files + 29 tables
-        differs, missing, _unlisted = compare_with_manifest(manifest_path, root, input_files(root))
+        differs, missing, unlisted = compare_with_manifest(manifest_path, root, input_files(root))
         self.assertEqual(differs, [], "Input files differ from data/MANIFEST.sha256")
         self.assertEqual(missing, [], "Input files listed in data/MANIFEST.sha256 are missing")
+        self.assertEqual(unlisted, [], "Files under data/ that data/MANIFEST.sha256 does not list")
 
+    def test_all_outputs_exist(self) -> None:
+        """All 11 table files and 12 figure files exist and are non-empty.
+
+        The PNG copies are required too, because REPORT.md shows them. They are committed, so
+        this holds on a machine without rsvg-convert as long as they have not been deleted.
+        """
         expected_tables = [
             "t1_benchmark_grounding_and_controls.csv",
             "t2_matched_triple_master_and_sde.csv",
@@ -37,6 +53,7 @@ class TestInputs(unittest.TestCase):
             "t8_collapse_regime_taxonomy.csv",
             "t9_threshold_sensitivity.csv",
             "t10_paired_auroc_deltas.csv",
+            "bound300_oof_predictions.csv",
         ]
         for fname in expected_tables:
             p = self.paths.tables_dir / fname

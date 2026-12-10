@@ -9,6 +9,7 @@ bound300_oof_predictions.csv --make robustness--> t9, t10
 data/cohort_a/ + data/cohort_b/tables/ + bound300_oof_predictions.csv --make tables--> t1..t5
 results/tables/ + data/cohort_b/tables/ --make figures--> results/figures/fig1..fig6
 results/ --make check-reproducible--> compared with results/MANIFEST.sha256
+data/ --make reproduce--> everything rebuilt in a temporary directory, compared with results/MANIFEST.sha256
 ```
 
 `make all` runs the steps inputs, features, evaluate, robustness, tables and figures, in that order, in one Python process. It takes about 2 minutes on a CPU. It does not run the tests or the checks of steps 7 to 9. There is no GPU step: Boltz-2 was run in the upstream studies, and its predictions are inputs here.
@@ -23,12 +24,13 @@ All steps are run through one entry point, `combined_study/run_all.py`. The modu
 - Inputs: a checkout of `ml-project2-2` (Cohort A) and of `ml-project2` (Cohort B).
 - Outputs: `data/cohort_a/...`, `data/cohort_b/tables/...` and `data/MANIFEST.sha256`. Nothing is written outside this repository.
 - What and why: `PATH_MAP` in the module is the one list that says where each input comes from, as (source, upstream path, local path). The copy is plain file copying. Afterwards the script rewrites the input manifest. The two files `data/cohort_a/SOURCE.md` and `data/cohort_b/SOURCE.md` record the upstream commit and the original path of every file, and what was not copied.
+- By hand: the script does not write the two `SOURCE.md` files. After a sync, update the upstream commit and the date of the copy in both, then run the script again so that the manifest holds their new checksums. The script does not delete files either. If `data/` holds a file that `PATH_MAP` does not produce, it stops before copying anything and lists the file.
 - Note: the Cohort B tables are not committed upstream. The copy in `data/cohort_b/tables/` is their only versioned copy.
 
 ## 1. Check the inputs
 
 - Purpose: stop early if an input file is missing or has changed.
-- Make target: `make check-inputs` (prints the list of differences). `make all` runs the same comparison as its first step and stops if a file differs.
+- Make target: `make check-inputs` (prints the list of differences). `make all` runs the same comparison as its first step. Both stop if a file is changed, missing, or present under `data/` but not listed in the manifest.
 - Commands: `python -m combined_study.check_reproducible --inputs`, or `python -m combined_study.run_all --only inputs`.
 - Modules: `combined_study/check_reproducible.py`, `combined_study/checksums.py`; `step_inputs` in `combined_study/run_all.py`.
 - Inputs: every file under `data/`, and `data/MANIFEST.sha256`.
@@ -158,16 +160,18 @@ How to read each figure:
 - Files:
   - `tests/test_clash_features.py`: (1) the leakage audit: `clash_features.py` must not import a module that reads crystal structures, and its text must not contain the names of the reference folder, the label tables or the label columns; (2) a unit test of the Kabsch alignment and of the van der Waals overlap on made-up coordinates; (3) a parity test: four feature columns of `t6` equal the values that the upstream study computed itself (`data/cohort_a/features_bound.csv`).
   - `tests/test_results.py`: selected numbers of `t1`, `t5`, `t7`, `t8`, `t9`, `t10` and the out-of-fold predictions, and that `t1` holds only Cohort B rows and `t2` only Cohort A rows.
-  - `tests/test_inputs.py`: the inputs match `data/MANIFEST.sha256`; all 10 tables and 12 figure files exist and are not empty.
+  - `tests/test_inputs.py`: the files under `data/` are exactly those of `data/MANIFEST.sha256` (none changed, missing or extra); all 11 table files and 12 figure files exist and are not empty.
 - Consequence of the leakage audit: do not write the forbidden names into `clash_features.py`, not even in a comment. The test lists them.
 
 ## 8. Check reproducibility
 
 - Purpose: confirm that a run reproduces the committed outputs byte for byte.
 - Make target: `make check-reproducible`. Command: `python -m combined_study.check_reproducible`. With `--results-dir DIR` it checks the tables and figures in `DIR` (the `--out-dir` of run_all). With `--write` it rewrites the manifest.
+- `make check-reproducible` only hashes the files that are in `results/`. It cannot tell whether they were rebuilt, so it passes on a fresh clone. `make reproduce` (`python -m combined_study.check_reproducible --rebuild`) runs the whole pipeline into an empty temporary directory, checks the files written there and deletes the directory. Use it to confirm that every file is really regenerated.
+- Exception to "byte for byte": `t6` and `bound300_oof_predictions.csv` are written with all digits of their floating-point numbers. The last digits depend on the OpenBLAS kernel that numpy selects for the CPU (differences of about 1e-14 were seen with the Sandybridge and Nehalem kernels; Haswell and Zen match the manifest). If one of these two files differs in bytes, the check compares it number by number with the committed copy and prints `NUMERICALLY EQUAL, bytes differ` instead of failing. The other 15 files must match exactly. The LOFO rows of `t7` and `t10` and fig5 rest on scores with near-ties below 1e-9, so an untested kernel could in principle change them; this was not observed.
 - Modules: `combined_study/check_reproducible.py`, `combined_study/checksums.py`.
 - Inputs: `results/MANIFEST.sha256` and the files it lists: every `results/tables/*.csv` and every `results/figures/*.svg`. PNG files are not listed.
-- Output: lines `DIFFERS`, `MISSING` or `NOT IN MANIFEST` per file, and a summary. Exit status 1 on any difference. `sha256sum -c results/MANIFEST.sha256` also works.
+- Output: lines `DIFFERS`, `MISSING`, `NOT IN MANIFEST` or `NUMERICALLY EQUAL, bytes differ` per file, and a summary. Exit status 1 on any difference. `sha256sum -c results/MANIFEST.sha256` also works.
 - To change: if you change the code on purpose so that an output changes, run `make all`, look at the difference, and only then rewrite the manifest with `--write` and commit it together with the changed results. REPORT.md, the hand-written texts and `claims.yaml` may need the same update.
 
 ## 9. Verify quoted numbers

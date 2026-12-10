@@ -6,8 +6,17 @@ two earlier studies whose files this repository builds on.
 
 Reads   a checkout of `ml-project2-2` (Cohort A: 15 proteins, Boltz-2 predictions and their scores)
         a checkout of `ml-project2`   (Cohort B: summary tables of a 25-target PDB benchmark)
-Writes  data/cohort_a/..., data/cohort_b/tables/... and data/MANIFEST.sha256 (checksums of every
-        file under data/). Nothing is ever written outside this repository.
+Writes  data/cohort_a/..., data/cohort_b/tables/... and data/MANIFEST.sha256 (checksums of the
+        copied files and of the two SOURCE.md files). Nothing is ever written outside this
+        repository.
+
+Two things this script does not do:
+- It does not write data/cohort_a/SOURCE.md and data/cohort_b/SOURCE.md. They are maintained by
+  hand: after a sync, update the upstream commit and the date of the copy in both files, and
+  then run this script once more so that the manifest holds their new checksums.
+- It does not delete anything. If data/ holds a file that PATH_MAP does not produce (for example
+  after an entry was removed from PATH_MAP), the script stops before it copies anything and
+  lists the file. Delete it by hand, or add it to PATH_MAP.
 
 Run (there is no make target, because a normal rebuild never needs it):
     python -m combined_study.sync_inputs                     upstream repos next to this one (../ml-project2-2, ../ml-project2)
@@ -27,6 +36,9 @@ from combined_study.checksums import DATA_MANIFEST, input_files, write_manifest
 from combined_study.config import StudyPaths
 
 ROOT = StudyPaths.resolve().combined_root
+
+# Files under data/ that are written by hand, not copied: the provenance record of each cohort.
+HAND_WRITTEN_FILES: Tuple[str, ...] = ("data/cohort_a/SOURCE.md", "data/cohort_b/SOURCE.md")
 
 # The one place that says where each input comes from: (source, upstream path, local path).
 # `source` is "a" for ml-project2-2 and "b" for ml-project2. An upstream path with a `*` is a
@@ -89,7 +101,10 @@ def planned_copies(cohort_a: Path, cohort_b: Path) -> List[Tuple[Path, str]]:
 
 
 def main() -> None:
-    """Copy every file named by PATH_MAP into data/, then rewrite data/MANIFEST.sha256."""
+    """Copy every file named by PATH_MAP into data/, then rewrite data/MANIFEST.sha256.
+
+    The manifest lists the copied files and the two hand-written SOURCE.md files, nothing else.
+    """
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--cohort-a", type=Path, default=ROOT.parent / "ml-project2-2", help="checkout of ml-project2-2 (default: ../ml-project2-2)")
     parser.add_argument("--cohort-b", type=Path, default=ROOT.parent / "ml-project2", help="checkout of ml-project2 (default: ../ml-project2)")
@@ -97,6 +112,16 @@ def main() -> None:
 
     data_dir = (ROOT / "data").resolve()
     copies = planned_copies(args.cohort_a.resolve(), args.cohort_b.resolve())
+    listed = sorted({local for _, local in copies} | set(HAND_WRITTEN_FILES))
+    missing_by_hand = [rel for rel in HAND_WRITTEN_FILES if not (ROOT / rel).is_file()]
+    if missing_by_hand:
+        sys.exit(f"hand-written file(s) not found: {', '.join(missing_by_hand)}")
+    stray = sorted(set(input_files(ROOT)) - set(listed))
+    if stray:
+        sys.exit(
+            "data/ holds file(s) that PATH_MAP does not produce; nothing was copied and the manifest was "
+            "not written. Delete them or add them to PATH_MAP:\n  " + "\n  ".join(stray)
+        )
     for src, local in copies:
         dest = (ROOT / local).resolve()
         if data_dir not in dest.parents:  # never write outside this repository's data/ directory
@@ -107,8 +132,9 @@ def main() -> None:
     n_cohort_a = sum(1 for _, local in copies if local.startswith("data/cohort_a/"))
     print(f"copied {n_cohort_a} Cohort A files from {args.cohort_a}")
     print(f"copied {len(copies) - n_cohort_a} Cohort B files from {args.cohort_b}")
-    n_listed = write_manifest(ROOT / DATA_MANIFEST, ROOT, input_files(ROOT))
+    n_listed = write_manifest(ROOT / DATA_MANIFEST, ROOT, listed)
     print(f"wrote {n_listed} checksums to {DATA_MANIFEST}")
+    print(f"not updated by this script (edit by hand if the upstream commit changed): {', '.join(HAND_WRITTEN_FILES)}")
 
 
 if __name__ == "__main__":

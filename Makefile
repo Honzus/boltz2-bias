@@ -7,7 +7,7 @@ PY ?= python
 export PYTHONPATH := .
 
 .DEFAULT_GOAL := help
-.PHONY: help all features evaluate robustness tables figures test verify check-inputs check-reproducible clean
+.PHONY: help all features evaluate robustness tables figures test verify check-inputs check-reproducible reproduce clean
 
 help:  ## show this list
 	@grep -E '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/^([a-zA-Z0-9_-]+):.*## /\1\t/' | awk -F'\t' '{printf "  %-20s %s\n", $$1, $$2}'
@@ -39,8 +39,11 @@ verify: test  ## unit tests, then check numbers quoted in README.md, docs/GLOSSA
 check-inputs:  ## compare the input files in data/ against data/MANIFEST.sha256
 	$(PY) -m combined_study.check_reproducible --inputs
 
-check-reproducible:  ## compare the generated tables and SVG figures against results/MANIFEST.sha256
+check-reproducible:  ## compare the tables and SVG figures in results/ against results/MANIFEST.sha256 (rebuilds nothing)
 	$(PY) -m combined_study.check_reproducible
+
+reproduce:  ## rebuild everything into an empty temporary directory and compare that with results/MANIFEST.sha256 (results/ is not touched)
+	$(PY) -m combined_study.check_reproducible --rebuild
 
 clean:  ## remove __pycache__ directories
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +

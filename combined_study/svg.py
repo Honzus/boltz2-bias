@@ -7,7 +7,8 @@ SVG header, and `save_fig`, which writes `<name>.svg` and converts it to `<name>
 external tool `rsvg-convert` (240 dpi, white background).
 
 If `rsvg-convert` is not installed, only the SVG is written and one line says how to get the
-PNG copies. The tool is part of the package librsvg.
+PNG copies. The tool is part of the package librsvg. A PNG that is already there is then left
+as it is; if the SVG it was rendered from has changed, a warning names the outdated PNG.
 
 The SVG files are compared byte by byte with results/MANIFEST.sha256. The tag functions
 therefore write every value exactly as it is passed in: 11 becomes "11" and 11.0 becomes
@@ -187,14 +188,25 @@ def find_rsvg_convert() -> Optional[str]:
 def save_fig(out_dir: Path, name: str, svg_body: str, dpi: int = 240) -> Tuple[Path, Optional[Path]]:
     """Write `out_dir/name.svg` and render `out_dir/name.png` from it with rsvg-convert.
 
-    Returns (svg path, png path). The png path is None if rsvg-convert is not installed.
+    Returns (svg path, png path). The png path is None if rsvg-convert is not installed. In that
+    case an existing PNG is kept, and a warning is printed if the SVG text has changed, because
+    the PNG (which REPORT.md shows) is then out of date.
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     svg_path = out_dir / f"{name}.svg"
     png_path = out_dir / f"{name}.png"
+    new_svg = svg_body.encode("utf-8")
+    # Compare contents, not file dates: after a git clone the dates say nothing.
+    svg_changed = not svg_path.is_file() or svg_path.read_bytes() != new_svg
     svg_path.write_text(svg_body, encoding="utf-8")
     tool = find_rsvg_convert()
     if tool is None:
+        if png_path.is_file() and svg_changed:
+            print(
+                f"WARNING: {png_path.name} is now out of date: {svg_path.name} has changed and the PNG "
+                "could not be rendered again without rsvg-convert.",
+                file=sys.stderr,
+            )
         return svg_path, None
     subprocess.run(
         [tool, "-d", str(dpi), "-p", str(dpi), "-b", "white", str(svg_path), "-o", str(png_path)],

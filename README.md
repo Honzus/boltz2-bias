@@ -150,6 +150,7 @@ python3.12 -m venv .venv && source .venv/bin/activate   # `python` now means .ve
 pip install -r requirements.txt
 make all                  # check the inputs, then rebuild tables t1..t10 and figures fig1..fig6
 make check-reproducible   # compare the rebuilt tables and SVG figures with results/MANIFEST.sha256
+make reproduce            # optional, stronger: rebuild into an empty temporary directory and compare that
 make test                 # unit tests
 # Without activating the venv:  make PY=.venv/bin/python all
 ```
@@ -158,13 +159,21 @@ make test                 # unit tests
   a CPU. It first checks the input files against `data/MANIFEST.sha256` and stops if one
   differs.
 - `make check-reproducible` regenerates nothing. Run it after `make all`. It prints any file
-  that differs from the committed checksums.
+  that differs from the committed checksums. It only hashes the files that are in `results/`,
+  so on a fresh clone it passes even before `make all` has run.
+- `make reproduce` is the check that the pipeline really regenerates every file. It runs all
+  steps into an empty temporary directory, compares the files written there with the committed
+  checksums, and deletes the directory. `results/` is not touched. It takes as long as
+  `make all`.
 - `make test` reads the tables in `results/`, so run it after `make all`. `make verify` runs
   the same tests and then checks the numbers quoted in this file, in the glossary and in
   REPORT.md against the tables (section 8).
 - PNG copies of the figures need the system tool `rsvg-convert` (package `librsvg`; it cannot
-  be installed with pip). Without it only the SVG figures are written. Nothing else depends on
-  the PNG files.
+  be installed with pip). Without it only the SVG figures are written. REPORT.md shows the PNG
+  copies and `make test` requires that they exist. The PNG files are committed. Without
+  `rsvg-convert` they stay in place, and they remain correct as long as the SVG files do not
+  change. After you change a figure you need `rsvg-convert` to refresh its PNG; without it the
+  pipeline prints a warning that names the PNG that is now out of date.
 - `make help` lists all targets. `make check-inputs` verifies `data/` on its own. Use
   `make PY=/path/to/python all` to pick an interpreter.
 - Each pipeline step has its own target. The Makefile does not enforce the order, so use this
@@ -204,6 +213,7 @@ python -m combined_study.check_reproducible --results-dir /tmp/try
    hand-written SVG; PNG copies if rsvg-convert is installed
         |
         v   make check-reproducible    combined_study.check_reproducible    (checks results/)
+        v   make reproduce             the same check on a rebuild in an empty temporary directory
         v   make test                  tests/test_*.py
         v   make verify                tests + combined_study.check_report_claims
                                        (checks numbers quoted in README.md, docs/GLOSSARY.md and
@@ -212,7 +222,7 @@ python -m combined_study.check_reproducible --results-dir /tmp/try
 
 `make all` runs the steps inputs, features, evaluate, robustness, tables and figures in one
 Python process (`python -m combined_study.run_all`). It does not run `check-reproducible`,
-`test` or `verify`. A longer description of every step is in [docs/PIPELINE.md](docs/PIPELINE.md).
+`reproduce`, `test` or `verify`. A longer description of every step is in [docs/PIPELINE.md](docs/PIPELINE.md).
 
 ## 4. The inputs in `data/`
 
@@ -252,6 +262,7 @@ How they were obtained:
 | `REPORT.md` | The full technical report with every result and its caveats |
 | `Makefile` | One target per pipeline step (`make help`) |
 | `requirements.txt` | Pinned Python packages |
+| `.gitattributes`, `.gitignore` | Git settings: no line-ending conversion (the checksums depend on exact bytes); files git ignores |
 | `docs/GLOSSARY.md` | Every domain term in plain words |
 | `docs/PIPELINE.md` | Every pipeline step: command, module, inputs, outputs, what it computes and why |
 | `data/` | The inputs (section 4) |
@@ -325,9 +336,12 @@ What is checked:
 
 - `results/MANIFEST.sha256` holds the SHA-256 checksum of every table CSV and figure SVG (17
   files). `make check-reproducible` fails if any of them differs by one byte, is missing, or is
-  not listed.
+  not listed. There is one exception for two files, described under "What is not covered".
+  `make reproduce` runs the same comparison on a rebuild in an empty directory.
 - `data/MANIFEST.sha256` holds the checksum of every input file under `data/`.
   `make check-inputs` compares them, and `make all` does the same before it computes anything.
+  Both stop on a changed file, a missing file, and a file under `data/` that the manifest does
+  not list.
 - `make test` runs the unit tests. They include a leakage audit of `clash_features.py`, a check
   that four feature columns equal the upstream values, and checks of selected numbers in the
   tables.
@@ -357,6 +371,21 @@ What is not covered:
   comment that says where each number can be looked up.
 - The checksums were made with the package versions in `requirements.txt`. Other versions may
   give different bytes.
+- Two tables are not byte-identical on every CPU. `t6` and `bound300_oof_predictions.csv` are
+  written with all digits of their floating-point numbers, and the last digits depend on the
+  linear-algebra kernel (OpenBLAS) that numpy selects for the CPU. Tested on one machine by
+  forcing the kernel with `OPENBLAS_CORETYPE`: Haswell (the kernel the checksums were made
+  with) and Zen give identical bytes; Sandybridge and Nehalem change these two files by about
+  1e-14 and no other file. `make check-reproducible` and `make reproduce` then compare the two
+  files number by number with the committed copy, print "NUMERICALLY EQUAL, bytes differ" and
+  do not fail. The other 15 files must match byte for byte.
+- Open point: the LOFO rows of `t7` and `t10`, and fig5, are computed from scores in which some
+  pairs of samples are closer than 1e-9. Rank statistics depend on the order of such near-ties.
+  On a kernel that was not tested (AVX-512, Apple Silicon) these rows could therefore in
+  principle change. This was not observed on the four kernels tested.
+- The `.gitattributes` file tells git not to convert line endings, so a checkout has the
+  committed bytes on every platform. Whether a rebuild on native Windows writes the same line
+  endings was not tested.
 
 ## 9. Key definitions
 

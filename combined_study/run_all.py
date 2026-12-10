@@ -76,13 +76,16 @@ def table_from_earlier_step(tables: Tables, paths: StudyPaths, file_name: str, s
 
 
 def step_inputs(paths: StudyPaths, tables: Tables) -> None:
-    """Stop if any input file under data/ differs from data/MANIFEST.sha256."""
+    """Stop if data/ is not exactly what data/MANIFEST.sha256 lists: a changed, missing or extra file."""
     root = paths.combined_root
     files = input_files(root)
     differs, missing, unlisted = compare_with_manifest(root / DATA_MANIFEST, root, files)
-    if differs or missing:
-        sys.exit(f"Input files differ from {DATA_MANIFEST}; run `make check-inputs` for the list.")
-    print(f"      Verified {len(files) - len(unlisted)} input files.")
+    if differs or missing or unlisted:
+        sys.exit(
+            f"The files under data/ do not match {DATA_MANIFEST} ({len(differs)} changed, {len(missing)} missing, "
+            f"{len(unlisted)} not listed); run `make check-inputs` for the list."
+        )
+    print(f"      Verified {len(files)} input files.")
 
 
 def step_features(paths: StudyPaths, tables: Tables) -> None:

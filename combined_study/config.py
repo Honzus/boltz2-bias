@@ -56,7 +56,7 @@ class StudyPaths:
 
     @classmethod
     def resolve(cls) -> "StudyPaths":
-        return cls(combined_root=Path(__file__).resolve().parents[2])
+        return cls(combined_root=Path(__file__).resolve().parents[1])
 
     @property
     def cohort_a_dir(self) -> Path:

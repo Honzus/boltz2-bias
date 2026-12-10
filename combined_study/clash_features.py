@@ -5,7 +5,7 @@ Zero-leakage contract
 This module reads ONLY Boltz-2 predicted mmCIF files and their matching confidence JSON
 files inside the prediction run directories. Experimental reference coordinates, ground-truth
 pocket masks, and evaluation labels are strictly inaccessible from this module (enforced
-via an AST unit test in tests/test_combined_study.py).
+via an AST unit test in tests/test_clash_features.py).
 
 Extracted prediction-time features per ligand-bound sample (300 rows = 15 proteins x 2 ligands x 2 arms x 5 draws):
   Internal confidence & pocket ensemble features (matching upstream ml-project2-2):

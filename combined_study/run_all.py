@@ -3,7 +3,7 @@
 Usage (from the repository root):
     make all
 which runs
-    PYTHONPATH=src python scripts/run_all.py
+    PYTHONPATH=. python -m combined_study.run_all
 """
 
 from __future__ import annotations
@@ -11,17 +11,18 @@ from __future__ import annotations
 import sys
 
 from combined_study.checksums import DATA_MANIFEST, compare_with_manifest, input_files
+from combined_study.clash_features import extract_bound_physics_features
 from combined_study.config import StudyPaths
-from combined_study.figures import generate_all_figures
-from combined_study.harmonize import (
+from combined_study.cross_study_tables import (
     build_t1_benchmark_grounding,
     build_t2_matched_triple_master,
     build_t3_bridge_targets,
     build_t4_causal_localization,
     build_t5_counterfactuals_and_physics,
 )
-from combined_study.physics_audit import extract_bound_physics_features
-from combined_study.selective_uq import build_robustness_tables, run_selective_uq_evaluation
+from combined_study.figures import generate_all_figures
+from combined_study.robustness import build_robustness_tables
+from combined_study.warning_evaluation import run_selective_uq_evaluation
 
 
 def main() -> None:

@@ -1,0 +1,9 @@
+hyp,frame,n,mean,p,lo90,hi90,n_positive,n_positive_needed,tost_p,n_nan_substituted,gate_rejected,tested,p_status,verdict,mean_exact,p_exact,lo90_exact,hi90_exact,tost_p_exact
+H1,core,8,0.3449,0.003906,0.2927,0.3959,8,6,1,0,True,True,confirmatory,"Flexpert-3D ranks the residues that move above the noise floor (mean ρ = 0.345, 90% interval [0.293, 0.396])",0.34489312355125135,0.00390625,0.29266933409231055,0.39590034548269726,1.0
+H2,core,8,-0.05431,0.832,-0.1514,0.03141,2,6,0.1836,0,False,True,confirmatory,not shown,-0.054311033502088796,0.83203125,-0.15141930339115117,0.03140729776595666,0.18359375
+H3,core,8,0.0416,0.2891,-0.09176,0.1803,6,6,0.2188,0,,False,exploratory (chain stopped at H2),not tested (chain stopped at H2),0.04160044778034605,0.2890625,-0.0917562374551052,0.180332604179535,0.21875
+H4,core,8,-0.08007,0.7539,-0.2444,0.049,2,6,0.4219,0,,False,exploratory (chain stopped at H2),not tested (chain stopped at H2),-0.08007426693481161,0.75390625,-0.2444324680685564,0.04900061583990051,0.421875
+H1,pocket,8,0.3093,0.003906,0.1879,0.419,8,6,0.9922,0,,,"secondary (L0-pocket, outside the gatekeeping chain)",key secondary; no verdict wording,0.30932957048475596,0.00390625,0.1879309761344058,0.41900764956458425,0.9921875
+H2,pocket,8,-0.004616,0.5234,-0.1312,0.1319,4,6,0.1016,0,,,"secondary (L0-pocket, outside the gatekeeping chain)",frame check failed: mean Δ on L0-pocket <= 0,-0.004615744940925835,0.5234375,-0.13119006031397495,0.13187779558516716,0.1015625
+H3,pocket,8,0.141,0.007812,0.03334,0.2476,7,6,0.7773,0,,,"secondary (L0-pocket, outside the gatekeeping chain)",key secondary; no verdict wording,0.1410459941779325,0.0078125,0.033336583183960544,0.24764288388155253,0.77734375
+H4,pocket,8,-0.03871,0.6836,-0.1579,0.1011,2,6,0.2773,0,,,"secondary (L0-pocket, outside the gatekeeping chain)",frame check failed: mean Δ on L0-pocket <= 0,-0.03870956835733522,0.68359375,-0.1578559078031439,0.10113653456766342,0.27734375

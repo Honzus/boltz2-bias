@@ -1,0 +1,9 @@
+category,setting,selector,apo_accurate_of_15,bound_accurate_of_30,both_own_of_15,both_same_of_15,swap_or_tie_of_15,bound_median_rmsd_A
+Usable selector,scale15,Highest Boltz confidence (rank 0),8.0,16,3,10,2,1.853
+Usable selector,scale15,Highest ligand ipTM (bound only),,16,3,10,2,1.758
+Usable selector,scale15,Lowest held-out ML risk (bound only),,16,3,10,2,1.853
+Usable selector,scale12,Highest Boltz confidence (rank 0),9.0,16,2,12,1,1.647
+Usable selector,scale12,Highest ligand ipTM (bound only),,18,3,12,0,1.084
+Usable selector,scale12,Lowest held-out ML risk (bound only),,16,3,11,1,1.647
+Retrospective upper bound (crystal oracle),scale15,Best of 5 by crystal error (oracle),9.0,20,4,11,0,0.994
+Retrospective upper bound (crystal oracle),scale12,Best of 5 by crystal error (oracle),11.0,20,5,10,0,0.992

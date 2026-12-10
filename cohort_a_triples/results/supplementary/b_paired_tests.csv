@@ -1,9 +1,0 @@
-test,unit,n,p_value,p_holm
-diversity_peer_rmsd_scale12_vs_scale15,protein mean (bound),15,0.0256,0.1023
-oracle_apo_scale12_vs_scale15,protein,15,0.5,1.0
-iptm_vs_rank0_bound_accuracy_scale12,input (discordant),2,0.5,1.0
-iptm_vs_rank0_rmsd_scale12,protein mean,15,0.6387,1.0
-bound_error_rate_scale12_vs_scale15,protein,15,0.4581,
-warnings_ml_vs_confidence_score,error sample (discordant),16,1.0,
-warnings_ml_vs_ligand_iptm,error sample (discordant),32,0.3771,
-warnings_ml_vs_local_pocket_plddt,error sample (discordant),39,0.3368,

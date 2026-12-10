@@ -1,5 +1,0 @@
-feature,confidence_score,ligand_iptm,local_pocket_plddt,peer_pocket_rmsd_median
-confidence_score,1.0,0.3782,0.7954,-0.4454
-ligand_iptm,0.3782,1.0,0.3499,0.0535
-local_pocket_plddt,0.7954,0.3499,1.0,-0.3752
-peer_pocket_rmsd_median,-0.4454,0.0535,-0.3752,1.0

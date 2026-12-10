@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-*.npz
-results/supplementary/pdb_raw/
-*.orig
-*.orig.md

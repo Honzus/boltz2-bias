@@ -1,9 +1,0 @@
-arm,selector,bound_accurate,bound_total,both_own,both_same,neither,mean_pocket_rmsd,median_pocket_rmsd
-scale12,Boltz confidence (rank 0),16,30,2,12,1,2.02,1.6473
-scale12,Ligand ipTM,18,30,3,12,0,1.9557,1.0839
-scale12,Held-out ML risk,16,30,3,11,1,2.0256,1.6473
-scale12,Local pocket pLDDT,15,30,2,10,3,2.2881,2.1153
-scale15,Boltz confidence (rank 0),16,30,3,10,2,1.9898,1.8533
-scale15,Ligand ipTM,16,30,3,10,2,2.0086,1.7576
-scale15,Held-out ML risk,16,30,3,10,2,1.9965,1.8533
-scale15,Local pocket pLDDT,16,30,3,10,2,1.9129,1.836

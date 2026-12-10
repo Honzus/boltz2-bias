@@ -6,8 +6,3 @@ __pycache__/
 .venv/
 *.egg-info/
 .DS_Store
-
-# Large raw simulation / PyMOL binary artifacts excluded from git
-cohort_a_triples/runs/
-cohort_a_triples/baseline/gallery_sessions/
-*.pse

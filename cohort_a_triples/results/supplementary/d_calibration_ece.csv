@@ -1,4 +1,0 @@
-n_bins,strategy,ece
-5,uniform,0.0861
-10,uniform,0.131
-5,quantile,0.1175

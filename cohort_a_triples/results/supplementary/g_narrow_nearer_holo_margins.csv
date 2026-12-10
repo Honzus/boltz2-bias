@@ -1,4 +1,0 @@
-arm,job,rank,rmsd_to_A,rmsd_to_B,abs_dA_minus_dB,nearer_holo
-scale12,REN_B,0,1.32098,1.32864,0.00766,A
-scale15,MAP4K4_B,1,2.01634,2.02845,0.012109999999999843,A
-scale15,MAP4K4_B,4,2.03267,2.12887,0.09620000000000006,A

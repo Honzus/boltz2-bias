@@ -65,6 +65,11 @@ class TestClaims(unittest.TestCase):
         self.assertEqual(self.status(right, snippet=right, before="vs. `", **scale12), OK)
         self.assertEqual(self.status(swapped, snippet=swapped, before="vs. `", **scale12), FAIL)
         self.assertEqual(self.status(swapped, snippet=swapped, **scale12), OK)  # without `before` the swap is not seen
+        # `before` is for a claim with one value; a table-row claim (cells) checks the order itself.
+        row = dict(source="t2", row="setting=scale12&selector=Highest Boltz confidence (rank 0)",
+                   cells=[["arm_posebusters_clashes_of_150", "int", "15"]])
+        self.assertEqual(self.status(right, snippet=right, **row), OK)
+        self.assertEqual(self.status(right, snippet=right, before="vs. `", **row), FAIL)
 
     def test_minus_sign_is_not_ignored(self) -> None:
         """A table value of 0.811 is not verified by "-0.811"; a hyphen in a range is not a minus sign."""

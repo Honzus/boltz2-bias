@@ -40,7 +40,8 @@ Other fields
                                from the table, e.g. "1/256" for 0.0039, or a word for a count.
     before: "text"             the number must stand directly after this text in the snippet.
                                Use it when the snippet holds the same number twice, or two
-                               numbers whose order matters ("13/150 vs. 15/150").
+                               numbers whose order matters ("13/150 vs. 15/150"). Not for a
+                               claim with `cells`, whose values are already checked in order.
     allow_empty: true          the key may select no rows. Without it, a count or sum over no
                                rows is an error, because a mistyped row condition also selects
                                no rows and would silently give 0.
@@ -286,6 +287,8 @@ def check_claim(claim: dict, document: str, tables: Dict[str, str]) -> Tuple[str
             reasons.append(f"the snippet does not contain document_says = {claim['document_says']}")
     elif "document_says" in claim:
         reasons.append("document_says belongs to a claim with known_difference")
+    if before and "cells" in claim:
+        reasons.append("`before` cannot be used together with `cells`")
     position = 0  # the cells of a table row must follow each other in the snippet
     for value, spec, expect in table_values(claim, tables):
         forms = printed_forms(value, spec)

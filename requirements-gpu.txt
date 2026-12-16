@@ -1,0 +1,5 @@
+# Only needed to re-run the Boltz-2 predictions (pocket_study/inference/run_boltz.sh); the analysis and the notebooks do not need them.
+# Install together with the analysis dependencies:  pip install -r requirements.txt -r requirements-gpu.txt
+boltz==2.2.1
+pytorch-lightning==2.5.0
+torch==2.15.0

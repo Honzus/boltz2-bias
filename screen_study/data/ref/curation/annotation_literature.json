@@ -1,0 +1,100 @@
+{
+  "provenance": "Human-curated literature facts of scripts/annotation_check.py (Stage 1, Phase 4), moved out of the script unchanged. literature_residues: literature targets transcribed from the moving_residues_unp column of data/ref/literature_targets.csv (DOI per target there); LIT-PCBA targets from the papers in the SOURCES dict of that script, with [approx] ranges being the usual structural boundaries rather than numbers from the paper text. states and trigger: the CSV's trigger column shortened (literature targets) or the same papers plus the PoC LIT-PCBA analysis (reports/sections/litpcba.md, commit bf20d54). known_confound: earlier reports, cited and not re-measured (commits bf20d54, b790736). contrast: whether the paper's contrast can appear in the ensemble at all. Target order is the order the tables are written in.",
+  "targets": {
+    "BACE1": {
+      "literature_residues": "flap:128-138; flap:Y132; flap:T133; flap:Q134; 10s loop [structure-checked]:K70; anchor:D93; anchor:D289",
+      "states": "flap open (apo) vs closed over inhibitor",
+      "trigger": "ligand (apo vs inhibitor)",
+      "contrast": "apo (flap open) structures are not units; only inhibitor-to-inhibitor flap differences are measured"
+    },
+    "HSP90A": {
+      "literature_residues": "helix-3 switch:104-111; lid:107-141; lid:L107",
+      "states": "lid as loop vs helix (helix-3 switch), picked by the inhibitor",
+      "trigger": "ligand (inhibitor chemotype)",
+      "contrast": "most of the lid (116-129) lies outside the 5 A union pocket, so only its pocket-facing ends are measured"
+    },
+    "KRAS": {
+      "literature_residues": "switch-I:30-38; switch-II:60-76; switch-II:G60; Q99:Q99; anchor:G12",
+      "states": "switch-II pocket formed (covalent G12C inhibitor, GDP) vs absent; switch I/II reorder",
+      "trigger": "ligand + mutation (covalent G12C inhibitors need Cys12); nucleotide state and partner proteins mixed",
+      "known_confound": "set mixes mutants, nucleotide states and partner complexes (literature_targets.md)"
+    },
+    "RORC": {
+      "literature_residues": "H12 (AF-2):A497; H12 (AF-2):F498; H12 (AF-2):Y502",
+      "states": "H12 agonist position vs repositioned over an allosteric ligand (H11' unfolds)",
+      "trigger": "ligand (orthosteric vs allosteric site)",
+      "contrast": "all 34 units hold an allosteric ligand (reference 5C4O:4F1), so the orthosteric-agonist H12 state the paper contrasts with is not in the ensemble"
+    },
+    "ADORA2A": {
+      "literature_residues": "TM3:V84; TM3:L85; TM3:T88; ECL2:E169; TM5:V186; TM6:W246; TM6:H250; ECL3:H264; TM7:L267; TM7:M270; TM7:S277; TM7:H278; NPxxY:284-288; NPxxY:N284; NPxxY:P285; NPxxY:Y288",
+      "states": "agonist (active-like) vs antagonist/inverse agonist (inactive) helix positions",
+      "trigger": "ligand (agonist vs antagonist); construct (thermostabilising mutations, fusions)",
+      "known_confound": "set mixes T4L/BRIL fusions and thermostabilising mutations (literature_targets.md)"
+    },
+    "GRIA2": {
+      "literature_residues": "binding site:Y471; binding site:P499; binding site:T501; binding site:R506; binding site:S675; binding site:T676; binding site:E726; binding site:Y753",
+      "states": "clamshell open (apo/antagonist) to closed (full agonist), graded by ligand",
+      "trigger": "ligand (agonist efficacy)",
+      "contrast": "the paper's motion is a lobe closure; the extra flags are lobe-2 residues next to the named ones"
+    },
+    "INHA": {
+      "literature_residues": "substrate-binding loop:196-219; helix 6 [structure-checked]:A198; helix 6 [structure-checked]:M199; helix 6 [structure-checked]:I202; Y158:Y158",
+      "states": "substrate-binding loop/helix 6 open vs closed (slow-onset inhibitors)",
+      "trigger": "ligand (always with NAD+ cofactor)"
+    },
+    "MCL1": {
+      "literature_residues": "helix a4:L246; helix a4:V249; helix a4:M250; helix a4:D256; R263:R263; crevice floor:F270",
+      "states": "helix a4 shifted to open a deep crevice (rigid inhibitors)",
+      "trigger": "ligand (rigid inhibitors)",
+      "known_confound": "Fab and MBP-fusion crystal forms (literature_targets.md)"
+    },
+    "AKR1B1": {
+      "literature_residues": "W21:W21; specificity pocket:W112; specificity pocket:L301; specificity pocket:C299; loop A [structure-checked]:K120; loop A [structure-checked]:E121; loop A [structure-checked]:125-129; loop A [structure-checked]:T136",
+      "states": "specificity pocket open vs closed; new subpocket via W21 rotation",
+      "trigger": "ligand (inhibitor chemotype)"
+    },
+    "ACHE_MOUSE": {
+      "literature_residues": "peripheral site [structure-checked]:W317; peripheral site [structure-checked]:Y368; peripheral site [structure-checked]:F369; peripheral site [structure-checked]:Y372; choline site:W117",
+      "states": "gorge/peripheral site conformation differs between syn and anti TZ2PA6",
+      "trigger": "ligand (regioisomer)"
+    },
+    "DOT1L": {
+      "literature_residues": "activation loop:122-140; activation loop:T139; Y312:Y312",
+      "states": "activation loop moves (T139 ~6 A) and Y312 rotates to open a pocket for urea inhibitors",
+      "trigger": "ligand (SAM vs urea inhibitors)"
+    },
+    "PTP1B": {
+      "literature_residues": "WPD loop:177-185; helix a7:287-298; allosteric site [structure-checked]:L192; allosteric site [structure-checked]:N193; allosteric site [structure-checked]:F196; allosteric site [structure-checked]:E276; allosteric site [structure-checked]:F280; allosteric site [structure-checked]:W291",
+      "states": "WPD loop open; helix a7 disordered when the allosteric site is occupied",
+      "trigger": "ligand at an allosteric site ~20 A away",
+      "known_confound": "reference ligand allosteric; 48 units only, most entries lack it",
+      "contrast": "the 48 units are allosteric-site complexes; the WPD loop (catalytic site, ~20 A away) is outside the union pocket by construction"
+    },
+    "ESR1": {
+      "literature_residues": "H11-H12 loop [approx]:528-537; H11-H12 loop [approx]:C530; H11-H12 loop [approx]:L536; H11-H12 loop [approx]:Y537; H12 [approx]:538-546; anchor:D351; anchor:E353; anchor:R394; anchor:H524",
+      "states": "H12 agonist position (coactivator groove free) vs antagonist position (H12 in the groove)",
+      "trigger": "ligand class (agonist vs antagonist) + construct mutations (Y537S/L536S/C530S) + crystal form",
+      "known_confound": "PoC and pre-meeting analyses (commits bf20d54, b790736): signal tracks agonist/antagonist class and crystal form; 0 residues moved at 1 A within one space group (exp_crystal_form.csv)",
+      "contrast": "H12 538-546 is partly outside the pocket or disordered; it shows up mainly as ligand-linked disorder"
+    },
+    "MAPK1": {
+      "literature_residues": "Gly-rich loop:32-39; Gly-rich loop:G32; Gly-rich loop:G34; Gly-rich loop:G37; helix aC [approx]:62-78; helix aC [approx]:E71; anchor:K54; anchor:Q105; anchor:M108; anchor:D167",
+      "states": "Gly-rich (P-) loop in an inactive fold plus helix aC tilted out (SCH772984 pocket) vs canonical",
+      "trigger": "ligand (inhibitor chemotype); phosphorylation state not tracked in units.csv",
+      "known_confound": "survives cross-form like-for-like test only narrowly (exp_crystal_form.csv)"
+    },
+    "IDH1": {
+      "literature_residues": "regulatory segment a10:271-285; anchor:R132; anchor:D252; anchor:D275; anchor:D279",
+      "states": "regulatory segment a10 ordered vs destabilised/disordered with allosteric inhibitors (R132H)",
+      "trigger": "ligand (allosteric inhibitor) + mutation (R132H/R132C destabilise a10)",
+      "known_confound": "PoC LIT-PCBA analysis (commit bf20d54): a10 orders/disorders; asymmetric half-pocket pairs inflate floor and signal"
+    },
+    "PPARG": {
+      "literature_residues": "H12 (AF-2) [approx]:495-505; H12 (AF-2) [approx]:Y501; omega loop [approx]:290-303; anchor:H351; anchor:H477; anchor:S317; anchor:C313",
+      "states": "H12 stabilised by full agonists vs not (partial agonists act H12-independently via the b-sheet/H3); omega loop dynamic",
+      "trigger": "ligand (full vs partial agonist) + chain copy/crystal packing (chain B H12 displaced in two-chain entries)",
+      "known_confound": "PoC LIT-PCBA analysis (commit bf20d54): floor inflated by chain-B H12 displacement in two-chain entries",
+      "contrast": "H12 and the omega loop are flagged mostly as ligand-linked disorder, not as displacement"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "sequences": [
+    {
+      "protein": {
+        "id": "A",
+        "sequence": "GANKTVVVTTILESPYVMMKKNHEMLEGNERYEGYCVDLAAEIAKHCGFKYKLTIVGDGKYGARDADTKIWNGMVGELVYGKADIAIAPLTITLVREEVIDFSKPFMSLGISIMIKKGTPIESAEDLSKQTEIAYGTLDSGSTKEFFRRSKIAVFDKMWTYMRSAEPSVFVRTTAEGVARVRKSKGKYAYLLESTMNEYIEQRKPCDTMKVGGNLDSKGYGIATPKGSSLGNAVNLAVLKLNEQGLLDKLKNKWWYDKGECGS",
+        "msa": "sampling/msa32_seed1/msa/GRIA2.a3m"
+      }
+    },
+    {
+      "ligand": {
+        "id": "B",
+        "smiles": "CC(C)(C)c1c(c(no1)[O-])C[C@@H](C(=O)[O-])[NH3+]"
+      }
+    }
+  ]
+}

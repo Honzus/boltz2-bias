@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222.0pt" height="62.0pt" viewBox="0 0 222.0 62.0">
+<rect width="222.0" height="62.0" fill="#ffffff"/>
+<line x1="124.57" y1="5.00" x2="124.57" y2="43.00" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<line x1="124.57" y1="43.00" x2="124.57" y2="45.50" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="124.57" y="52.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >0.4</text>
+<line x1="149.71" y1="5.00" x2="149.71" y2="43.00" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<line x1="149.71" y1="43.00" x2="149.71" y2="45.50" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="149.71" y="52.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >0.6</text>
+<line x1="174.86" y1="5.00" x2="174.86" y2="43.00" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<line x1="174.86" y1="43.00" x2="174.86" y2="45.50" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="174.86" y="52.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >0.8</text>
+<line x1="200.00" y1="5.00" x2="200.00" y2="43.00" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<line x1="200.00" y1="43.00" x2="200.00" y2="45.50" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="200.00" y="52.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >1.0</text>
+<line x1="112.00" y1="43.00" x2="200.00" y2="43.00" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<line x1="137.14" y1="5.00" x2="137.14" y2="43.00" stroke="#191919" stroke-width="0.7" stroke-linecap="butt" stroke-dasharray="2 1.6"/>
+<text x="135.14" y="11.75" font-family="DejaVu Sans" font-size="5.4" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >chance</text>
+<text x="156.00" y="59.50" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >AUROC for flagging a wrong pocket</text>
+<text x="107.00" y="11.85" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >confidence score (not trained)</text>
+<line x1="153.21" y1="9.75" x2="190.43" y2="9.75" stroke="#191919" stroke-width="1.3" stroke-linecap="round" />
+<circle cx="176.20" cy="9.75" r="2.5" fill="#191919" stroke="#ffffff" stroke-width="0.7" opacity="1.0"/>
+<text x="204.00" y="11.85" font-family="DejaVu Sans" font-size="5.8" text-anchor="start" fill="#191919" font-weight="bold" font-style="normal" >0.81</text>
+<text x="107.00" y="21.35" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >logistic regression, 4 features</text>
+<line x1="141.30" y1="19.25" x2="186.60" y2="19.25" stroke="#2a78d6" stroke-width="1.3" stroke-linecap="round" />
+<circle cx="167.70" cy="19.25" r="2.5" fill="#2a78d6" stroke="#ffffff" stroke-width="0.7" opacity="1.0"/>
+<text x="204.00" y="21.35" font-family="DejaVu Sans" font-size="5.8" text-anchor="start" fill="#191919" font-weight="bold" font-style="normal" >0.74</text>
+<text x="107.00" y="30.85" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >logistic regression, 6 features</text>
+<line x1="150.87" y1="28.75" x2="189.77" y2="28.75" stroke="#2a78d6" stroke-width="1.3" stroke-linecap="round" />
+<circle cx="173.73" cy="28.75" r="2.5" fill="#2a78d6" stroke="#ffffff" stroke-width="0.7" opacity="1.0"/>
+<text x="204.00" y="30.85" font-family="DejaVu Sans" font-size="5.8" text-anchor="start" fill="#191919" font-weight="bold" font-style="normal" >0.79</text>
+<text x="107.00" y="40.35" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >6 features, unseen protein family</text>
+<line x1="123.99" y1="38.25" x2="169.98" y2="38.25" stroke="#2a78d6" stroke-width="1.3" stroke-linecap="round" />
+<circle cx="147.89" cy="38.25" r="2.5" fill="#2a78d6" stroke="#ffffff" stroke-width="0.7" opacity="1.0"/>
+<text x="204.00" y="40.35" font-family="DejaVu Sans" font-size="5.8" text-anchor="start" fill="#191919" font-weight="bold" font-style="normal" >0.59</text>
+</svg>

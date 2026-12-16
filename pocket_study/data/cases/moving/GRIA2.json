@@ -1,0 +1,140 @@
+{
+  "target": "GRIA2",
+  "seq_hash": "dfbcd373500fb5c09910bb49756b675b36ed06261b6b8c12b723480e849896de",
+  "sequence": "GANKTVVVTTILESPYVMMKKNHEMLEGNERYEGYCVDLAAEIAKHCGFKYKLTIVGDGKYGARDADTKIWNGMVGELVYGKADIAIAPLTITLVREEVIDFSKPFMSLGISIMIKKGTPIESAEDLSKQTEIAYGTLDSGSTKEFFRRSKIAVFDKMWTYMRSAEPSVFVRTTAEGVARVRKSKGKYAYLLESTMNEYIEQRKPCDTMKVGGNLDSKGYGIATPKGSSLGNAVNLAVLKLNEQGLLDKLKNKWWYDKGECGS",
+  "core_positions": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    17,
+    18,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    71,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    94,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "pocket_positions": [
+    13,
+    16,
+    61,
+    89,
+    90,
+    91,
+    96,
+    137,
+    138,
+    140,
+    141,
+    142,
+    143,
+    144,
+    174,
+    191,
+    192,
+    193,
+    195,
+    196,
+    218,
+    220
+  ],
+  "pocket_reference_residue_count": 22,
+  "pocket_definition": "Union of the residues within 5 angstroms of the two experimental holo ligands.",
+  "case_id": "GRIA2",
+  "source": "public",
+  "states": {
+    "apo": {
+      "label": "empty site",
+      "crystal": {
+        "path": "../../structures/1FTO.cif.gz",
+        "chain": "A",
+        "chain_id_type": "author"
+      },
+      "pdb_id": "1FTO",
+      "prediction": {
+        "path": "../../baseline/models/GRIA2_apo_model_0.cif",
+        "chain": "A",
+        "chain_id_type": "label"
+      }
+    },
+    "A": {
+      "label": "CE2",
+      "crystal": {
+        "path": "../../structures/1NNK.cif.gz",
+        "chain": "A",
+        "chain_id_type": "author"
+      },
+      "pdb_id": "1NNK",
+      "prediction": {
+        "path": "../../baseline/models/GRIA2_A_model_0.cif",
+        "chain": "A",
+        "chain_id_type": "label"
+      },
+      "ccd": "CE2",
+      "smiles": "CC(C)(C)c1c(c(no1)[O-])C[C@@H](C(=O)[O-])[NH3+]"
+    },
+    "B": {
+      "label": "AT1",
+      "crystal": {
+        "path": "../../structures/1N0T.cif.gz",
+        "chain": "A",
+        "chain_id_type": "author"
+      },
+      "pdb_id": "1N0T",
+      "prediction": {
+        "path": "../../baseline/models/GRIA2_B_model_0.cif",
+        "chain": "A",
+        "chain_id_type": "label"
+      },
+      "ccd": "AT1",
+      "smiles": "CC(C)(C)c1c(c(no1)OCP(=O)(O)O)C[C@@H](C(=O)O)N"
+    }
+  },
+  "protein_name": "GluA2",
+  "curation_note": "Some symmetry-related neighboring protomers approach a ligand in other chain choices. Native B density score unavailable."
+}

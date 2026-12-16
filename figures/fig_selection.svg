@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222.0pt" height="97.0pt" viewBox="0 0 222.0 97.0">
+<rect width="222.0" height="97.0" fill="#ffffff"/>
+<rect x="179.32" y="14.00" width="34.68" height="65.00" rx="0.0" fill="#d64545" stroke="none" stroke-width="0.6" fill-opacity="0.13"/>
+<line x1="179.32" y1="14.00" x2="179.32" y2="79.00" stroke="#d64545" stroke-width="0.8" stroke-linecap="butt" />
+<text x="177.32" y="8.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="bold" font-style="normal" >best of 5: 167</text>
+<text x="196.66" y="39.50" font-family="DejaVu Sans" font-size="5.3" text-anchor="middle" fill="#191919" font-weight="normal" font-style="normal" >no correct</text>
+<text x="196.66" y="45.90" font-family="DejaVu Sans" font-size="5.3" text-anchor="middle" fill="#191919" font-weight="normal" font-style="normal" >prediction</text>
+<text x="196.66" y="52.30" font-family="DejaVu Sans" font-size="5.3" text-anchor="middle" fill="#191919" font-weight="normal" font-style="normal" >among</text>
+<text x="196.66" y="58.70" font-family="DejaVu Sans" font-size="5.3" text-anchor="middle" fill="#191919" font-weight="normal" font-style="normal" >the five</text>
+<line x1="100.00" y1="79.00" x2="100.00" y2="81.50" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="100.00" y="88.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >0</text>
+<line x1="128.50" y1="79.00" x2="128.50" y2="81.50" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="128.50" y="88.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >60</text>
+<line x1="157.00" y1="79.00" x2="157.00" y2="81.50" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="157.00" y="88.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >120</text>
+<line x1="185.50" y1="79.00" x2="185.50" y2="81.50" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="185.50" y="88.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >180</text>
+<line x1="214.00" y1="79.00" x2="214.00" y2="81.50" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="214.00" y="88.00" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >240</text>
+<line x1="100.00" y1="79.00" x2="214.00" y2="79.00" stroke="#5f6368" stroke-width="0.5" stroke-linecap="butt" />
+<text x="157.00" y="95.50" font-family="DejaVu Sans" font-size="5.8" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >correct bound inputs (of 240, all eight runs)</text>
+<text x="4.00" y="23.10" font-family="DejaVu Sans" font-size="6.2" text-anchor="start" fill="#191919" font-weight="bold" font-style="normal" >Keep one prediction</text>
+<text x="96.00" y="31.70" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >top confidence (default)</text>
+<rect x="100.00" y="26.80" width="61.28" height="5.40" rx="1.5" fill="#2a78d6" stroke="none" stroke-width="0.6" />
+<text x="158.78" y="31.60" font-family="DejaVu Sans" font-size="5.6" text-anchor="end" fill="#ffffff" font-weight="bold" font-style="normal" >129</text>
+<text x="96.00" y="40.70" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >top interface confidence</text>
+<rect x="100.00" y="35.80" width="62.70" height="5.40" rx="1.5" fill="#2a78d6" stroke="none" stroke-width="0.6" />
+<text x="160.20" y="40.60" font-family="DejaVu Sans" font-size="5.6" text-anchor="end" fill="#ffffff" font-weight="bold" font-style="normal" >132</text>
+<text x="4.00" y="50.10" font-family="DejaVu Sans" font-size="6.2" text-anchor="start" fill="#191919" font-weight="bold" font-style="normal" >Keep two predictions</text>
+<text x="96.00" y="58.70" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >two most confident</text>
+<rect x="100.00" y="53.80" width="69.35" height="5.40" rx="1.5" fill="#2a78d6" stroke="none" stroke-width="0.6" />
+<text x="166.85" y="58.60" font-family="DejaVu Sans" font-size="5.6" text-anchor="end" fill="#ffffff" font-weight="bold" font-style="normal" >146</text>
+<text x="96.00" y="67.70" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >random pair (expected)</text>
+<rect x="100.00" y="62.80" width="72.01" height="5.40" rx="1.5" fill="#2a78d6" stroke="none" stroke-width="0.6" />
+<text x="169.51" y="67.60" font-family="DejaVu Sans" font-size="5.6" text-anchor="end" fill="#ffffff" font-weight="bold" font-style="normal" >151.6</text>
+<text x="96.00" y="76.70" font-family="DejaVu Sans" font-size="5.8" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >top confidence + most different</text>
+<rect x="100.00" y="71.80" width="75.05" height="5.40" rx="1.5" fill="#2a78d6" stroke="none" stroke-width="0.6" />
+<text x="172.55" y="76.60" font-family="DejaVu Sans" font-size="5.6" text-anchor="end" fill="#ffffff" font-weight="bold" font-style="normal" >158</text>
+</svg>

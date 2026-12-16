@@ -1,0 +1,19 @@
+target,family_group
+ADRB2,GPCR
+ESR1,nuclear receptor
+PPARG,nuclear receptor
+VDR,nuclear receptor
+GBA,glycosidase
+IDH1,oxidoreductase
+IDH1_site2,oxidoreductase
+MAPK1,protein kinase
+PKM2,metabolic kinase (pyruvate kinase)
+TP53,transcription factor (p53 core domain)
+ALDH1,oxidoreductase
+ALDH1_5L2OSITE,oxidoreductase
+FEN1,nuclease
+KAT2A,epigenetic
+KAT2A_BRD,epigenetic
+MTORC1_FRB,protein kinase
+MTORC1_kinase,protein kinase
+OPRK1,GPCR

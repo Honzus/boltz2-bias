@@ -1,0 +1,6 @@
+contrast,score_a,score_b,auroc_a,auroc_b,delta_auroc,ci95_low,ci95_high,share_replicates_delta_le_0,n_replicates
+risk_ml5_lopo_minus_risk_ml4_lopo,risk_ml5_lopo,risk_ml4_lopo,0.7584,0.7431,0.0153,-0.0481,0.0792,0.306,5000
+risk_ml6_lopo_minus_risk_ml4_lopo,risk_ml6_lopo,risk_ml4_lopo,0.791,0.7431,0.0479,-0.0038,0.1166,0.0398,5000
+risk_ml6_lopo_minus_confidence_score,risk_ml6_lopo,confidence_score,0.791,0.8107,-0.0197,-0.0674,0.035,0.7528,5000
+clash_rule_minus_confidence_score,clash_rule,confidence_score,0.8279,0.8107,0.0172,0.0,0.0553,0.1904,5000
+confidence_score_minus_risk_ml4_lopo,confidence_score,risk_ml4_lopo,0.8107,0.7431,0.0676,0.0181,0.1229,0.0008,5000

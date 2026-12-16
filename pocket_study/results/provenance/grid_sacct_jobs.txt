@@ -1,0 +1,11 @@
+JobID|JobName|Partition|NodeList|Start|End|Elapsed|ExitCode|State|AllocTRES|MaxRSS|WorkDir
+329931|boltz_time_aurka|h200|h200-02|2026-12-06T16:18:36|2026-12-06T16:23:18|00:04:42|0:0|COMPLETED|billing=1,cpu=8,gres/gpu=1,mem=64G,node=1||/mnt/home_lustre/richtj28/ml-project2-2
+329931.batch|batch||h200-02|2026-12-06T16:18:36|2026-12-06T16:23:18|00:04:42|0:0|COMPLETED|cpu=8,gres/gpu=1,mem=64G,node=1|16362524K|
+329935|boltz_450_arms|h200|h200-02|2026-12-06T16:25:25|2026-12-06T16:42:09|00:16:44|0:0|COMPLETED|billing=1,cpu=8,gres/gpu=1,mem=64G,node=1||/mnt/home_lustre/richtj28/ml-project2-2
+329935.batch|batch||h200-02|2026-12-06T16:25:25|2026-12-06T16:42:09|00:16:44|0:0|COMPLETED|cpu=8,gres/gpu=1,mem=64G,node=1|11021212K|
+332397|boltz_msa32_s0|l40s|l40s-06|2026-12-08T14:55:40|2026-12-08T15:26:54|00:31:14|0:0|COMPLETED|billing=1,cpu=8,gres/gpu=1,mem=32G,node=1||/mnt/home_lustre/richtj28/ml-project2-2
+332397.batch|batch||l40s-06|2026-12-08T14:55:40|2026-12-08T15:26:54|00:31:14|0:0|COMPLETED|cpu=8,gres/gpu=1,mem=32G,node=1|11262640K|
+332398|boltz_s1_m256|l40s|l40s-01|2026-12-08T14:56:42|2026-12-08T15:25:10|00:28:28|0:0|COMPLETED|billing=1,cpu=8,gres/gpu=1,mem=32G,node=1||/mnt/home_lustre/richtj28/ml-project2-2
+332398.batch|batch||l40s-01|2026-12-08T14:56:42|2026-12-08T15:25:10|00:28:28|0:0|COMPLETED|cpu=8,gres/gpu=1,mem=32G,node=1|11057548K|
+332399|boltz_s1_m32|l40s|l40s-01|2026-12-08T14:56:42|2026-12-08T15:25:13|00:28:31|0:0|COMPLETED|billing=1,cpu=8,gres/gpu=1,mem=32G,node=1||/mnt/home_lustre/richtj28/ml-project2-2
+332399.batch|batch||l40s-01|2026-12-08T14:56:42|2026-12-08T15:25:13|00:28:31|0:0|COMPLETED|cpu=8,gres/gpu=1,mem=32G,node=1|10887384K|

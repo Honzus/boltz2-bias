@@ -1,0 +1,12 @@
+{
+  "complex_ipde": 0.297933,
+  "complex_iplddt": 0.966092,
+  "complex_pde": 0.28104,
+  "complex_plddt": 0.934058,
+  "confidence_score": 0.946443,
+  "iptm": 0.995979,
+  "ligand_iptm": 0.995979,
+  "pocket_plddt": 95.7415,
+  "protein_iptm": 0.0,
+  "ptm": 0.980889
+}

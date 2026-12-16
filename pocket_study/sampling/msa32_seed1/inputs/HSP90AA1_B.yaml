@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "sequences": [
+    {
+      "protein": {
+        "id": "A",
+        "sequence": "DQPMEEEEVETFAFQAEIAQLMSLIINTFYSNKEIFLRELISNSSDALDKIRYESLTDPSKLDSGKELHINLIPNKQDRTLTIVDTGIGMTKADLINNLGTIAKSGTKAFMEALQAGADISMIGQFGVGFYSAYLVAEKVTVITKHNDDEQYAWESSAGGSFTVRTDTGEPMGRGTKVILHLKEDQTEYLEERRIKEIVKKHSQFIGYPITLFVEKERDKEVSDDEAE",
+        "msa": "sampling/msa32_seed1/msa/HSP90AA1.a3m"
+      }
+    },
+    {
+      "ligand": {
+        "id": "B",
+        "smiles": "c1ccc(c(c1)N2C(=NNC2=O)c3ccc(cc3O)O)F"
+      }
+    }
+  ]
+}

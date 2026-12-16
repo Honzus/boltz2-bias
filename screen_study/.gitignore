@@ -1,0 +1,14 @@
+# Environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Large data that is downloaded or produced, never committed
+# (mmCIF cache, Hugging Face download, run folders, run logs, PyMOL sessions, numpy matrices)
+data/raw/
+data/hf/
+results/
+logs/
+*.pse
+*.npy

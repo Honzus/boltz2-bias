@@ -1,0 +1,4 @@
+target,confound
+EGFR,"PoC report §5 (commit bf20d54, reports/stage1_poc.md; 27-unit KinConfBench set): no pair with different αC labels shares a space group, so αC state and crystal form cannot be separated; construct mutations (T790M/C797S/L858R) mixed with WT (S/F 2.58 same mutation set vs 3.68 different)"
+GBA,"PoC report and LIT-PCBA notes (commit bf20d54, reports/stage1_poc.md, reports/sections/_litpcba-b3.md): two crystal forms share one space-group label, so the same-form test cannot see the crystal-form effect"
+ADRB2,"PoC report (commit bf20d54, reports/stage1_poc.md): crystal-form confound (same-space-group S/F 0.84 vs 1.49 across)"

@@ -1,0 +1,194 @@
+{
+ "C01": {
+  "name": "PTP1B",
+  "group": "phosphatase",
+  "tier": 2,
+  "note": "WPD-loop block named in the abstract, but the reference ligand sits at the allosteric site, which few entries occupy, and helix alpha7 becomes disordered rather than displaced",
+  "spec": "WPD loop 177-185 [abstract]; helix alpha7 287-298; allosteric site L192, N193, F196, E276, F280, W291 [structure-checked]",
+  "ref_pdb": "1T49",
+  "fix": "allosteric-site residues (recalled, not from the text) all touch the inhibitor in 1T49 or 1T48 (reports/tables/literature_memory_check.csv)"
+ },
+ "C02": {
+  "name": "BACE1",
+  "group": "protease",
+  "tier": 1,
+  "note": "abstract reports significant active-site movements apo vs inhibitor; flap closes over inhibitors",
+  "spec": "flap 67-77 with Y71, T72, Q73; 10s loop K9 [structure-checked]; catalytic D32, D228 (anchors)",
+  "ref_pdb": "1W51",
+  "fix": "10s loop was recalled as 9-14, not from the text; between the paper's apo (1W50) and inhibitor (1W51) structures only K9 moves beyond the protein's p90, so paper 10-14 (UniProt 71-75) were dropped (reports/tables/literature_memory_check.csv)"
+ },
+ "C03": {
+  "group": "chaperone ATPase",
+  "tier": 1,
+  "duplicate_of": "C20",
+  "note": "same protein as C20, whose moving residues come from the paper text"
+ },
+ "C04": {
+  "name": "AKR1B1",
+  "group": "oxidoreductase",
+  "tier": 1,
+  "note": "abstract: specificity pocket opens or stays closed by ligand; new subpocket via W20 rotation",
+  "spec": "W20 [abstract]; specificity pocket W111, L300 [abstract]; C298; loop A K119, E120, 124-128, T135 [structure-checked]",
+  "ref_pdb": "2NVD",
+  "fix": "loop A was recalled as 113-135, not from the text; between the paper's two structures (2NVC, 2NVD) only 119-120, 124-128 and 135 move beyond the protein's p90, so the other 15 residues were dropped (reports/tables/literature_memory_check.csv)"
+ },
+ "C05": {
+  "group": "serine hydrolase",
+  "tier": 2,
+  "note": "cryptic allosteric site 16 A from the active site; only the paper's few entries hold a ligand there, so the reference site would have very few units"
+ },
+ "C06": {
+  "group": "protease",
+  "tier": 1,
+  "note": "verification failed"
+ },
+ "C07": {
+  "group": "epigenetic",
+  "tier": 1,
+  "duplicate_of": "C25",
+  "note": "same protein as C25, whose moving residues come from the paper (abstract + snippets)"
+ },
+ "C08": {
+  "group": "small GTPase",
+  "tier": 1,
+  "duplicate_of": "C21",
+  "note": "same paper as C21 (C21 lists more entries)"
+ },
+ "C09": {
+  "name": "ACHE_MOUSE",
+  "group": "serine hydrolase",
+  "tier": 1,
+  "note": "abstract: syn isomer causes large, previously unseen conformational changes, anti does not",
+  "spec": "peripheral site W286, Y337, F338, Y341 [structure-checked]; choline site W86",
+  "ref_pdb": "1Q83",
+  "fix": "peripheral-site residues (recalled, not from the text) all touch both inhibitors in 1Q83 and 1Q84 (reports/tables/literature_memory_check.csv)"
+ },
+ "C10": {
+  "name": "INHA",
+  "group": "oxidoreductase",
+  "tier": 1,
+  "note": "abstract: substrate-binding loop refolds and helix-6 closes with slow-onset inhibitors",
+  "spec": "substrate-binding loop 196-219 [abstract] with helix6 A198, M199, I202 [structure-checked]; Y158",
+  "ref_pdb": "4OHU",
+  "fix": "helix-6 residues (recalled, not from the text) touch PT92 in 4OHU and move 2.4-7.3 A between 4OHU (closed) and 4OXN (open) (reports/tables/literature_memory_check.csv)"
+ },
+ "C11": {
+  "group": "protease",
+  "tier": 2,
+  "note": "covalent tethered allosteric site; few entries"
+ },
+ "C12": {
+  "group": "nuclear receptor",
+  "tier": 2,
+  "note": "pocket doubles in volume (abstract) but the paper's residues were not checked (paywalled)"
+ },
+ "C13": {
+  "name": "RORC",
+  "group": "nuclear receptor",
+  "tier": 1,
+  "note": "H12 repositions and H11' unfolds to form the allosteric pocket (paper text via miner)",
+  "spec": "AF-2 helix (helix twelve) backbone A497, F498; side chains F498, Y502",
+  "ref_pdb": "5C4O"
+ },
+ "C14": {
+  "group": "nuclear receptor",
+  "tier": 3,
+  "note": "verification failed"
+ },
+ "C15": {
+  "group": "nuclear receptor",
+  "tier": 2,
+  "note": "flexibility partly shows as disordered loops, which the pipeline cannot measure; residues unverified"
+ },
+ "C16": {
+  "name": "ADORA2A",
+  "group": "GPCR",
+  "tier": 1,
+  "note": "agonist vs antagonist helix and loop shifts of 2-5 A, named with distances",
+  "spec": "TM3 V84, L85, T88; ECL2 E169; TM5 V186; TM6 W246, H250; ECL3 H264; TM7 L267, M270, S277, H278; NPxxY 284-288",
+  "ref_pdb": "3QAK"
+ },
+ "C17": {
+  "name": "GRIA2",
+  "group": "ion channel LBD",
+  "tier": 1,
+  "note": "ligand-graded clamshell closure of the two lobes (apo > antagonist > partial > full agonist)",
+  "spec": "binding site Y61, P89, T91, R96, S142, T143, E193, Y220",
+  "paper_label": "S1S2 construct numbering of 1FTJ/1FTM",
+  "ref_pdb": "1FTM",
+  "fix": "the miner gives the same residues in mature numbering as Y450, P478, T480, R485, S654, T655, E705, Y732 (UniProt = mature + 21)"
+ },
+ "C18": {
+  "group": "ion channel LBD",
+  "tier": 2,
+  "note": "loop C closure is real, but the site is at the interface of two chains of a pentamer"
+ },
+ "C19": {
+  "group": "transporter",
+  "tier": 2,
+  "note": "ligands are mostly standard amino acids (LEU, TRP, ...), so ligand diversity is low (22 codes) and the gating motion is global"
+ },
+ "C20": {
+  "name": "HSP90A",
+  "group": "chaperone ATPase",
+  "tier": 1,
+  "note": "paper text confirms the 104-111 loop/helix switch of the lid",
+  "spec": "lid 107-141; helix3 switch 104-111 with L107",
+  "ref_pdb": "5J64"
+ },
+ "C21": {
+  "name": "KRAS",
+  "group": "small GTPase",
+  "tier": 1,
+  "note": "switch-II pocket forms only with ligand (abstract); switch II reorders",
+  "spec": "switch-II 60-76 with G60; Q99; covalent anchor G12 (Cys in the G12C mutant); switch-I 30-38",
+  "ref_pdb": "4LUC",
+  "fix": "the C21 miner wrote Glu99, but UniProt residue 99 is Gln (C08 also says Gln99), so Q99 is used"
+ },
+ "C22": {
+  "name": "MCL1",
+  "group": "PPI groove",
+  "tier": 1,
+  "note": "paper text: helix a4 shifts 3 A and opens a deep crevice with rigid inhibitors",
+  "spec": "helix a4 L246, V249, M250, D256; R263; crevice floor F270",
+  "ref_pdb": "8AV9"
+ },
+ "C23": {
+  "group": "PPI groove",
+  "tier": 2,
+  "note": "verification failed"
+ },
+ "C24": {
+  "group": "PPI groove",
+  "tier": 3,
+  "note": "side-chain flips at an adaptive interface; few entries"
+ },
+ "C25": {
+  "name": "DOT1L",
+  "group": "epigenetic",
+  "tier": 1,
+  "note": "activation-loop T139 moves about 6 A and Y312 rotates to open a hydrophobic pocket",
+  "spec": "activation loop 122-140 with T139; Y312",
+  "ref_pdb": "4ER3"
+ },
+ "C26": {
+  "group": "epigenetic",
+  "tier": 3,
+  "note": "one arginine side chain (R1173) changes"
+ },
+ "C27": {
+  "group": "lectin",
+  "tier": 3,
+  "note": "one arginine side chain; the ligand is split over a glycan (branched) entity and BEK"
+ },
+ "C28": {
+  "group": "lectin",
+  "tier": 3,
+  "note": "tyrosine-gate side chains at the pocket rim"
+ },
+ "C29": {
+  "group": "lipid-binding protein",
+  "tier": 3,
+  "note": "latch Phe58 side chain plus lid rigidity; modest moves"
+ }
+}

@@ -1,8 +1,15 @@
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
 .ruff_cache/
-.venv/
 *.egg-info/
+.venv/
+nbenv/
 .DS_Store
+# Jupyter
+.ipynb_checkpoints/
+# Boltz writes one large .npz of pairwise distances next to every prediction; the analysis never
+# reads them (1.2 GB in total), so they are not part of the repository (also in pocket_study/.gitignore).
+*.npz

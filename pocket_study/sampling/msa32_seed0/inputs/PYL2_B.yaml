@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "sequences": [
+    {
+      "protein": {
+        "id": "A",
+        "sequence": "MSSSPAVKGLTDEEQKTLEPVIKTYHQFEPDPTTCTSLITQRIHAPASVVWPLIRRFDNPERYKHFVKRCRLISGDGDVGSVREVTVISGLPASTSTERLEFVDDDHRVLSFRVVGGEHRLKNYKSVTSVNEFLNQDSGKVYTVVLESYTVDIPEGNTEEDTKMFVDTVVKLNLQKLGVAATSAPMHDDE",
+        "msa": "sampling/msa32_seed0/msa/PYL2.a3m"
+      }
+    },
+    {
+      "ligand": {
+        "id": "B",
+        "smiles": "c1ccc2c(c1)c(ccc2Br)S(=O)(=O)NCc3ccccn3"
+      }
+    }
+  ]
+}

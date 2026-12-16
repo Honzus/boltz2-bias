@@ -1,0 +1,7 @@
+scope,baseline,n_inputs,same_sample_chosen,different_sample_chosen,acc_ml_wins,acc_ties,acc_baseline_wins,rmsd_ml_wins,rmsd_ties,rmsd_baseline_wins,mean_rmsd_delta
+scale15,Boltz_conf,30,23,7,0,30,0,4,23,3,0.0067
+scale12,Boltz_conf,30,23,7,0,30,0,3,23,4,0.0056
+combined,Boltz_conf,60,46,14,0,60,0,7,46,7,0.0062
+scale15,Ligand_ipTM,30,12,18,0,30,0,8,12,10,-0.0121
+scale12,Ligand_ipTM,30,11,19,0,28,2,8,11,11,0.0699
+combined,Ligand_ipTM,60,23,37,0,58,2,16,23,21,0.0289

@@ -1,0 +1,94 @@
+{
+  "collected_at": "2026-12-07T13:18:34",
+  "collected_on_host": "login01.clara.ciirc.cvut.cz",
+  "python_executable": "/home/richtj28/boltz-env/bin/python",
+  "python_version": "3.12.12",
+  "platform": "Linux-5.14.0-570.42.2.el9_6.x86_64-x86_64-with-glibc2.34",
+  "packages": {
+    "boltz": "2.2.1",
+    "torch": "2.15.0",
+    "gemmi": "0.6.5",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.13.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "rdkit": "2026.9.3",
+    "biopython": "1.84",
+    "joblib": "1.6.0",
+    "pyyaml": "6.0.2",
+    "requests": "2.32.3",
+    "pytorch-lightning": "2.5.0"
+  },
+  "cuda": {
+    "torch_cuda_version": "13.2",
+    "cuda_available_on_this_host": false
+  },
+  "nvidia_smi_on_collecting_host": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+  "gpu_driver_note": "GPU name and driver version are only visible on the compute node that ran the jobs; the compute node is recorded in sacct_jobs.txt. If nvidia_smi_on_collecting_host is null, the driver version is not verifiable from this repository.",
+  "hparams_differing_lines": [
+    "-  step_scale: 1.5",
+    "+  step_scale: 1.2"
+  ],
+  "manifest_summary": {
+    "scale15": {
+      "records": 45,
+      "records_with_templates": 0,
+      "records_with_constraints": 0,
+      "records_with_affinity": 0,
+      "templates_dir_files": 0
+    },
+    "scale12": {
+      "records": 45,
+      "records_with_templates": 0,
+      "records_with_constraints": 0,
+      "records_with_affinity": 0,
+      "templates_dir_files": 0
+    }
+  },
+  "prediction_file_counts": {
+    "scale15": {
+      "cif": 225,
+      "json": 225
+    },
+    "scale12": {
+      "cif": 225,
+      "json": 225
+    }
+  },
+  "msa_manifest": {
+    "all_match": true,
+    "sources": {
+      "local pilot alignment": 12,
+      "new ColabFold alignment": 3
+    }
+  },
+  "run_timing_from_mtimes": [
+    {
+      "arm": "scale15",
+      "processed_manifest_mtime": "2026-12-06T16:25:34",
+      "first_confidence_json_mtime": "2026-12-06T16:26:02",
+      "last_confidence_json_mtime": "2026-12-06T16:33:46",
+      "seconds_manifest_to_last_output": 492.0,
+      "seconds_first_to_last_output": 464.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45
+    },
+    {
+      "arm": "scale12",
+      "processed_manifest_mtime": "2026-12-06T16:34:01",
+      "first_confidence_json_mtime": "2026-12-06T16:34:25",
+      "last_confidence_json_mtime": "2026-12-06T16:42:01",
+      "seconds_manifest_to_last_output": 480.0,
+      "seconds_first_to_last_output": 456.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45
+    }
+  ],
+  "slurm_jobs_queried": [
+    "329931",
+    "329935"
+  ],
+  "sacct_available": true
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "sequences": [
+    {
+      "protein": {
+        "id": "A",
+        "sequence": "MHHHHHHSSGVDLGTENLYFQSMLNTSGSGTILIDLSPDDKEFQSVEEEMQSTVREHRDGGHAGGIFNRYNILKIQKVCNKKLWERYTHRRKEVSEENHNHANERMLFHGSPFVNAIIHKGFDERHAYIGGMFGAGIYFAENSSKSNQYVYGIGGGTGCPVHKDRSCYICHRQLLFCRVTLGKSFLQFSAMKMAHSPPGHHSVTGRPSVNGLALAEYVIYRGEQAYPEYLITYQIMRPEG",
+        "msa": "sampling/msa/TNKS2.a3m"
+      }
+    },
+    {
+      "ligand": {
+        "id": "B",
+        "smiles": "Cc1cc(nc2c1-c3ccccc3C(=O)N2)C(F)(F)F"
+      }
+    }
+  ]
+}

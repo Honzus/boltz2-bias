@@ -1,0 +1,229 @@
+{
+  "collected_at": "2026-12-08T15:32:54",
+  "slurm_jobs_queried": [
+    "329931",
+    "329935",
+    "332397",
+    "332398",
+    "332399"
+  ],
+  "sacct_available": true,
+  "arms_found": [
+    "scale15",
+    "scale12",
+    "msa32_scale15",
+    "msa32_scale12",
+    "seed1_msa256_scale15",
+    "seed1_msa256_scale12",
+    "seed1_msa32_scale15",
+    "seed1_msa32_scale12"
+  ],
+  "hparams_diffs_vs_scale15": {
+    "scale15": [],
+    "scale12": [
+      "-  step_scale: 1.5",
+      "+  step_scale: 1.2"
+    ],
+    "msa32_scale15": [],
+    "msa32_scale12": [
+      "-  step_scale: 1.5",
+      "+  step_scale: 1.2"
+    ],
+    "seed1_msa256_scale15": [],
+    "seed1_msa256_scale12": [
+      "-  step_scale: 1.5",
+      "+  step_scale: 1.2"
+    ],
+    "seed1_msa32_scale15": [],
+    "seed1_msa32_scale12": [
+      "-  step_scale: 1.5",
+      "+  step_scale: 1.2"
+    ]
+  },
+  "processed_msa_npz_audit": {
+    "scale15": {
+      "n_npz_files": 45,
+      "expected_msa_depth": 256,
+      "min_sequences": 256,
+      "max_sequences": 256,
+      "all_match_expected": true
+    },
+    "scale12": {
+      "n_npz_files": 45,
+      "expected_msa_depth": 256,
+      "min_sequences": 256,
+      "max_sequences": 256,
+      "all_match_expected": true
+    },
+    "msa32_scale15": {
+      "n_npz_files": 45,
+      "expected_msa_depth": 32,
+      "min_sequences": 32,
+      "max_sequences": 32,
+      "all_match_expected": true
+    },
+    "msa32_scale12": {
+      "n_npz_files": 45,
+      "expected_msa_depth": 32,
+      "min_sequences": 32,
+      "max_sequences": 32,
+      "all_match_expected": true
+    },
+    "seed1_msa256_scale15": {
+      "n_npz_files": 45,
+      "expected_msa_depth": 256,
+      "min_sequences": 256,
+      "max_sequences": 256,
+      "all_match_expected": true
+    },
+    "seed1_msa256_scale12": {
+      "n_npz_files": 45,
+      "expected_msa_depth": 256,
+      "min_sequences": 256,
+      "max_sequences": 256,
+      "all_match_expected": true
+    },
+    "seed1_msa32_scale15": {
+      "n_npz_files": 45,
+      "expected_msa_depth": 32,
+      "min_sequences": 32,
+      "max_sequences": 32,
+      "all_match_expected": true
+    },
+    "seed1_msa32_scale12": {
+      "n_npz_files": 45,
+      "expected_msa_depth": 32,
+      "min_sequences": 32,
+      "max_sequences": 32,
+      "all_match_expected": true
+    }
+  },
+  "subsampled_msa_manifests_all_match": true,
+  "gpu_driver_captures": {
+    "nvidia_smi_msa32_seed0.txt": "| NVIDIA-SMI 580.95.05              Driver Version: 580.95.05      CUDA Version: 13.0     | | |   0  NVIDIA L40S                    On  |   00000001:B0:00.0 Off |                    0 | | ",
+    "nvidia_smi_seed1_msa256.txt": "| NVIDIA-SMI 580.95.05              Driver Version: 580.95.05      CUDA Version: 13.0     | | |   0  NVIDIA L40S                    On  |   00000000:D8:00.0 Off |                    0 | | ",
+    "nvidia_smi_seed1_msa32.txt": "| NVIDIA-SMI 580.95.05              Driver Version: 580.95.05      CUDA Version: 13.0     | | |   0  NVIDIA L40S                    On  |   00000001:AE:00.0 Off |                    0 | | "
+  },
+  "timing": [
+    {
+      "arm": "scale15",
+      "seed": 0,
+      "msa_depth": 256,
+      "step_scale": 1.5,
+      "processed_manifest_mtime": "2026-12-06T16:25:34",
+      "first_confidence_json_mtime": "2026-12-06T16:26:02",
+      "last_confidence_json_mtime": "2026-12-06T16:33:46",
+      "seconds_manifest_to_last_output": 492.0,
+      "seconds_first_to_last_output": 464.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45,
+      "npz_msa_seq_count_ok": 1
+    },
+    {
+      "arm": "scale12",
+      "seed": 0,
+      "msa_depth": 256,
+      "step_scale": 1.2,
+      "processed_manifest_mtime": "2026-12-06T16:34:01",
+      "first_confidence_json_mtime": "2026-12-06T16:34:25",
+      "last_confidence_json_mtime": "2026-12-06T16:42:01",
+      "seconds_manifest_to_last_output": 480.0,
+      "seconds_first_to_last_output": 456.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45,
+      "npz_msa_seq_count_ok": 1
+    },
+    {
+      "arm": "msa32_scale15",
+      "seed": 0,
+      "msa_depth": 32,
+      "step_scale": 1.5,
+      "processed_manifest_mtime": "2026-12-08T14:58:08",
+      "first_confidence_json_mtime": "2026-12-08T14:59:35",
+      "last_confidence_json_mtime": "2026-12-08T15:11:59",
+      "seconds_manifest_to_last_output": 831.0,
+      "seconds_first_to_last_output": 744.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45,
+      "npz_msa_seq_count_ok": 1
+    },
+    {
+      "arm": "msa32_scale12",
+      "seed": 0,
+      "msa_depth": 32,
+      "step_scale": 1.2,
+      "processed_manifest_mtime": "2026-12-08T15:13:39",
+      "first_confidence_json_mtime": "2026-12-08T15:14:40",
+      "last_confidence_json_mtime": "2026-12-08T15:26:50",
+      "seconds_manifest_to_last_output": 791.0,
+      "seconds_first_to_last_output": 730.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45,
+      "npz_msa_seq_count_ok": 1
+    },
+    {
+      "arm": "seed1_msa256_scale15",
+      "seed": 1,
+      "msa_depth": 256,
+      "step_scale": 1.5,
+      "processed_manifest_mtime": "2026-12-08T14:59:07",
+      "first_confidence_json_mtime": "2026-12-08T15:00:09",
+      "last_confidence_json_mtime": "2026-12-08T15:12:03",
+      "seconds_manifest_to_last_output": 776.0,
+      "seconds_first_to_last_output": 714.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45,
+      "npz_msa_seq_count_ok": 1
+    },
+    {
+      "arm": "seed1_msa256_scale12",
+      "seed": 1,
+      "msa_depth": 256,
+      "step_scale": 1.2,
+      "processed_manifest_mtime": "2026-12-08T15:12:36",
+      "first_confidence_json_mtime": "2026-12-08T15:13:13",
+      "last_confidence_json_mtime": "2026-12-08T15:25:07",
+      "seconds_manifest_to_last_output": 751.0,
+      "seconds_first_to_last_output": 714.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45,
+      "npz_msa_seq_count_ok": 1
+    },
+    {
+      "arm": "seed1_msa32_scale15",
+      "seed": 1,
+      "msa_depth": 32,
+      "step_scale": 1.5,
+      "processed_manifest_mtime": "2026-12-08T14:59:07",
+      "first_confidence_json_mtime": "2026-12-08T15:00:09",
+      "last_confidence_json_mtime": "2026-12-08T15:12:05",
+      "seconds_manifest_to_last_output": 778.0,
+      "seconds_first_to_last_output": 716.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45,
+      "npz_msa_seq_count_ok": 1
+    },
+    {
+      "arm": "seed1_msa32_scale12",
+      "seed": 1,
+      "msa_depth": 32,
+      "step_scale": 1.2,
+      "processed_manifest_mtime": "2026-12-08T15:12:36",
+      "first_confidence_json_mtime": "2026-12-08T15:13:13",
+      "last_confidence_json_mtime": "2026-12-08T15:25:10",
+      "seconds_manifest_to_last_output": 754.0,
+      "seconds_first_to_last_output": 717.0,
+      "n_cif": 225,
+      "n_confidence_json": 225,
+      "n_inputs": 45,
+      "npz_msa_seq_count_ok": 1
+    }
+  ]
+}

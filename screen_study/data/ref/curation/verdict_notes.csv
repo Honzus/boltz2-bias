@@ -1,0 +1,9 @@
+target,note
+ABL1,"most units DFG-out, so mostly within-state variability (PoC report, commit bf20d54); no annotation check"
+MK14,PoC had a borrowed floor; here an own floor from the 240-unit run; no annotation check
+EGFR,"pre-meeting apo vs holo analysis (commit b790736, reports/sections/apo_holo.md): αC-in holo pockets already present in an apo crystal (conformational selection)"
+IDH1,PoC: S/F drops on the better-resolved half; floor partly from half-pocket chain pairs
+IDH1_site2,no annotation check
+MAPK1,"survives the cross-form test only narrowly (S/F 1.27, CI 1.15-1.99; like_for_like_cross_form in exp_crystal_form.csv)"
+PTP1B,floor of 5 pairs; the paper's WPD loop is outside the pocket
+VDR,floor of 9 pairs

@@ -1,0 +1,4 @@
+# name	uniprot	ref_flag	ref_value
+EXP_MAPK1	P28482	--ref-mol2	data/ref/litpcba_ligands/MAPK1/4qte_ligand.mol2
+EXP_ESR1	P03372	--ref-mol2	data/ref/litpcba_ligands/ESR1_ago/2qzo_ligand.mol2
+EXP_ABL1	P00519	--ref-ligand	3PYY:STI

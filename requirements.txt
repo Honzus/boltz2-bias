@@ -1,10 +1,28 @@
-# Python 3.12. Everything needed to rebuild the tables and figures and to run the tests.
-# The PNG copies of the figures additionally need the system tool rsvg-convert
-# (package librsvg2-bin on Debian/Ubuntu, librsvg2-tools on Fedora/RHEL, librsvg via Homebrew);
-# it is not a Python package and cannot be installed with pip.
+# Python 3.12. Single consolidated environment for pocket_study/, cross_study/,
+# figures/make_figures.py, and notebooks/.
+#
+# Optional GPU inference (re-running Boltz-2 predictions):
+#   pip install -r requirements.txt -r requirements-gpu.txt
+#
+# Note: screen_study/ is a separate uv project requiring newer pins
+# (numpy>=2.2, pandas>=3.1, gemmi>=0.7) defined in screen_study/pyproject.toml.
+
+# Core analysis & modeling
+biopython==1.84
 gemmi==0.6.5
+joblib==1.6.0
 numpy==1.26.4
 pandas==2.3.3
-pyyaml==6.0.2          # reads combined_study/claims.yaml (make verify)
+pyyaml==6.0.2
+rdkit==2026.9.3
+requests==2.32.3
 scikit-learn==1.6.1
 scipy==1.13.1
+
+# Jupyter notebooks
+ipykernel==7.4.0
+jupyterlab==4.7.0
+nbclient==0.11.0
+nbconvert==7.18.0
+nbformat==5.11.1
+notebook==7.7.0

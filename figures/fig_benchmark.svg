@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222.0pt" height="121.5pt" viewBox="0 0 222.0 121.5">
+<rect width="222.0" height="121.5" fill="#ffffff"/>
+<line x1="52.00" y1="12.00" x2="52.00" y2="102.50" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<text x="52.00" y="110.50" font-family="DejaVu Sans" font-size="6" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >0</text>
+<line x1="84.40" y1="12.00" x2="84.40" y2="102.50" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<text x="84.40" y="110.50" font-family="DejaVu Sans" font-size="6" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >2</text>
+<line x1="116.80" y1="12.00" x2="116.80" y2="102.50" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<text x="116.80" y="110.50" font-family="DejaVu Sans" font-size="6" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >4</text>
+<line x1="149.20" y1="12.00" x2="149.20" y2="102.50" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<text x="149.20" y="110.50" font-family="DejaVu Sans" font-size="6" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >6</text>
+<line x1="181.60" y1="12.00" x2="181.60" y2="102.50" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<text x="181.60" y="110.50" font-family="DejaVu Sans" font-size="6" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >8</text>
+<line x1="214.00" y1="12.00" x2="214.00" y2="102.50" stroke="#d9dce0" stroke-width="0.5" stroke-linecap="butt" />
+<text x="214.00" y="110.50" font-family="DejaVu Sans" font-size="6" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >10</text>
+<text x="133.00" y="119.50" font-family="DejaVu Sans" font-size="6" text-anchor="middle" fill="#5f6368" font-weight="normal" font-style="normal" >pocket shift between two experimental structures (Å)</text>
+<line x1="84.40" y1="12.00" x2="84.40" y2="102.50" stroke="#191919" stroke-width="0.7" stroke-linecap="butt" stroke-dasharray="2 1.6"/>
+<rect x="52.00" y="4.60" width="12.00" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<text x="67.00" y="8.60" font-family="DejaVu Sans" font-size="6" text-anchor="start" fill="#191919" font-weight="normal" font-style="normal" >ligand A vs. ligand B</text>
+<circle cx="140.00" cy="6.30" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="145.00" y="8.60" font-family="DejaVu Sans" font-size="6" text-anchor="start" fill="#191919" font-weight="normal" font-style="normal" >no ligand vs. ligand A</text>
+<text x="48.00" y="19.15" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >AURKA†</text>
+<rect x="52.00" y="15.25" width="157.26" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="210.06" cy="16.95" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="25.05" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >MET†</text>
+<rect x="52.00" y="21.15" width="76.64" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="142.01" cy="22.85" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="30.95" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >EGFR†</text>
+<rect x="52.00" y="27.05" width="60.36" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="114.68" cy="28.75" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="36.85" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >GRIA2</text>
+<rect x="52.00" y="32.95" width="59.58" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="112.22" cy="34.65" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="42.75" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >MAP4K4†</text>
+<rect x="52.00" y="38.85" width="55.85" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="131.88" cy="40.55" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="48.65" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >HSP90AA1</text>
+<rect x="52.00" y="44.75" width="54.22" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="106.02" cy="46.45" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="54.55" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >FGFR1†</text>
+<rect x="52.00" y="50.65" width="52.96" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="104.06" cy="52.35" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="60.45" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >NTRK2†</text>
+<rect x="52.00" y="56.55" width="51.81" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="105.77" cy="58.25" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="66.35" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >PYL2</text>
+<rect x="52.00" y="62.45" width="49.84" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="100.10" cy="64.15" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="72.25" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >MAPK14†</text>
+<rect x="52.00" y="68.35" width="49.30" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="114.68" cy="70.05" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="78.15" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >GRIN1</text>
+<rect x="52.00" y="74.25" width="43.04" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="92.01" cy="75.95" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="84.05" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >CSNK2A1†</text>
+<rect x="52.00" y="80.15" width="39.46" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="94.26" cy="81.85" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="89.95" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >CDK2†</text>
+<rect x="52.00" y="86.05" width="36.84" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="88.19" cy="87.75" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="95.85" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >REN</text>
+<rect x="52.00" y="91.95" width="34.59" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="87.39" cy="93.65" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="48.00" y="101.75" font-family="DejaVu Sans" font-size="6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >TNKS2</text>
+<rect x="52.00" y="97.85" width="33.33" height="3.40" rx="1.2" fill="#5b6770" stroke="none" stroke-width="0.6" />
+<circle cx="85.20" cy="99.55" r="2.1" fill="#ffffff" stroke="#191919" stroke-width="0.8" opacity="1.0"/>
+<text x="214.00" y="100.30" font-family="DejaVu Sans" font-size="5.6" text-anchor="end" fill="#191919" font-weight="normal" font-style="normal" >dashed line: 2 Å, the minimum we required</text>
+</svg>

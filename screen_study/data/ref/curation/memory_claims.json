@@ -1,0 +1,52 @@
+{
+  "provenance": "The residue claims that were tagged [memory] in data/ref/literature_targets.csv before this check replaced the surviving ones with [structure-checked] (the tag that file carries today), moved unchanged out of scripts/check_memory_residues.py. Five papers whose text could not be checked (the BACE1, AKR1B1, INHA and PTP1B papers are not open access; the AChE paper's full text is not retrievable), so each claim is tested on the paper's own PDB entries: residues are the claimed residues in UniProt numbering, kind is what the paper is taken to claim (moves or site), ligand_units are the site ligands the pipeline used (pdb, chain, comp_id, auth_seq) and pair is the two (pdb, chain) structures compared (null when the paper gives no pair). note is background only, read by no code.",
+  "claims": [
+    {
+      "target": "BACE1",
+      "uniprot": "P56817",
+      "motif": "10s loop",
+      "residues": [70, 71, 72, 73, 74, 75],
+      "kind": "moves",
+      "ligand_units": [["1W51", "A", "L01", 1506]],
+      "pair": [["1W50", "A"], ["1W51", "A"]]
+    },
+    {
+      "target": "AKR1B1",
+      "uniprot": "P15121",
+      "motif": "loop A",
+      "residues": [114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132,
+                   133, 134, 135, 136],
+      "kind": "moves",
+      "ligand_units": [["2NVC", "A", "ITA", 600], ["2NVD", "A", "ITB", 600]],
+      "pair": [["2NVC", "A"], ["2NVD", "A"]]
+    },
+    {
+      "target": "ACHE_MOUSE",
+      "uniprot": "P21836",
+      "motif": "peripheral site",
+      "residues": [317, 368, 369, 372],
+      "kind": "site",
+      "ligand_units": [["1Q83", "A", "TZ5", 1951], ["1Q84", "A", "TZ4", 951]],
+      "pair": [["1Q83", "A"], ["1Q84", "A"]]
+    },
+    {
+      "target": "INHA",
+      "uniprot": "P9WGR1",
+      "motif": "helix 6",
+      "residues": [198, 199, 202],
+      "kind": "moves",
+      "ligand_units": [["4OHU", "A", "2TK", 301]],
+      "pair": [["4OHU", "A"], ["4OXN", "B"]],
+      "note": "slow-onset PT92 (closed helix 6) vs substrate-like PT155 (open)"
+    },
+    {
+      "target": "PTP1B",
+      "uniprot": "P18031",
+      "motif": "allosteric site",
+      "residues": [192, 193, 196, 276, 280, 291],
+      "kind": "site",
+      "ligand_units": [["1T49", "A", "892", 301], ["1T48", "A", "BB3", 299]],
+      "pair": null
+    }
+  ]
+}

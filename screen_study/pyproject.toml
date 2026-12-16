@@ -1,0 +1,92 @@
+[project]
+name = "inducedfit"
+version = "0.1.0"
+description = "Induced-fit benchmark: does a protein pocket change shape with the ligand, above a same-ligand noise floor, and is that change predictable in advance? (Stage 1 pipeline and Stage 2 analyses)"
+requires-python = ">=3.12"
+dependencies = [
+    "biotite>=2",
+    "gemmi>=0.7.5",
+    "matplotlib>=3.11.2",
+    "numpy>=2.2",
+    "pandas>=3.1.1",
+    "plip>=3.0.1",
+    "pykvfinder>=0.9.6",
+    "pytest>=9.2.0",
+    "rdkit>=2026.9.1",
+    "requests>=2.34.2",
+    "scipy>=1.18.1",
+]
+
+[project.optional-dependencies]
+viz = [
+    "pymol-open-source-whl>=3.2.0.3",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.24,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.14.3",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "network: test needs live access to RCSB/PDBe (deselect with -m 'not network')",
+    # Applied automatically by tests/conftest.py to every test that requests `cif_path`, which reads an
+    # mmCIF from data/raw/ and would otherwise have to download it. Such a test passes offline when the
+    # entry is cached and skips when it is not (see IFIT_ALLOW_DOWNLOAD in tests/conftest.py); deselect
+    # the whole group with -m 'not needs_pdbe' for a run that cannot touch data/raw/ at all.
+    "needs_pdbe: test loads a structure through the `cif_path` fixture (deselect with -m 'not needs_pdbe')",
+]
+
+[tool.ruff]
+# The modules are hand-wrapped to about 120 columns, but 44 finished lines sit a few characters over and
+# the widest one is 177 (a printed table row in scripts/stage1_gallery_notes.py). The limit is therefore
+# set just above that: E501 flags a runaway line without asking anyone to reflow code whose numbers are
+# frozen. Tighten it to 120 once Stage 1/Stage 2 modules are free to be rewrapped.
+line-length = 180
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+    # zip() over arrays built to the same length, 79 call sites. Passing strict= changes what happens on
+    # a length mismatch, so it is not a cosmetic edit to frozen numerical code.
+    "B905",
+    # Loop variables kept only to document an unpacking, e.g. `for name, lab in ...` where only `name` is
+    # used. Renaming them to `_lab` would be churn.
+    "B007",
+    # The finished modules still use `typing.Sequence`/`Callable`/`Mapping` and quoted annotations in a few
+    # places, and datetime.timezone.utc rather than datetime.UTC. All equivalent; not worth a rewrite.
+    "UP035",
+    "UP037",
+    "UP017",
+    # `l` as a one-character local inside a comprehension or lambda (3 places).
+    "E741",
+]
+
+# E402 (import not at top of file) is not listed here: the scripts that extend sys.path before importing
+# their siblings already carry an inline `# noqa: E402` on each such import, so the rule stays on.
+[tool.ruff.lint.per-file-ignores]
+# Lazy import inside render(), which isort wants re-wrapped; the import must stay inside the function so
+# that importing the module does not pull in PyMOL.
+"scripts/stage1_gallery.py" = ["I001"]
+# One unused name in a grouped `from inducedfit import ...`, and one branch of a chained conditional
+# f-string that happens to carry no placeholder.
+"scripts/stage2_label_ca.py" = ["F401", "F541"]
+# `notes` is assigned next to `rows` in a single tuple assignment and then never filled.
+"scripts/stage2_sec_sensitivity.py" = ["F841"]
+# `add()` closes over the loop's candidate; it is only ever called inside the same iteration.
+"scripts/verify_literature_targets.py" = ["B023"]
+# Import order in two test modules, and the two synthetic score functions that test_stage2_eval.py
+# defines as lambdas (the lambdas in the other test modules already carry an inline noqa).
+"tests/test_stage1_supplement.py" = ["I001"]
+"tests/test_stage2_eval.py" = ["E731"]
+"tests/test_stage2_unit_inputs.py" = ["I001"]
+
+[tool.uv]
+# pyKVFinder pins matplotlib<3.11 and numpy<2.5 for its optional plotting helpers, which we do not use.
+# Keep the project's own versions (the cavity detection itself is compiled C and works with both).
+override-dependencies = ["matplotlib>=3.11.2", "numpy>=2.2"]

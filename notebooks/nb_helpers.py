@@ -127,9 +127,15 @@ def assert_tables_equal(new: pd.DataFrame, committed: pd.DataFrame, atol: float 
     for col in a.columns:
         sa, sb = a[col], b[col]
         if pd.api.types.is_numeric_dtype(sb) and not pd.api.types.is_numeric_dtype(sa):
-            sa = pd.to_numeric(sa.replace("", np.nan), errors="ignore")
+            try:
+                sa = pd.to_numeric(sa.mask(sa == "", np.nan))
+            except (ValueError, TypeError):
+                pass
         if pd.api.types.is_numeric_dtype(sa) and not pd.api.types.is_numeric_dtype(sb):
-            sb = pd.to_numeric(sb.replace("", np.nan), errors="ignore")
+            try:
+                sb = pd.to_numeric(sb.mask(sb == "", np.nan))
+            except (ValueError, TypeError):
+                pass
         if pd.api.types.is_numeric_dtype(sb) and pd.api.types.is_numeric_dtype(sa):
             x, y = sa.to_numpy(dtype=float), sb.to_numpy(dtype=float)
             both_nan = np.isnan(x) & np.isnan(y)

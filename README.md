@@ -34,7 +34,7 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
-> **Note:** The root [Makefile](Makefile) automatically uses `./.venv/bin/python` when present (otherwise `python` on `PATH`), and assumes a POSIX shell (Linux, macOS, or WSL / Git Bash on Windows). Override the interpreter with `make PY=/path/to/python <target>`. Native Windows PowerShell users can run `.venv\Scripts\python figures\make_figures.py` or `.venv\Scripts\jupyter lab notebooks` directly.
+> **Note:** A **Unix-like system (Linux or macOS; or WSL on Windows)** with `bash` and `make` is required to run the `Makefile` targets, shell launchers, and notebooks end-to-end. The root [Makefile](Makefile) automatically uses `./.venv/bin/python` when present (otherwise `python` on `PATH`); override the interpreter with `make PY=/path/to/python <target>`.
 
 ### 2. Reproduce every step end-to-end via the three notebooks
 
@@ -50,7 +50,7 @@ make notebooks
 
 - [`notebooks/00_data_prep_and_predictions.ipynb`](notebooks/00_data_prep_and_predictions.ipynb): Stage 1 PDB screen walkthrough (with optional `RUN_SCREEN=1`), live crystal-geometry verification of the 15 benchmark proteins & 45 `.cif.gz` crystals, deterministic 32-sequence MSA subsampling & YAML input verification, Boltz-2 8-arm inference commands (dry-run + optional `RUN_BOLTZ=1` GPU switch), and live structure scoring (`score_samples.py`).
 - [`notebooks/01_benchmark_and_sampling.ipynb`](notebooks/01_benchmark_and_sampling.ipynb): benchmark overview & release-date audit, default run & single-structure bias, 8-run sampling grid (`step_scale` × MSA depth × seed), statistical tests (Wilcoxon & McNemar), and cutoff sensitivity.
-- [`notebooks/02_warning_model_and_selection.ipynb`](notebooks/02_warning_model_and_selection.ipynb): confidence vs. pocket error, reference-free LOPO/LOSO logistic-regression warning models, clash rule sensitivity, Top-2 diversity selection, and final `.joblib` model export + standalone inference demo.
+- [`notebooks/02_warning_model_and_selection.ipynb`](notebooks/02_warning_model_and_selection.ipynb): Top-2 diversity selection (Table 6, Figure 9), confidence vs. pocket error (Figure 7 top), reference-free LOPO/LOSO logistic-regression warning models & ablations/collinearity/calibration (Table 7, Figure 7 bottom), and final `.joblib` model export + standalone inference demo.
 
 To recompute every score table, feature table, LOPO/LOSO model, and selection summary directly from the 1,800 predicted structures and assert agreement with the committed results:
 
@@ -141,14 +141,14 @@ make check-reproducible  # verify every generated output matches its SHA-256 man
 |---|---|---|---|
 | Preliminary PDB screen (33 pockets, 25 analysable, 8/6/11) | NB 0, NB 1 | `screen_study/results/tables/stage1_verdicts.csv`, `set1_litpcba_runs.csv`, `set2_literature_runs.csv`, `screen_study/results/fig/*.png` | `screen_study/scripts/rerun_stage1.sh`, `final_verdicts.py` |
 | Crystal-geometry verification (45 PDBs), 32-seq MSA subsampling, Boltz-2 8-arm inference & structure scoring (1,800 predictions) | NB 0 | `pocket_study/data/cases.csv`, `sampling/msa32_seed{0,1}/`, `results/msa_grid/msa_subsample_overlap.csv`, `runs/*/`, `data/scores/scores_*.csv` | `pocket_study/analysis/crystal_geometry.py`, `prepare_msa_subsamples.py`, `inference/run_boltz.sh`, `analysis/score_samples.py` |
-| Task & flexibility schematics (`fig:task`, `fig:flexibility`) | NB 1 | `figures/fig_task.{svg,png}`, `figures/fig_flexibility.{svg,png}` | `figures/make_figures.py` |
-| 15-protein benchmark (`tab:benchmark`, `fig:benchmark`) | NB 0, NB 1 | `pocket_study/data/cases.csv`, `pocket_study/results/supplementary/j_pdb_entry_metadata.csv`, `figures/fig_benchmark.{svg,png}` | `pocket_study/analysis/crystal_geometry.py`, `figures/make_figures.py` |
-| Default & `step_scale=1.2` results (`tab:master`, `tab:per-protein`, `fig:preference`) | NB 1 | `pocket_study/results/benchmark/master_comparison_table.csv`, `protein_by_protein_comparison.csv`, `figures/fig_preference.{svg,png}` | `pocket_study/analysis/analyze_benchmark.py`, `figures/make_figures.py` |
-| 8-run sampling grid (`tab:grid`, `fig:grid`, persistent misses, seed agreement, compute) | NB 1 | `pocket_study/results/msa_grid/grid_master_table.csv`, `grid_persistent_misses_audit.csv`, `grid_summary.json`, `pocket_study/results/provenance/grid_run_timing.csv`, `figures/fig_grid.{svg,png}` | `pocket_study/analysis/analyze_msa_grid.py`, `figures/make_figures.py` |
-| Spread/accuracy tests & cutoff sweep (`tab:tests`, 1.5/2.0/2.5 Å) | NB 1 | `pocket_study/results/msa_grid/grid_statistical_tests.csv`, `pocket_study/results/supplementary/g_cutoff_sweep.csv` | `pocket_study/analysis/analyze_msa_grid.py`, `pocket_study/analysis/supplementary/geometry.py` |
-| Confidence vs. error (`fig_confidence`) | NB 2 | `pocket_study/data/scores/scores_scale15.csv`, `scores_scale12.csv`, `figures/fig_confidence.{svg,png}` | `pocket_study/analysis/score_samples.py`, `figures/make_figures.py` |
-| Error-warning models, clash rule & standalone `.joblib` inference (`tab:warning`, `fig_warning`) | NB 2 | `pocket_study/results/supplementary/pose_features_model_comparison.csv`, `pose_features_paired_auroc.csv`, `pose_features_clash_rule_checks.csv`, `a_bootstrap_ci.csv`, `pocket_study/results/pocket_warning/warning_comparison_summary.csv`, `final_model_summary.json`, `pocket_warning_model.joblib`, `figures/fig_warning.{svg,png}` | `pocket_study/pocket_warning/features.py`, `train_eval.py`, `predict.py`, `pocket_study/analysis/supplementary/pose_features.py` |
-| Top-2 diversity selection (`tab:top2-runs`, `fig_selection`) | NB 2 | `pocket_study/results/selection_top2/top2_selection_summary.csv`, `top2_pooled_tests.csv`, `figures/fig_selection.{svg,png}` | `pocket_study/analysis/select_top2.py`, `pocket_study/pocket_warning/top2_selector.py` |
+| Task & flexibility schematics (Figure 1, Figure 2) | NB 1 | `figures/fig_task.{svg,png}`, `figures/fig_flexibility.{svg,png}` | `figures/make_figures.py` |
+| 15-protein benchmark (Table 1, Figure 3) | NB 0, NB 1 | `pocket_study/data/cases.csv`, `pocket_study/results/supplementary/j_pdb_entry_metadata.csv`, `figures/fig_benchmark.{svg,png}` | `pocket_study/analysis/crystal_geometry.py`, `figures/make_figures.py` |
+| Default & `step_scale=1.2` results (Table 2, Table 4, Figure 6) | NB 1 | `pocket_study/results/benchmark/master_comparison_table.csv`, `protein_by_protein_comparison.csv`, `figures/fig_preference.{svg,png}` | `pocket_study/analysis/analyze_benchmark.py`, `figures/make_figures.py` |
+| 8-run sampling grid (Figure 5, Table 3, persistent misses, seed agreement, compute) | NB 1 | `pocket_study/results/msa_grid/grid_master_table.csv`, `grid_persistent_misses_audit.csv`, `grid_summary.json`, `pocket_study/results/provenance/grid_run_timing.csv`, `figures/fig_grid.{svg,png}` | `pocket_study/analysis/analyze_msa_grid.py`, `figures/make_figures.py` |
+| Spread/accuracy tests & cutoff sweep (Table 5, Appendix F: 1.5/2.0/2.5 Å) | NB 1 | `pocket_study/results/msa_grid/grid_statistical_tests.csv`, `pocket_study/results/supplementary/g_cutoff_sweep.csv` | `pocket_study/analysis/analyze_msa_grid.py`, `pocket_study/analysis/supplementary/geometry.py` |
+| Top-2 diversity selection (Table 6, Figure 9) | NB 2 | `pocket_study/results/selection_top2/top2_selection_summary.csv`, `top2_pooled_tests.csv`, `figures/fig_selection.{svg,png}` | `pocket_study/analysis/select_top2.py`, `pocket_study/pocket_warning/top2_selector.py` |
+| Confidence vs. error (Figure 7 top) | NB 2 | `pocket_study/data/scores/scores_scale15.csv`, `scores_scale12.csv`, `figures/fig_confidence.{svg,png}` | `pocket_study/analysis/score_samples.py`, `figures/make_figures.py` |
+| Error-warning models, ablations/VIF/calibration & standalone `.joblib` inference (Table 7, Figure 7 bottom) | NB 2 | `pocket_study/results/supplementary/pose_features_model_comparison.csv`, `pose_features_paired_auroc.csv`, `pose_features_clash_rule_checks.csv`, `a_bootstrap_ci.csv`, `f_feature_correlation.csv`, `d_calibration_ece.csv`, `pocket_study/results/pocket_warning/warning_comparison_summary.csv`, `final_model_summary.json`, `pocket_warning_model.joblib`, `figures/fig_warning.{svg,png}` | `pocket_study/pocket_warning/features.py`, `train_eval.py`, `predict.py`, `pocket_study/analysis/supplementary/{pose_features,ablations,collinearity,calibration}.py` |
 | Combined Cohort A + B synthesis (tables `t1..t10`, `fig1..fig6`) | — | `cross_study/results/tables/t*.csv`, `cross_study/results/figures/fig*.{svg,png}` | `cross_study/combined_study/run_all.py` |
 
 ---
@@ -244,6 +244,7 @@ bash inference/run_boltz.sh scale15         # run one arm (or `all` for all 8 ar
 
 | Resource | Requirement |
 |---|---|
+| **OS** | Unix-like system required (Linux or macOS; WSL on Windows) with `bash` and `make` |
 | **Python** | 3.12 (tested with 3.12.12) |
 | **RAM** | 8 GB |
 | **Disk** | ~1 GB for repository + ~0.6 GB for `.venv` |

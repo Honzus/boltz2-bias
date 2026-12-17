@@ -22,8 +22,8 @@ A protein binding pocket is not a rigid mold: the same protein can adopt one poc
 Use **Python 3.12** (pinned wheels for `numpy==1.26.4`, `scipy==1.13.1`, and `gemmi==0.6.5` target Python 3.12). Everything needed for `pocket_study/`, `cross_study/`, `figures/`, and `notebooks/` is consolidated in the single root [requirements.txt](requirements.txt):
 
 ```bash
-git clone https://github.com/Honzus/ml-project-combined.git
-cd ml-project-combined
+git clone https://github.com/Honzus/boltz2-bias.git
+cd boltz2-bias
 
 # Option A: standard venv + pip
 python3.12 -m venv .venv

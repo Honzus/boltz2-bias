@@ -22,7 +22,7 @@ section a (same seed, so the same resampled proteins).
 
 The two features, this comparison and the clash rule were first made in the combined study, the
 sibling folder ``cross_study/`` of the submission repository
-(https://github.com/Honzus/ml-project-combined). Here they are recomputed with this repository's
+(https://github.com/Honzus/boltz2-bias). Here they are recomputed with this repository's
 own functions. The 0.25 angstrom cut-off
 of the clash rule was chosen in-sample there, so the rule is a sanity check and not a tuned
 method; the checks table below shows what other cut-offs give.

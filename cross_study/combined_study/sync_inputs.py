@@ -7,13 +7,9 @@ two earlier studies whose files this repository builds on.
 Reads   a checkout of `ml-project2-2` (Cohort A: 15 proteins, Boltz-2 predictions and their scores)
         a checkout of `ml-project2`   (Cohort B: summary tables of a 25-target PDB benchmark)
 Writes  data/cohort_a/..., data/cohort_b/tables/... and data/MANIFEST.sha256 (checksums of the
-        copied files and of the two SOURCE.md files). Nothing is ever written outside this
-        repository.
+        copied files). Nothing is ever written outside this repository.
 
-Two things this script does not do:
-- It does not write data/cohort_a/SOURCE.md and data/cohort_b/SOURCE.md. They are maintained by
-  hand: after a sync, update the upstream commit and the date of the copy in both files, and
-  then run this script once more so that the manifest holds their new checksums.
+What this script does not do:
 - It does not delete anything. If data/ holds a file that PATH_MAP does not produce (for example
   after an entry was removed from PATH_MAP), the script stops before it copies anything and
   lists the file. Delete it by hand, or add it to PATH_MAP.
@@ -54,9 +50,8 @@ PATH_MAP: Tuple[Tuple[str, str, str], ...] = (
     ("a", "results/features_bound.csv", "data/cohort_a/features_bound.csv"),
     ("a", "results/pocket_warning/heldout_risk_scores.csv", "data/cohort_a/heldout_risk_scores.csv"),
     ("a", "results/benchmark/master_comparison_table.csv", "data/cohort_a/master_comparison_table.csv"),
-    # Three small summary tables of the whole upstream study (all 8 of its arms, see SOURCE.md).
-    # No pipeline step reads them. They are here so that the claim checker can verify the upstream
-    # numbers that README.md and REPORT.md quote about the six arms this repository does not analyse.
+    # Three summary tables of the full 8-arm Cohort A study kept alongside the 2-arm inputs.
+    # No pipeline step reads them directly.
     ("a", "results/msa_grid/grid_master_table.csv", "data/cohort_a/upstream_summaries/grid_master_table.csv"),
     ("a", "results/msa_grid/grid_persistent_misses_audit.csv", "data/cohort_a/upstream_summaries/grid_persistent_misses_audit.csv"),
     ("a", "results/selection_top2/top2_pooled_tests.csv", "data/cohort_a/upstream_summaries/top2_pooled_tests.csv"),
@@ -110,7 +105,7 @@ def planned_copies(cohort_a: Path, cohort_b: Path) -> List[Tuple[Path, str]]:
 def main() -> None:
     """Copy every file named by PATH_MAP into data/, then rewrite data/MANIFEST.sha256.
 
-    The manifest lists the copied files and the two hand-written SOURCE.md files, nothing else.
+    The manifest lists every file under data/ except itself.
     """
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--cohort-a", type=Path, default=ROOT.parent / "pocket_study",

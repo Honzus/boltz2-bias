@@ -9,7 +9,7 @@ Examples (from the repository root):
     uv run python scripts/run_target.py --name VDR --uniprot P11473 --pdb-ids 3A2I 3A2J \
         --global-floor-from results/EXP_*      # targets with < 3 noise pairs borrow a floor pooled over these finished runs
 
-The outputs are listed in docs/PIPELINE_SPEC.md ("Scripts and outputs"); results/<NAME>/run.log records
+Outputs are written to results/<NAME>/; results/<NAME>/run.log records
 everything that was dropped and why.
 
 --out-dir and --cache-dir default to inducedfit.config.PATHS, i.e. to $IFIT/results and $IFIT/raw when IFIT names

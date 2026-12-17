@@ -34,7 +34,7 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
-> **Note:** The root [Makefile](Makefile) automatically uses `./.venv/bin/python` when present (otherwise `python` on `PATH`). You can also override it explicitly with `make PY=/path/to/python <target>`.
+> **Note:** The root [Makefile](Makefile) automatically uses `./.venv/bin/python` when present (otherwise `python` on `PATH`), and assumes a POSIX shell (Linux, macOS, or WSL / Git Bash on Windows). Override the interpreter with `make PY=/path/to/python <target>`. Native Windows PowerShell users can run `.venv\Scripts\python figures\make_figures.py` or `.venv\Scripts\jupyter lab notebooks` directly.
 
 ### 2. Reproduce every result via the two notebooks
 
@@ -182,15 +182,19 @@ make cross       # verifies data/MANIFEST.sha256, then rebuilds cross_study/resu
 make reproduce   # rebuilds into a temp dir and verifies against results/MANIFEST.sha256 without touching results/
 ```
 
+**Cohort B Stage 2–4 provenance:** `cross_study/data/cohort_b/tables/` holds 22 frozen summary CSVs (`stage1_verdicts.csv`, `stage2_primary.csv`, 5 `stage3_*.csv`, and 15 `stage4_*.csv`) vendored via `cross_study/combined_study/sync_inputs.py` on 2026-12-10 from the teammate repository [`https://github.com/floribau/ml-project2`](https://github.com/floribau/ml-project2) (branch `stage3`, working tree at commit `cb58844f9ad8f47c761cd387de35386b65b043df`). Only Stage 1 code is included in `screen_study/` here; Stages 2–4 (Flexpert-3D vs. crystallographic B-factor baseline, Boltz-2 population evaluation, and exploratory mitigations) were run in `floribau/ml-project2`, and `cross_study/data/cohort_b/tables/` (guarded by `cross_study/data/MANIFEST.sha256`) is the frozen versioned snapshot of those tables.
+
 ### Main Figures (`figures/`)
 
-Redraws all 8 main SVG and PNG figures into [`figures/`](figures/) (requires `rsvg-convert` for PNG output):
+Redraws all 8 main SVG figures (and PNG copies when `rsvg-convert` is installed; skipped with a warning otherwise) into [`figures/`](figures/):
 
 ```bash
 make figures
 # or directly:
 .venv/bin/python figures/make_figures.py
 ```
+
+The 30 per-protein structure comparison panels (`figures/*_exp.png`, `figures/*_pred.png`) are static PyMOL renders comparing experimental reference pockets against top-confidence Boltz-2 predictions (companion PyMOL session script: `pocket_study/docs/inspect_examples.pml`).
 
 ### Preliminary PDB Screen (`screen_study/` — separate `uv` environment)
 
@@ -201,16 +205,23 @@ cd screen_study
 uv sync
 ```
 
-All Stage 1 output tables (`screen_study/results/tables/`) and figures (`screen_study/results/fig/`) are already committed. Re-running the full 33-target screen from raw structures requires network access to RCSB/PDBe or the gated Hugging Face dataset `Honzus24/inducedfit-stage1` (~4.7 GB of raw mmCIFs and run folders):
+All Stage 1 output tables (`screen_study/results/tables/`), figures (`screen_study/results/fig/`), and gallery metadata (`screen_study/results/gallery/stage1_examples.csv`) are committed. Re-running Stage 1 from raw crystal structures does **not** require the gated Hugging Face snapshot (`https://huggingface.co/datasets/Honzus24/inducedfit-stage1`, which archives an earlier ~4.7 GB cluster run): `screen_study/scripts/prefetch_entries.py` (invoked automatically by `rerun_stage1.sh` via `run_set1_litpcba.sh` and `run_set2_literature.sh`) downloads all required updated mmCIF files directly from public RCSB Search/GraphQL and PDBe APIs into `$IFIT/raw/`:
 
 ```bash
 export IFIT=/path/to/data/tree
+
+# Example: prefetch & run a single target from scratch
+uv run python scripts/prefetch_entries.py --name EXP_MAPK1 --uniprot P28482 \
+    --ref-mol2 data/ref/litpcba_ligands/MAPK1/4qte_ligand.mol2 --cache-dir "$IFIT/raw" --log-dir "$IFIT/logs"
+bash scripts/run_expansion.sh EXP_MAPK1 P28482 --ref-mol2 data/ref/litpcba_ligands/MAPK1/4qte_ligand.mol2
+
+# Or re-run all 33 targets and rebuild Stage 1 tables & figures (~67 min sequential)
 bash scripts/rerun_stage1.sh --workers 8
 ```
 
 ### Optional: Re-running Boltz-2 GPU Inference
 
-All 1,800 Boltz-2 predictions are committed under `pocket_study/runs/` (GPU inference is not bit-reproducible across GPU models/drivers, so the committed runs serve as the reference). To re-run Boltz-2 yourself:
+All 1,800 Boltz-2 predictions are committed under `pocket_study/runs/` (GPU inference is not bit-reproducible across GPU models/drivers, so the committed runs serve as the reference). When re-running GPU inference, `boltz predict --model boltz2` (Boltz-2 v2.2.1) automatically downloads the pretrained model weights to `~/.boltz` (or `$BOLTZ_CACHE`) on first run:
 
 ```bash
 .venv/bin/pip install -r requirements.txt -r requirements-gpu.txt
@@ -221,9 +232,10 @@ bash inference/run_boltz.sh scale15         # run one arm (or `all` for all 8 ar
 
 ---
 
-## Reproducibility, Frozen Artifacts & System Requirements
+## Reproducibility, Data Provenance & System Requirements
 
 - **SHA-256 verification:** `make check-reproducible` compares all generated CSV/JSON/SVG/joblib files of `pocket_study/` and `cross_study/` against `pocket_study/results/MANIFEST.sha256` and `cross_study/results/MANIFEST.sha256` (PNGs are excluded because `rsvg-convert` output bytes vary slightly by version). `cross_study/data/MANIFEST.sha256` guards all 632 input files of the combined study.
+- **Benchmark definitions & MSAs:** The 15 proteins, 45 experimental PDB structures (`pocket_study/data/structures/`), and fixed residue masks (`pocket_study/data/cases/moving/*.json`, defining `core_positions` for Kabsch alignment and `pocket_positions` within 5 Å of either ligand) came from the CS-433 course assignment packet (4 proteins from `screen_study/` — EGFR, GRIA2, HSP90AA1, MAPK14 — and 11 added via supervisor-assisted PDB mining; per-structure origins in `pocket_study/data/reference_origins.csv`). Of the 15 full 256-sequence alignments (`pocket_study/sampling/msa/*.a3m`), 12 came from the assignment pilot (`pocket_study/data/baseline/`) and 3 (`GRIA2`, `HSP90AA1`, `MAPK14`) were built with the ColabFold MMseqs2 server (`pocket_study/sampling/msa_manifest.csv`); the 32-sequence subsamples (`msa32_seed0/`, `msa32_seed1/`) are generated deterministically by `pocket_study/analysis/prepare_msa_subsamples.py`.
 - **Frozen cluster artifacts:** `pocket_study/runs/` (1,800 structures; `.npz` distance arrays are gitignored as the analysis never reads them) and `pocket_study/results/provenance/` (original cluster timing, GPU, and environment logs) are frozen reference snapshots.
 - **Offline PDB metadata cache:** Release dates and resolutions for the 45 reference PDB entries are cached in `pocket_study/results/supplementary/pdb_raw/`, so the entire analysis runs offline once packages are installed.
 
@@ -232,7 +244,7 @@ bash inference/run_boltz.sh scale15         # run one arm (or `all` for all 8 ar
 | **Python** | 3.12 (tested with 3.12.12) |
 | **RAM** | 8 GB |
 | **Disk** | ~1 GB for repository + ~0.6 GB for `.venv` |
-| **`rsvg-convert`** | Needed only for PNG figure rendering (`librsvg2-bin` on Debian/Ubuntu, `librsvg2-tools` on Fedora/RHEL, `librsvg` via Homebrew) |
+| **`rsvg-convert`** | Optional — needed only for PNG figure rendering (`librsvg2-bin` on Debian/Ubuntu, `librsvg2-tools` on Fedora/RHEL, `librsvg` via Homebrew); SVG figures and notebooks run without it |
 | **`uv`** | Only needed if working inside `screen_study/` |
 | **GPU** | Only needed if re-running Boltz-2 inference (`requirements-gpu.txt`) |
 
@@ -241,10 +253,25 @@ bash inference/run_boltz.sh scale15         # run one arm (or `all` for all 8 ar
 ## Data, Software & License
 
 - **Code and documentation:** MIT License ([LICENSE](LICENSE)).
-- **Core tools & datasets:**
-  - **Boltz-2 (v2.2.1):** Passaro et al., *bioRxiv* 2025, [10.1101/2025.06.14.659707](https://doi.org/10.1101/2025.06.14.659707) (MIT).
-  - **Protein Data Bank (RCSB):** Berman et al., *Nucleic Acids Research* 28:235–242, 2000 (CC0 1.0).
-  - **PoseBusters clash criterion:** Buttenschoen, Morris & Deane, *Chemical Science* 15:3130–3139, 2024.
-  - **ColabFold / MMseqs2:** Mirdita et al., *Nature Methods* 19:679–682, 2022 (used for 3 of the 15 MSAs; 12 MSAs and benchmark definitions came from the course assignment packet).
-  - **Scientific Python stack:** `gemmi`, `numpy`, `scipy`, `pandas`, `scikit-learn`, `biopython`, `rdkit`, `joblib`, `pyyaml`, `jupyterlab`; plus `biotite`, `matplotlib`, `plip`, `pykvfinder` in `screen_study/`.
-  - **Screen reference data (`screen_study/data/ref/`):** LIT-PCBA, BioLiP, PLINDER (Apache-2.0), KinConfBench (research/non-profit), UniProt (CC BY 4.0).
+- **Models, methods & visualization tools:**
+  - **Boltz-2 (v2.2.1):** Passaro et al., "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction", *bioRxiv* 2025, [10.1101/2025.06.14.659707](https://doi.org/10.1101/2025.06.14.659707) (MIT, <https://github.com/jwohlwend/boltz>).
+  - **PoseBusters clash criterion:** Buttenschoen, Morris & Deane, "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences", *Chemical Science* 15:3130–3139, 2024, [10.1039/D3SC04185A](https://doi.org/10.1039/D3SC04185A).
+  - **Bondi van der Waals radii:** Bondi, "van der Waals Volumes and Radii", *J. Phys. Chem.* 68(3):441–451, 1964, [10.1021/j100785a001](https://doi.org/10.1021/j100785a001) (used for steric-clash overlap in `pocket_study/pocket_warning/pose_features.py` and `cross_study/combined_study/clash_features.py`).
+  - **ColabFold / MMseqs2:** Mirdita et al., *Nature Methods* 19:679–682, 2022, [10.1038/s41592-022-01488-1](https://doi.org/10.1038/s41592-022-01488-1); Steinegger & Söding, *Nature Biotechnology* 35:1026–1028, 2017, [10.1038/nbt.3988](https://doi.org/10.1038/nbt.3988).
+  - **PyMOL:** Schrödinger, LLC, *The PyMOL Molecular Graphics System* (<https://pymol.org>; open-source <https://github.com/schrodinger/pymol-open-source>), used for `figures/*_{exp,pred}.png` renders and `pocket_study/docs/inspect_examples.pml`.
+- **External datasets & reference lists:**
+  - **Protein Data Bank (RCSB / PDBe):** Berman et al., *Nucleic Acids Research* 28:235–242, 2000, [10.1093/nar/28.1.235](https://doi.org/10.1093/nar/28.1.235) (CC0 1.0, <https://www.wwpdb.org/about/usage-policies>).
+  - **LIT-PCBA:** Tran-Nguyen, Jacquemard & Rognan, "LIT-PCBA: An Unbiased Data Set for Machine Learning and Virtual Screening", *J. Chem. Inf. Model.* 60:4263–4273, 2020, [10.1021/acs.jcim.0c00155](https://doi.org/10.1021/acs.jcim.0c00155) (<https://drugdesign.unistra.fr/LIT-PCBA/>).
+  - **BioLiP:** Yang, Roy & Zhang, *Nucleic Acids Research* 41:D1096–D1103, 2013, [10.1093/nar/gks966](https://doi.org/10.1093/nar/gks966) (<https://zhanggroup.org/BioLiP/>).
+  - **PLINDER:** Durairaj et al., *bioRxiv* 2024, [10.1101/2024.07.17.603955](https://doi.org/10.1101/2024.07.17.603955) (<https://github.com/plinder-org/plinder>, Apache-2.0).
+  - **KinConfBench:** <https://github.com/THGLab/KinConfBench> (commit `d9bde663`; UC Regents research and not-for-profit use).
+  - **UniProt:** The UniProt Consortium, *Nucleic Acids Research* 51:D523–D531, 2023, [10.1093/nar/gkac1052](https://doi.org/10.1093/nar/gkac1052) (<https://www.uniprot.org/>, CC BY 4.0).
+- **Scientific Python stack & system tools:**
+  - **GEMMI:** Wojdyr, *Journal of Open Source Software* 7:4200, 2022, [10.21105/joss.04200](https://doi.org/10.21105/joss.04200).
+  - **NumPy:** Harris et al., *Nature* 585:357–362, 2020, [10.1038/s41586-020-2649-2](https://doi.org/10.1038/s41586-020-2649-2).
+  - **SciPy:** Virtanen et al., *Nature Methods* 17:261–272, 2020, [10.1038/s41592-019-0686-2](https://doi.org/10.1038/s41592-019-0686-2).
+  - **pandas:** McKinney, *Proc. 9th Python in Science Conf.*, 56–61, 2010, [10.25080/Majora-92bf1922-00a](https://doi.org/10.25080/Majora-92bf1922-00a).
+  - **scikit-learn:** Pedregosa et al., *JMLR* 12:2825–2830, 2011.
+  - **Biopython:** Cock et al., *Bioinformatics* 25:1422–1423, 2009, [10.1093/bioinformatics/btp163](https://doi.org/10.1093/bioinformatics/btp163).
+  - **RDKit:** <https://www.rdkit.org>; **PyTorch:** <https://pytorch.org>; **Jupyter:** <https://jupyter.org>; **librsvg (`rsvg-convert`):** <https://gitlab.gnome.org/GNOME/librsvg>.
+  - **`screen_study/` packages:** **Biotite** (Kunzmann & Hamacher, *BMC Bioinformatics* 19:346, 2018, [10.1186/s12859-018-2367-z](https://doi.org/10.1186/s12859-018-2367-z)), **Matplotlib** (Hunter, *CISE* 9:90–95, 2007, [10.1109/MCSE.2007.55](https://doi.org/10.1109/MCSE.2007.55)), **PLIP** (Adasme et al., *NAR* 49:W530–W534, 2021, [10.1093/nar/gkab294](https://doi.org/10.1093/nar/gkab294)), and **pyKVFinder** (Guerra et al., *BMC Bioinformatics* 22:607, 2021, [10.1186/s12859-021-04519-4](https://doi.org/10.1186/s12859-021-04519-4)).

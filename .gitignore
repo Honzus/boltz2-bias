@@ -8,6 +8,8 @@ __pycache__/
 .venv/
 nbenv/
 .DS_Store
+.vscode/
+.idea/
 # Jupyter
 .ipynb_checkpoints/
 # Boltz writes one large .npz of pairwise distances next to every prediction; the analysis never

@@ -16,7 +16,7 @@ each claim is tested on the paper's own PDB entries, with two questions:
 A residue claimed to *move* is supported if its displacement is above the pair's protein-wide p90. A residue claimed
 to be a *site* residue is supported if it touches the ligand in at least one of the paper's structures.
 
-Writes reports/tables/literature_memory_check.csv (one row per claimed residue).
+Writes results/tables/literature_memory_check.csv (one row per claimed residue).
 Run: uv run python scripts/check_memory_residues.py [--cache-dir $IFIT/raw]
      (--cache-dir defaults to inducedfit.config.PATHS.raw, i.e. $IFIT/raw when IFIT is set)
 """
@@ -49,7 +49,7 @@ class Claim:
 
 
 # The claims themselves are curated literature, not logic: they live in data/ref/curation/memory_claims.json
-# (provenance there and in data/ref/SOURCES.md), in the row order of the written table.
+# in the row order of the written table.
 CLAIMS_JSON = ROOT / "data" / "ref" / "curation" / "memory_claims.json"
 
 

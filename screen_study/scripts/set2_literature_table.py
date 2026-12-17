@@ -4,7 +4,7 @@ Reads finished result folders only (made by scripts/run_expansion.sh, the same u
 set) plus the run's logs ($IFIT/logs/<NAME>.out / .time, prefetch_<NAME>.json, pocket_extras_<NAME>.log).
 Default setting for every number: core frame, 5 A union pocket, all-atom pocket RMSD.
 
-Columns (same as reports/tables/set1_litpcba_runs.csv, then set-2 extras):
+Columns (same as results/tables/set1_litpcba_runs.csv, then set-2 extras):
   target, folder, uniprot, status (ok | failed | skipped), error, n_search_hits, n_units, n_entries, n_scaffolds
   (scaffold classes), n_noise_pairs (same entry + same ligand, finite), core_converged, n_core, wall_time,
   peak_rss_gb, sf_all (median signal / median noise), n_moved (residues with excess >= 1.0 A), analysable, reason,
@@ -45,9 +45,9 @@ COLUMNS = ["target", "folder", "uniprot", "status", "error", "n_search_hits", "n
            "reason", "family", "set_role", "noise_median_all", "signal_median_all", "sf_boot_p025", "sf_boot_p975",
            "n_drop", "drop_tally", "extras_status", "ref_ligand", "go"]
 
-# kinase reference runs: target, folder, uniprot, reference ligand (curated, see the file's row in
-# data/ref/SOURCES.md). They are not read from inducedfit.targets, because that registry's own accession table
-# (reports/tables/cmp_targets.csv) is written downstream of this run table.
+# kinase reference runs: target, folder, uniprot, reference ligand (curated in data/ref/curation/).
+# They are not read from inducedfit.targets, because that registry's own accession table
+# (results/tables/cmp_targets.csv) is written downstream of this run table.
 KINASE_REFS_CSV = PATHS.root / "data" / "ref" / "curation" / "kinase_references.csv"
 
 
@@ -67,7 +67,7 @@ def analysable(n_scaffolds: int | None, n_noise_pairs: int | None) -> tuple[bool
     return rules.diversity_ok(n_scaffolds, n_noise_pairs), "; ".join(why)
 
 
-# The go/no-go rule of reports/stage1_report.md, as the one boolean primitive of inducedfit.rules.
+# The Stage 1 go/no-go rule, as the one boolean primitive of inducedfit.rules.
 go_rule = rules.go_rule
 
 

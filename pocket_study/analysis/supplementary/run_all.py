@@ -1,6 +1,6 @@
-"""Run every supplementary analysis and write results/supplementary/supplementary_summary.{json,md}.
+"""Run every supplementary analysis and write results/supplementary/supplementary_summary.json.
 
-Sections (letters match REPORT.md):
+Sections:
   a bootstrap       protein-clustered bootstrap CIs
   b paired_tests    Wilcoxon / exact McNemar / sign tests + Holm adjustment
   c discrimination  between-protein, within-protein and within-input decomposition

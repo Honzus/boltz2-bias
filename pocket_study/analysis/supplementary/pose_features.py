@@ -23,7 +23,7 @@ section a (same seed, so the same resampled proteins).
 The two features, this comparison and the clash rule were first made in the combined study, the
 sibling folder ``cross_study/`` of the submission repository
 (https://github.com/Honzus/ml-project-combined). Here they are recomputed with this repository's
-own functions; tests/test_pose_features.py checks that the numbers agree. The 0.25 angstrom cut-off
+own functions. The 0.25 angstrom cut-off
 of the clash rule was chosen in-sample there, so the rule is a sanity check and not a tuned
 method; the checks table below shows what other cut-offs give.
 
@@ -43,7 +43,7 @@ Writes, in results/supplementary/ (or --out):
         pose_features_clash_rule_checks.csv two checks of the clash rule, no bootstrap: its AUROC and that of
                                             confidence without GRIN1 (all but one severe clash are GRIN1
                                             samples), and the rule rebuilt with 7 overlap cut-offs
-        pose_features_summary.json          the same numbers as nested keys (read by analysis/claims.yaml)
+        pose_features_summary.json          the same numbers as nested keys
 
 Run::
 

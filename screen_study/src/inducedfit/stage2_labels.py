@@ -235,7 +235,7 @@ def label_rows(per_res: pd.DataFrame, moved: pd.DataFrame, *, variant: str, fram
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# W6: label variants and reliability (reports/stage2_preregistration.md §2 and §6). Every function below only
+# W6: label variants and reliability. Every function below only
 # selects or re-weights pairs and then calls ``recompute``; none changes how a label is computed.
 # ----------------------------------------------------------------------------------------------------------------
 SEED = 20261118

@@ -8,7 +8,7 @@ held-out protein. All 5 samples of a protein stay together, so the model is neve
 tested on a protein it has seen; this mimics meeting a new protein. Outputs go to
 --out-dir (held-out risk scores, comparison tables, final model .joblib).
 
-Implements the exact protocol in sampling/pocket_warning.md:
+Implements the zero-leakage pocket-warning protocol (see root README.md):
 - 300 ligand-bound samples across 15 proteins (2 ligands x 2 arms x 5 samples).
 - 4 prediction-time features: confidence_score, ligand_iptm, local_pocket_plddt,
   peer_pocket_rmsd_median.

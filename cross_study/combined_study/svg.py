@@ -190,7 +190,7 @@ def save_fig(out_dir: Path, name: str, svg_body: str, dpi: int = 240) -> Tuple[P
 
     Returns (svg path, png path). The png path is None if rsvg-convert is not installed. In that
     case an existing PNG is kept, and a warning is printed if the SVG text has changed, because
-    the PNG (which REPORT.md shows) is then out of date.
+    the PNG is then out of date.
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     svg_path = out_dir / f"{name}.svg"

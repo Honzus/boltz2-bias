@@ -1,7 +1,7 @@
 """Verify literature-mined induced-fit candidates with code, not memory (Stage 1, Phase 2b).
 
 Input: `data/ref/literature_candidates.json` (the miners' candidates, saved verbatim).
-Output: `reports/tables/literature_verification.csv`, one row per candidate x check x item.
+Output: `results/tables/literature_verification.csv`, one row per candidate x check x item.
 
 Checks (status PASS / FAIL; INFO rows are context and never decide anything):
   doi_resolves            Crossref knows the DOI.

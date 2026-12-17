@@ -11,7 +11,7 @@
 #   export SBATCH_ACCOUNT=ciirc SBATCH_PARTITION=l40s SBATCH_OUTPUT=$IFIT/logs/slurm_%x_%A_%a.out
 # The exact invocation on CIIRC clara is therefore
 #   sbatch --account=ciirc --partition=l40s \
-#          --output=/mnt/home_lustre/richtj28/ifit/logs/slurm_%x_%A_%a.out --array=1-3 slurm/run_target.sbatch
+#          --output="$IFIT/logs/slurm_%x_%A_%a.out" --array=1-3 slurm/run_target.sbatch
 # With none of them set, SLURM picks the cluster's default account and partition and writes slurm-%A_%a.out into
 # the directory sbatch was run from.
 #SBATCH --job-name=ifit-exp
@@ -19,11 +19,11 @@
 #SBATCH --mem=64G
 #SBATCH --time=12:00:00
 set -euo pipefail
-# CIIRC clara paths, used unless they are already exported (data tree, checkout, uv cache).
-IFIT=${IFIT:-/mnt/home_lustre/richtj28/ifit}
-REPO=${REPO:-/mnt/home_lustre/richtj28/ml-project2}
-export UV_CACHE_DIR=${UV_CACHE_DIR:-/mnt/home_lustre/richtj28/uv-cache}
+# Require IFIT=/path/to/data/tree; default REPO to the submit directory.
+: "${IFIT:?Export IFIT=/path/to/data/tree before submitting (see root README.md)}"
+REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK OPENBLAS_NUM_THREADS=$SLURM_CPUS_PER_TASK
+mkdir -p "$IFIT/raw" "$IFIT/results" "$IFIT/logs"
 cd "$REPO"
 row=$(grep -v '^#' slurm/expansion_targets.tsv | sed -n "${SLURM_ARRAY_TASK_ID}p")
 IFS=$'\t' read -r NAME ACC REF_FLAG REF_VALUE <<< "$row"

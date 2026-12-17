@@ -1,12 +1,12 @@
-"""Stage 1 supplement: closes the "partial" items of reports/stage1_checklist.md that can be computed from the
-finished result folders (no pipeline re-runs).
+"""Stage 1 supplement: computes robustness variants, pocket-intersection checks, chi1 switches, and per-residue
+profiles from the finished result folders (no pipeline re-runs).
 
-Targets: the 25 analysable targets of reports/tables/stage1_verdicts.csv (column ``folder`` under --results).
+Targets: the 25 analysable targets of results/tables/stage1_verdicts.csv (column ``folder`` under --results).
 The go/no-go rule is the PoC rule: (a) entry-bootstrap 2.5th percentile of S/F > 1, (b) >= 3 pocket residues with
 excess (signal p90 - floor p95) >= 1.0 Å. Default setting: core frame, 5 Å union pocket, all-atom.
 
 Writes
-  reports/tables/s1sup_robustness.csv     per target x variant: units, pairs, floor/signal medians, S/F + CI, moved
+  results/tables/s1sup_robustness.csv     per target x variant: units, pairs, floor/signal medians, S/F + CI, moved
                                           at 1.0 Å, rule (a), (b), pass. Variants:
                                             core_5            the default (self-check against stage1_verdicts.csv)
                                             pocket_5          pocket-alignment frame            (checklist B1)
@@ -17,13 +17,13 @@ Writes
                                                               200 draws of 10 units, full-ensemble floor per residue
                                                               (as pipeline._rarefied); S/F columns repeat core_5
                                                                                                 (checklist E4)
-  reports/tables/s1sup_intersection.csv   per target and cutoff: union / intersection pocket size, moved at 1.0 Å
+  results/tables/s1sup_intersection.csv   per target and cutoff: union / intersection pocket size, moved at 1.0 Å
                                           among intersection residues                          (checklist C1)
-  reports/tables/s1sup_chi1.csv           per target x residue: |Δχ1| noise floor p95, signal p90, excess (degrees)
-  reports/tables/s1sup_chi1_summary.csv   per target: residues with a chi1 switch (excess >= 60°)  (checklist D3)
-  reports/tables/stage1_per_residue_profiles.csv  every target's per-residue profile with its floor, moved flags and
+  results/tables/s1sup_chi1.csv           per target x residue: |Δχ1| noise floor p95, signal p90, excess (degrees)
+  results/tables/s1sup_chi1_summary.csv   per target: residues with a chi1 switch (excess >= 60°)  (checklist D3)
+  results/tables/stage1_per_residue_profiles.csv  every target's per-residue profile with its floor, moved flags and
                                           disorder flags                                       (deliverable)
-  reports/fig/stage1_per_residue_profiles.png     the same as small multiples, floor drawn in every panel
+  results/fig/stage1_per_residue_profiles.png     the same as small multiples, floor drawn in every panel
 
 Run: uv run python scripts/stage1_supplement.py [--results $IFIT/results]
      (--results defaults to inducedfit.config.PATHS.results, i.e. $IFIT/results when IFIT is set)

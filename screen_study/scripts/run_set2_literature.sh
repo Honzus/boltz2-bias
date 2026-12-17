@@ -10,11 +10,10 @@
 # (This is the launcher form of the queue that produced the LIT_* / KREF_* folders on 2026-11-10; the exact command of
 # every run is in its folder's command.txt.)
 set -u
-# Cluster entry point: the data tree and the uv cache are the CIIRC clara paths unless they are already exported.
-# Elsewhere export IFIT (and UV_CACHE_DIR) before the run; every other path in this file is repository-relative.
-IFIT=${IFIT:-/mnt/home_lustre/richtj28/ifit}
-export UV_CACHE_DIR=${UV_CACHE_DIR:-/mnt/home_lustre/richtj28/uv-cache}
-export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+# Export IFIT=/path/to/data/tree before running (holds raw/, results/, logs/).
+: "${IFIT:?Export IFIT=/path/to/data/tree before running (see root README.md)}"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-4}"
+mkdir -p "$IFIT/raw" "$IFIT/results" "$IFIT/logs"
 STATUS=$IFIT/logs/SET2_status.tsv
 
 TARGETS=()

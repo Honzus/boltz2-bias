@@ -1,7 +1,7 @@
 """Steps A–E for one target: from a UniProt accession and PDB IDs to pocket-shape metrics with a noise floor.
 
-What happens, in order (see ``docs/PIPELINE_SPEC.md``)
------------------------------------------------------
+What happens, in order
+----------------------
 1. **Entries.** Download each PDBe updated mmCIF, clean it (``structure.load_structure``), cut out every protein
    chain of the target in UniProt numbering (``structure.extract_chains``) and list its candidate ligands
    (``ligands.find_ligands``). A ligand is a candidate for every target chain it touches.

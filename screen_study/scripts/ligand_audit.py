@@ -8,7 +8,7 @@ organic fragment (>= 2 carbons) that could be a real fragment hit.
 
 Usage::
 
-    uv run python scripts/ligand_audit.py [--results-root $IFIT/results [results ...]] [--out reports/tables/ligand_audit.csv]
+    uv run python scripts/ligand_audit.py [--results-root $IFIT/results [results ...]] [--out results/tables/ligand_audit.csv]
 
 Both paths default to inducedfit.config.PATHS, i.e. to $IFIT/results when IFIT is set.
 """

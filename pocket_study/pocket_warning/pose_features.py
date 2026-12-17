@@ -20,8 +20,7 @@ The two features here look at the predicted ligand instead:
 Zero-leakage guarantee
 ----------------------
 Like features.py, this module reads ONLY predicted mmCIF structures. It never imports or reads
-experimental crystal structures, crystal residue masks, or crystal-derived labels. A test
-(tests/test_pose_features.py) inspects the source code of this file to enforce it.
+experimental crystal structures, crystal residue masks, or crystal-derived labels.
 
 How the two numbers are computed
 --------------------------------
@@ -32,7 +31,7 @@ Only heavy atoms (every atom except hydrogen) are used.
   the sum of their two radii apart.
 * Overlap of one protein atom and one ligand atom: ``0.75 * (radius_1 + radius_2) - distance``.
   A value above 0 means the two atoms are closer than 75% of the sum of their radii. This is the
-  distance rule of the PoseBusters checks (reference 3 in REPORT.md). The radii are the Bondi
+  distance rule of the PoseBusters checks (Buttenschoen et al., 2024). The radii are the Bondi
   values in ``BONDI_VDW_RADII``. The PoseBusters program itself was not run, and another radius
   table gives other overlaps.
 * max_vdw_overlap_A is the largest overlap over all protein-ligand atom pairs, or 0 if no pair

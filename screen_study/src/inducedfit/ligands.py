@@ -7,9 +7,9 @@ If we treated a glycerol as "the ligand" we would measure how the protein accomm
 cryo-protectant, which is meaningless for induced fit.
 
 We therefore use *positive* selection: a non-polymer residue counts as a ligand only when it
-passes every rule in `docs/PIPELINE_SPEC.md` (not water, not on the artifact list, at least 5
+passes every filter rule (not water, not on the artifact list, at least 5
 heavy atoms and 2 carbons, touching at least 2 polymer residues within 4 Å). The artifact list is
-the union of two curated community lists (BioLiP and PLINDER), see `data/ref/SOURCES.md`.
+the union of two curated community lists (BioLiP and PLINDER; see root README.md).
 
 The module also flags properties that act as covariates later on:
 
@@ -36,7 +36,7 @@ from scipy.spatial import cKDTree
 
 log = logging.getLogger(__name__)
 
-#: Repository-level reference data (see data/ref/SOURCES.md for provenance).
+#: Repository-level reference data (see root README.md for provenance).
 REF_DIR = Path(__file__).resolve().parents[2] / "data" / "ref"
 
 #: Distance (Å) used for every "is touching" decision in this module.

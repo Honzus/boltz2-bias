@@ -3,7 +3,7 @@
 Every analysable target of both sets is measured the same way, from its finished result folder only. Setting for
 every number: core frame, 5 Å union pocket, all-atom pocket RMSD.
 
-Per target (reports/tables/cmp_targets.csv):
+Per target (results/tables/cmp_targets.csv):
   * S/F = median signal / median pooled noise, with the entry-bootstrap 95% CI (floors.entry_bootstrap_sf, 2000 draws,
     seed 0); signal and floor medians; the pocket-level floor p95.
   * same-crystal-form S/F: floor = same entry + same ligand in the same space group; signal = different scaffold in
@@ -17,15 +17,15 @@ Per target (reports/tables/cmp_targets.csv):
 Self-checks: S/F equals summary.json signal_to_floor["all"] (all targets here use their own floor); the re-computed
 rarefied stats on the full ensemble are compared with summary.json (difference stored, warned if non-zero).
 
-Set tests (reports/tables/cmp_tests.csv): literature (a) vs LIT-PCBA (b), Mann-Whitney U (two-sided) and Cliff's delta
+Set tests (results/tables/cmp_tests.csv): literature (a) vs LIT-PCBA (b), Mann-Whitney U (two-sided) and Cliff's delta
 with a bootstrap CI over targets (2000 draws, seed 0), for: main (all analysable targets), control_ensemble_size,
 control_res_le_2.5, control_no_kinase_ref, control_one_per_family; plus context rows.
 
-Figures: reports/fig/cmp_sf_forest.png, cmp_metrics.png, cmp_controls.png. Section (written by hand from these tables): reports/sections/set_comparison.md.
+Figures: results/fig/cmp_sf_forest.png, cmp_metrics.png, cmp_controls.png.
 
-Run: uv run python scripts/set_comparison.py [--results $IFIT/results] [--tables reports/tables] [--from-table]
+Run: uv run python scripts/set_comparison.py [--results $IFIT/results] [--tables results/tables] [--from-table]
      (--results defaults to inducedfit.config.PATHS.results, i.e. $IFIT/results when IFIT is set;
-      --from-table re-uses reports/tables/cmp_targets.csv and only redoes tests, figures and the section)
+      --from-table re-uses results/tables/cmp_targets.csv and only redoes tests and figures)
 """
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ SET_COLOR = {"litpcba": C1, "literature": C2}
 SET_LABEL = {"litpcba": "LIT-PCBA", "literature": "Literature"}
 
 # LIT-PCBA targets have no family column anywhere; family groups use the literature table's vocabulary. Curated in
-# data/ref/curation/litpcba_family.csv (provenance in data/ref/SOURCES.md), and not read from inducedfit.targets:
+# data/ref/curation/litpcba_family.csv, and not read from inducedfit.targets:
 # that registry's family column comes from cmp_targets.csv, which this script writes.
 LITPCBA_FAMILY_CSV = ROOT / "data" / "ref" / "curation" / "litpcba_family.csv"
 

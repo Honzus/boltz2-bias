@@ -99,7 +99,7 @@ from combined_study.loading import ARMS, cohort_b_table, load_scores
 
 # --- Output files ---------------------------------------------------------------------------------
 
-# The file names are kept from the first version of the study, because REPORT.md cites them.
+# The file names are kept from the first version of the study for consistency across the pipeline.
 T1_CSV = "t1_benchmark_grounding_and_controls.csv"
 T2_CSV = "t2_matched_triple_master_and_sde.csv"
 T3_CSV = "t3_bridge_targets_reconciliation.csv"
@@ -158,7 +158,7 @@ IPTM_GATE_SELECTED = 0.98
 #
 # Every text is one long line on purpose: it can be searched for as a whole. A reworded text
 # changes the bytes of its table. That needs a deliberate update of results/MANIFEST.sha256
-# (docs/PIPELINE.md, step 8) and of the claims in claims.yaml that quote the text.
+# (via check_reproducible.py --write).
 # ==================================================================================================
 
 # --- t3, column `reconciliation_note`: the 4 proteins that are in both cohorts (key = Cohort A name)
@@ -168,7 +168,7 @@ T3_BRIDGE_NOTES: Dict[str, str] = {
     # 0.66->1.00: B:stage4_mitigation_m3_multimsa var_ratio_pc1 (GRIA2), msa_full_k5 -> pool_best_iptm_k15.
     #   The pool puts the samples of three MSA depths together (full, d64, d16).
     # Filled in: B:stage4_phase2_arms var_ratio_pc1 (GRIA2, ablation_2c_msa, arm msa_d16), the d16 arm alone.
-    # "s9": a section of the upstream stage4_failure_report.md.
+    # "s9": section 9 of the upstream floribau/ml-project2 stage4_failure_report.md.
     "GRIA2": "Consistent across cohorts: tracks crystal PC1, lowest decoy/cognate pocket-shift ratio of the 6 decoy targets (0.28x), and passes A/B switching in both step scales. The multi-MSA pool (full+d64+d16) var_PC1 gain (0.66->1.00; d16 alone {gria2_var_d16:.2f}) is exploratory and within upstream run-to-run drift (stage4_failure_report.md s9).",
     # prho=0.279: B:stage3_q2_per_residue prho_pred (MK14, atoms=all, variant=ident_matched).
     # 0.711, 1.34: B:stage4_subspace_pca abs_pearson_pc1, var_ratio_pc1 (MK14, atom_kind=ca).

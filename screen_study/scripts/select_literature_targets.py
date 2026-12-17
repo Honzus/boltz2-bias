@@ -2,10 +2,10 @@
 
 Inputs:  data/ref/literature_candidates.json, data/ref/curation/literature_curation.json (the per-candidate
          curation: tier, family group, moving residues in the paper's numbering and the reference entry),
-         reports/tables/literature_verification.csv (run scripts/verify_literature_targets.py first).
+         results/tables/literature_verification.csv (run scripts/verify_literature_targets.py first).
 Outputs: data/ref/literature_targets.csv        the selected set (columns fixed by the Phase 2b task);
-         reports/tables/literature_selection.csv one row per candidate: decision and reason;
-         reports/tables/literature_numbering.csv one row per named residue: paper number -> UniProt number,
+         results/tables/literature_selection.csv one row per candidate: decision and reason;
+         results/tables/literature_numbering.csv one row per named residue: paper number -> UniProt number,
                                                  and whether the UniProt residue type matches the paper's.
 
 Selection rules, applied in this order (all in code below):

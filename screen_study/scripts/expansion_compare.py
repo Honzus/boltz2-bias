@@ -10,7 +10,7 @@ floor is split by crystal form (space group): same entry (chain copies), same li
 group, same ligand in another entry of a different space group (the cross-crystal-form floor). Each run is analysed on
 all entries and on entries with resolution <= 2.5 Å.
 
-Writes reports/tables/exp_crystal_form.csv (S/F against crystal-form-matched floors, with CIs and moved counts), which
+Writes results/tables/exp_crystal_form.csv (S/F against crystal-form-matched floors, with CIs and moved counts), which
 final_verdicts.py uses as a self-check.
 
 Run: uv run python scripts/expansion_compare.py [--exp-root <results dir>]
@@ -76,7 +76,7 @@ def counts(res: Result, mk: dict) -> dict:
 def summary_rows(target: str, run: str, res_views: dict[str, Result], poc: pd.Series | None) -> tuple[list, list, list]:
     """``(per-view summary rows, per-comparison rows, per-noise-component rows)``.
 
-    Only the second list is written (to ``reports/tables/exp_crystal_form.csv``); :func:`main` discards the other
+    Only the second list is written (to ``results/tables/exp_crystal_form.csv``); :func:`main` discards the other
     two, so the ``rule_a_ci_lower_gt_1`` / ``rule_b_moved_1A_ge_3`` / ``above_floor`` / ``verdict`` columns and the
     noise-component medians below exist in memory only. The first list still carries the self-checks against the
     run's own ``summary.json``, which is why it is built at all.

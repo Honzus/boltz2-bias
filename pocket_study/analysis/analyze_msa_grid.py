@@ -3,7 +3,7 @@
 Compares across all four grid settings (for Seed 0, Seed 1 when present, and Seed 0+1 mean):
   1. Pocket diversity:
        - Rigid-core-aligned crystal-pocket pairwise C-alpha RMSD across all 45 inputs
-         (both mean of all C(5,2)=10 sample pairs and per-sample median-to-peers matching REPORT.md)
+         (both mean of all C(5,2)=10 sample pairs and per-sample median-to-peers)
        - Prediction-only non-pocket-aligned ``peer_pocket_rmsd_median`` on the 30 bound inputs
   2. Highest-confidence (rank 0) success rate (<= 2.0 A) on apo (/15), bound (/30), all (/45),
      plus Top-1 ``ligand_iptm`` and out-of-sample ``pocket_warning`` ML risk on bound (/30).
@@ -108,8 +108,8 @@ def compute_arm_geometry_diversity(
     For each input, every pair of its 5 samples is superposed on the rigid core and the pocket RMSD
     is measured. ``core_pair_mean_A`` is the mean over the 10 pairs; ``core_peer_median_mean_A``
     takes each sample's median RMSD to its 4 peers and averages those. The grid table averages
-    them over inputs as ``core_pair_mean_all45_A`` and ``core_peer_median_all45_A`` (columns are
-    explained in docs/PIPELINE.md, section 8).
+    them over inputs as ``core_pair_mean_all45_A`` and ``core_peer_median_all45_A`` (see root
+    README.md).
     """
     div_rows: List[Dict[str, object]] = []
     ab_shift_rows: List[Dict[str, object]] = []
@@ -269,7 +269,6 @@ def grid_master_rows(
     (rank0_*, iptm_*, oracle_*); selection and sampling misses; raw error rates; the two-ligand
     preference counts of 15 proteins (both_own, both_same, swap_or_tie, and the 0.05 A tie band);
     the predicted rank-0 A-vs-B shift; mean rank-0 confidence and ligand_iptm of the bound inputs.
-    docs/PIPELINE.md, section 8, explains each column.
     """
     master_rows: List[Dict[str, object]] = []
     for arm, seed, msa_depth, step_scale, _, _ in arms:

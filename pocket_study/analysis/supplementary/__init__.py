@@ -1,1 +1,1 @@
-"""Supplementary statistics and robustness checks that back every number quoted in REPORT.md."""
+"""Supplementary statistics and robustness checks for the 15-protein Boltz-2 pocket study."""

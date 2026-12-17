@@ -11,7 +11,7 @@ maintained by PDBe, provides it: PDBe's ``*_updated.cif.gz`` files carry per-ato
 ``_atom_site.pdbx_sifts_xref_db_acc/num/res``, and the ``_pdbx_sifts_xref_db`` category maps every
 SEQRES position, including disordered residues that have no coordinates.
 
-Cleaning applied by :func:`load_structure` (see ``docs/PIPELINE_SPEC.md``):
+Cleaning applied by :func:`load_structure`:
 
 - **Model 1 only.** NMR and multi-model entries have several coordinate sets; the first one is used.
 - **Selenomethionine.** Proteins are often expressed with selenium in place of methionine sulphur

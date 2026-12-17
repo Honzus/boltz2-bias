@@ -18,7 +18,7 @@ This module reads ONLY predicted mmCIF structures and their matching Boltz
 confidence JSON files. It never imports or reads experimental crystal
 structures, crystal pocket/core residue masks, or crystal-derived RMSD labels.
 
-The four prediction-time features (see sampling/pocket_warning.md):
+The four prediction-time features:
 1. confidence_score        : Overall Boltz confidence from confidence_*.json
 2. ligand_iptm             : Ligand-interface confidence from confidence_*.json
 3. local_pocket_plddt      : Mean C-alpha pLDDT (CIF B_iso_or_equiv) of protein

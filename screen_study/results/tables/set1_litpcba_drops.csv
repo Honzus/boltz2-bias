@@ -1,0 +1,34 @@
+target,reason,n
+ADRB2,no candidate ligand touches it,2
+ALDH1,no ligand overlaps the reference site,17
+ALDH1,no candidate ligand touches it,1
+ALDH1_5L2OSITE,no ligand overlaps the reference site,9
+ALDH1_5L2OSITE,no candidate ligand touches it,1
+ESR1,cannot be superposed on frame chain <unit>,135
+ESR1,no candidate ligand touches it,21
+ESR1,no polymer chain maps to PN,1
+ESR1,<pdb>: no _atom_site SIFTS columns; is this a PDBe *_updated.cif file?,1
+FEN1,no candidate ligand touches it,13
+GBA,no candidate ligand touches it,46
+GBA,no ligand overlaps the reference site,15
+IDH1,no ligand overlaps the reference site,100
+IDH1,no candidate ligand touches it,8
+IDH1_site2,no ligand overlaps the reference site,116
+IDH1_site2,no candidate ligand touches it,8
+KAT2A,cannot be superposed on frame chain <unit>,4
+KAT2A_BRD,cannot be superposed on frame chain <unit>,46
+MAPK1,no candidate ligand touches it,10
+MAPK1,no ligand overlaps the reference site,4
+MTORC1_FRB,no ligand overlaps the reference site,11
+MTORC1_FRB,no polymer chain maps to PN,1
+MTORC1_kinase,no ligand overlaps the reference site,24
+MTORC1_kinase,no polymer chain maps to PN,1
+PKM2,no ligand overlaps the reference site,151
+PKM2,no candidate ligand touches it,29
+PPARG,no candidate ligand touches it,112
+PPARG,no ligand overlaps the reference site,20
+TP53,no candidate ligand touches it,329
+TP53,no ligand overlaps the reference site,38
+TP53,cannot be superposed on frame chain <unit>,11
+TP53,no polymer chain maps to PN,4
+VDR,no candidate ligand touches it,7

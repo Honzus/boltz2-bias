@@ -20,7 +20,7 @@ Per target:
   (i) the same space group and (ii) the same pocket-mutation string. If literature residues move only across
   crystal forms or only between differently mutated constructs, the motion is confounded.
 
-Writes reports/tables/annotation_check.csv (one row per target) and reports/tables/annotation_check_residues.csv
+Writes results/tables/annotation_check.csv (one row per target) and results/tables/annotation_check_residues.csv
 (one row per target x literature residue, and per pipeline-flagged residue the paper does not name).
 
 Run: uv run python scripts/annotation_check.py [--results $IFIT/results]
@@ -46,8 +46,8 @@ MUT = re.compile(r"[A-Z](\d+)[A-Z]")
 MIN_LIT_MOVED = 3  # literature residues moved at 1 A needed before the crystal-form / mutation split is judged
 
 # --------------------------------------------------------------------------------------------- literature residues
-# The curated literature facts live in data/ref/curation/annotation_literature.json (provenance in
-# data/ref/SOURCES.md), not in this script: per target the literature residues (SPECS), the conformational states
+# The curated literature facts live in data/ref/curation/annotation_literature.json (see root README.md),
+# not in this script: per target the literature residues (SPECS), the conformational states
 # and the trigger the papers name (STATES, TRIGGER), the confounds earlier reports documented (KNOWN, cited and not
 # re-measured here) and whether the paper's contrast can appear in the ensemble at all (CONTRAST). The file's target
 # order is the row order of both tables below.
@@ -68,7 +68,7 @@ TRIGGER = {n: d["trigger"] for n, d in LITERATURE.items()}
 KNOWN = {n: d["known_confound"] for n, d in LITERATURE.items() if "known_confound" in d}
 CONTRAST = {n: d["contrast"] for n, d in LITERATURE.items() if "contrast" in d}
 # Run folder and accession per target, from the two *input* tables the runs were launched from, never from
-# reports/tables/stage1_verdicts.csv: this script is step 2 of the Stage 1 regeneration order and the verdicts file
+# results/tables/stage1_verdicts.csv: this script is step 2 of the Stage 1 regeneration order and the verdicts file
 # is written by step 4 (scripts/final_verdicts.py), so reading the registry here would be a backwards dependency.
 # A literature target (data/ref/literature_targets.csv) ran as LIT_<name>, a LIT-PCBA target
 # (data/ref/curation/litpcba_targets.csv) as EXP_<name>.

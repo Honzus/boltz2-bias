@@ -5,7 +5,7 @@ What it does
     is relative to the repository. The three registries below name the proteins of the study.
 
 Reads   nothing itself. The inputs are in data/: a copy of the files this study needs from the
-        two upstream repositories (see data/cohort_a/SOURCE.md and data/cohort_b/SOURCE.md).
+        two upstream repositories (see root README.md).
 Writes  nothing itself. Outputs go to results/, or to another directory if one is given
         (`python -m combined_study.run_all --out-dir DIR`).
 

@@ -25,9 +25,7 @@ What it does
 
     The features must not use the experimental answer (the crystal reference or any label
     derived from it), otherwise a warning method built on them would be cheating. This module
-    therefore opens only predicted files. Two tests check that: tests/test_clash_features.py
-    scans this source file for imports and names that would give access to the answer, and
-    tests/test_file_access.py records which files the code opens when it runs.
+    therefore opens only predicted files.
 
 Words used below
     Angstrom (A)       unit of length, 1e-10 m; a carbon-carbon bond is about 1.5 A long.

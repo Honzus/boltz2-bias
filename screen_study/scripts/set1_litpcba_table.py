@@ -3,7 +3,7 @@
 Usage (from the repository root)::
 
     uv run python scripts/set1_litpcba_table.py [--results $IFIT/results] [--logs $IFIT/logs]
-                                               [--out-dir reports/tables]
+                                               [--out-dir results/tables]
 
 Every path defaults to inducedfit.config.PATHS, i.e. to $IFIT when that is set.
 
@@ -13,10 +13,10 @@ Reads, per target, only files the runs wrote:
   logs/SET1_status.tsv (exit codes), logs/pocket_extras_EXP_<T>.log (extras problems)
 
 Writes
-  reports/tables/set1_litpcba_runs.csv   target, folder, uniprot, status, error, n_search_hits, n_units, n_entries,
+  results/tables/set1_litpcba_runs.csv   target, folder, uniprot, status, error, n_search_hits, n_units, n_entries,
       n_scaffolds, n_noise_pairs, core_converged, n_core, wall_time, peak_rss_gb, sf_all, n_moved, analysable, reason,
       then floor_median_all, signal_median_all, sf_source, n_pocket, extras_status (extra context columns).
-  reports/tables/set1_litpcba_drops.csv  target, reason, n: DROP lines of run.log grouped by reason (numbers masked).
+  results/tables/set1_litpcba_drops.csv  target, reason, n: DROP lines of run.log grouped by reason (numbers masked).
 
 Setting for every number: core frame, 5 A union pocket, all-atom. sf_all = summary.json signal_to_floor["all"];
 n_moved = residues with excess (signal_p90 - floor_p95) >= 1.0 A in per_residue_core_5.csv.
@@ -45,12 +45,12 @@ class Target(NamedTuple):
     uniprot: str
 
 
-# The 18 LIT-PCBA target sites of set 1, in table row order, read from data/ref/curation/litpcba_targets.csv
-# (provenance in data/ref/SOURCES.md). ALDH1_5L2OSITE, IDH1_site2, KAT2A_BRD and the two MTORC1 sites are second
+# The 18 LIT-PCBA target sites of set 1, in table row order, read from data/ref/curation/litpcba_targets.csv.
+# ALDH1_5L2OSITE, IDH1_site2, KAT2A_BRD and the two MTORC1 sites are second
 # sites of one protein, each defined by its own LIT-PCBA template ligand (reference mol2s in
 # scripts/run_set1_litpcba.sh). Originally the TARGETS list of the PoC script litpcba_shipped.py (commit bf20d54).
 # Eight of the 18 fail the diversity filter below and so never reach inducedfit.targets, whose own accession table
-# (reports/tables/cmp_targets.csv) is in any case written downstream of this run table.
+# (results/tables/cmp_targets.csv) is in any case written downstream of this run table.
 TARGETS_CSV = ROOT / "data" / "ref" / "curation" / "litpcba_targets.csv"
 
 

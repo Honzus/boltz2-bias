@@ -1,6 +1,6 @@
 """Find and download PDB structures of one protein, plus the metadata we filter and stratify on.
 
-Three public services are used (see `docs/PIPELINE_SPEC.md`, "Data sources"):
+Three public services are used:
 
 - **RCSB Search v2** answers "which PDB entries contain this UniProt protein?". We ask for X-ray
   entries only (cryo-EM/NMR models have very different coordinate error) that have at least one

@@ -21,7 +21,7 @@ one figure and returns the list of files it wrote. fig_task and fig_flexibility
 are schematics (drawings with no data) and take only the output folder. Nothing
 is drawn when this module is imported.
 
-Needs only the Python standard library and the system tool rsvg-convert.
+Needs only the Python standard library; PNG/PDF rendering uses rsvg-convert when installed (skipped with a warning otherwise).
 Every plotted number is read from these files under the upstream folder
 (paths relative to it, then the function or functions that read the file):
 
@@ -47,7 +47,9 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -126,7 +128,7 @@ class Svg:
         """Write <out_dir>/<name>.<format> for every requested format and return the paths.
 
         The SVG is always written (rsvg-convert reads it to make the PDF and PNG);
-        it is kept only if "svg" is in formats.
+        if rsvg-convert is not installed, PDF/PNG rendering is skipped with a warning.
         """
         out_dir = Path(out_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -139,6 +141,13 @@ class Svg:
         written: list[Path] = []
         if "svg" in formats:
             written.append(svg)
+        need_raster = [f for f in formats if f in ("pdf", "png")]
+        if need_raster and shutil.which("rsvg-convert") is None:
+            print(
+                f"WARNING: rsvg-convert not found; wrote {svg} and skipped {'/'.join(need_raster)} rendering.",
+                file=sys.stderr,
+            )
+            return written or [svg]
         if "pdf" in formats:
             pdf = out_dir / f"{name}.pdf"
             subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(pdf), str(svg)], check=True)

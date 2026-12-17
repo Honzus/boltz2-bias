@@ -19,7 +19,7 @@ all-atom pocket RMSD.
 * **Final class**: "clear pass" (both rules pass, no flag), "pass, flagged" (PoC rule passes, but the same-form rule
   fails or a flag is set), "not above floor" (PoC rule fails).
 
-Writes reports/tables/stage1_verdicts.csv and reports/fig/stage1_verdicts.png.
+Writes results/tables/stage1_verdicts.csv and results/fig/stage1_verdicts.png.
 
 Run: uv run python scripts/final_verdicts.py [--results $IFIT/results]
      (every path defaults to inducedfit.config.PATHS, i.e. $IFIT when it is set)
@@ -43,7 +43,7 @@ THIN_FLOOR = 10  # noise pairs
 CLEAR, FLAGGED, NOT_ABOVE = "clear pass", "pass, flagged", "not above floor"
 
 # Confounds documented in earlier reports for targets the annotation check did not cover (no literature residue
-# list), and the context notes: curated in data/ref/curation/ (provenance in data/ref/SOURCES.md), cited and not
+# list), and the context notes: curated in data/ref/curation/, cited and not
 # re-measured. Targets in neither file and not in annotation_check.csv carry no known confound, but were checked less.
 CONFOUNDS_CSV = ROOT / "data" / "ref" / "curation" / "verdict_confounds.csv"
 NOTES_CSV = ROOT / "data" / "ref" / "curation" / "verdict_notes.csv"

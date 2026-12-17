@@ -161,7 +161,7 @@ def check_against_manifest(check_inputs: bool, results_dir: Optional[Path]) -> b
     if differs or missing or unlisted:
         return False
     if float_noise:
-        print(f"the other {len(float_noise)} are numerically equal to the committed files (see README.md section 8)")
+        print(f"the other {len(float_noise)} are numerically equal to the committed files (see root README.md)")
     else:
         print("all files match")
     return True

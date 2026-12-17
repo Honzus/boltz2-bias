@@ -186,8 +186,7 @@ def moved_counts(res_pair: np.ndarray, pairs: pd.DataFrame, residues: list[int],
                  noise_mask: np.ndarray | None = None, signal_mask: np.ndarray | None = None,
                  margins: tuple[float, ...] = (0.5, 1.0)) -> tuple[pd.DataFrame, dict[float, int]]:
     """Per-residue ``noise.moved_residues`` on the kept pairs, plus the number of residues whose excess
-    (signal p90 - floor p95) is >= each margin (decidable residues only; the PoC rule's definition,
-    ``reports/stage1_report.md``, TL;DR)."""
+    (signal p90 - floor p95) is >= each margin (decidable residues only; the Stage 1 PoC rule)."""
     per_res = noise.moved_residues(res_pair, restrict_pairs(pairs, noise_mask, signal_mask), residues=residues)
     ex = per_res["excess"].to_numpy(float)
     dec = np.isfinite(ex)

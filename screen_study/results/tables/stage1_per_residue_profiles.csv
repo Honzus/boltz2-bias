@@ -1,0 +1,1259 @@
+target,set,final_class,unp_num,resname,n_obs,missing_frac,floor_p95,floor_source,signal_p90,excess,moved,disorder_switch,ligand_linked,moved_1p0
+BACE1,literature,clear pass,70,LYS,649,0.001538,3.888,target,4.845,0.9569,True,True,False,False
+BACE1,literature,clear pass,71,SER,649,0.001538,4.123,target,5.206,1.082,True,True,False,True
+BACE1,literature,clear pass,72,GLY,649,0.001538,0.6708,target,1.614,0.9428,True,True,False,False
+BACE1,literature,clear pass,73,GLN,650,0,1.266,target,1.503,0.2368,False,False,False,False
+BACE1,literature,clear pass,74,GLY,650,0,0.3393,target,0.7621,0.4228,False,False,False,False
+BACE1,literature,clear pass,75,TYR,650,0,0.3098,target,0.5471,0.2373,False,False,False,False
+BACE1,literature,clear pass,91,LEU,650,0,0.5094,target,0.8591,0.3497,False,False,False,False
+BACE1,literature,clear pass,92,VAL,650,0,0.5518,target,1.304,0.752,True,False,False,False
+BACE1,literature,clear pass,93,ASP,650,0,0.3067,target,0.4601,0.1534,False,False,False,False
+BACE1,literature,clear pass,94,THR,650,0,0.2878,target,0.3215,0.0337,False,False,False,False
+BACE1,literature,clear pass,95,GLY,650,0,0.3,target,0.3866,0.08657,False,False,False,False
+BACE1,literature,clear pass,96,SER,650,0,0.3137,target,0.3822,0.06851,False,False,False,False
+BACE1,literature,clear pass,97,SER,650,0,0.3158,target,0.3445,0.02867,False,False,False,False
+BACE1,literature,clear pass,98,ASN,650,0,0.4628,target,0.5309,0.06811,False,False,False,False
+BACE1,literature,clear pass,100,ALA,650,0,0.2635,target,0.5718,0.3083,False,False,False,False
+BACE1,literature,clear pass,108,PHE,650,0,0.6039,target,1.222,0.6178,True,False,False,False
+BACE1,literature,clear pass,129,TYR,650,0,2.901,target,3.307,0.4055,False,False,False,False
+BACE1,literature,clear pass,130,VAL,650,0,0.5933,target,2.113,1.52,True,False,False,True
+BACE1,literature,clear pass,131,PRO,650,0,0.6913,target,3.248,2.556,True,False,False,True
+BACE1,literature,clear pass,132,TYR,646,0.006154,0.9965,target,4.749,3.752,True,True,False,True
+BACE1,literature,clear pass,133,THR,633,0.02615,1.509,target,4.906,3.397,True,True,False,True
+BACE1,literature,clear pass,134,GLN,630,0.03077,3.102,target,5.787,2.685,True,True,True,True
+BACE1,literature,clear pass,135,GLY,634,0.02462,0.8304,target,3.449,2.618,True,True,True,True
+BACE1,literature,clear pass,136,LYS,650,0,1.635,target,3.662,2.027,True,False,False,True
+BACE1,literature,clear pass,137,TRP,650,0,0.5367,target,1.086,0.5497,True,False,False,False
+BACE1,literature,clear pass,167,ASP,650,0,1.007,target,1.748,0.7411,True,False,False,False
+BACE1,literature,clear pass,168,LYS,650,0,1.852,target,1.868,0.01602,False,False,False,False
+BACE1,literature,clear pass,169,PHE,650,0,0.4386,target,0.9991,0.5605,True,False,False,False
+BACE1,literature,clear pass,170,PHE,650,0,0.4715,target,0.7754,0.3038,False,False,False,False
+BACE1,literature,clear pass,171,ILE,650,0,0.8633,target,1.365,0.5022,True,False,False,False
+BACE1,literature,clear pass,174,SER,650,0,1.274,target,2.425,1.152,True,False,False,True
+BACE1,literature,clear pass,176,TRP,650,0,0.4536,target,0.6651,0.2115,False,False,False,False
+BACE1,literature,clear pass,179,ILE,650,0,0.4002,target,1.468,1.068,True,False,False,True
+BACE1,literature,clear pass,181,GLY,650,0,0.2402,target,0.2884,0.04825,False,False,False,False
+BACE1,literature,clear pass,187,ILE,650,0,0.3396,target,0.4695,0.1299,False,False,False,False
+BACE1,literature,clear pass,188,ALA,650,0,0.3043,target,0.4264,0.1221,False,False,False,False
+BACE1,literature,clear pass,189,ARG,650,0,1.681,target,2.059,0.3785,False,False,False,False
+BACE1,literature,clear pass,231,VAL,608,0.06462,1.538,target,7.349,5.812,True,True,True,True
+BACE1,literature,clear pass,259,TYR,650,0,0.36,target,0.4919,0.1318,False,False,False,False
+BACE1,literature,clear pass,285,LYS,650,0,0.5055,target,0.7465,0.241,False,False,False,False
+BACE1,literature,clear pass,287,ILE,650,0,0.3188,target,0.3859,0.06713,False,False,False,False
+BACE1,literature,clear pass,289,ASP,650,0,0.3083,target,0.5423,0.2339,False,False,False,False
+BACE1,literature,clear pass,290,SER,650,0,0.3445,target,0.4588,0.1143,False,False,False,False
+BACE1,literature,clear pass,291,GLY,650,0,0.3149,target,0.6885,0.3736,False,False,False,False
+BACE1,literature,clear pass,292,THR,650,0,0.3948,target,0.7074,0.3126,False,False,False,False
+BACE1,literature,clear pass,293,THR,650,0,0.4416,target,0.779,0.3373,False,False,False,False
+BACE1,literature,clear pass,294,ASN,650,0,0.5087,target,0.8492,0.3405,False,False,False,False
+BACE1,literature,clear pass,296,ARG,650,0,1.092,target,1.476,0.3835,False,False,False,False
+BACE1,literature,clear pass,324,LEU,649,0.001538,1.363,target,2.313,0.9495,True,True,False,False
+BACE1,literature,clear pass,325,GLY,649,0.001538,0.9334,target,2.12,1.186,True,True,False,True
+BACE1,literature,clear pass,326,GLU,649,0.001538,1.716,target,3.424,1.708,True,True,False,True
+BACE1,literature,clear pass,368,ARG,650,0,2.216,target,3.767,1.551,True,False,False,True
+BACE1,literature,clear pass,382,LYS,650,0,2.191,target,2.717,0.5258,True,False,False,False
+BACE1,literature,clear pass,386,SER,650,0,0.749,target,1.018,0.2685,False,False,False,False
+BACE1,literature,clear pass,387,GLN,650,0,1.342,target,1.637,0.2953,False,False,False,False
+BACE1,literature,clear pass,388,SER,650,0,0.5533,target,0.8649,0.3116,False,False,False,False
+BACE1,literature,clear pass,389,SER,650,0,0.7528,target,1.111,0.3581,False,False,False,False
+BACE1,literature,clear pass,390,THR,650,0,1.13,target,1.147,0.01669,False,False,False,False
+BACE1,literature,clear pass,391,GLY,650,0,0.3659,target,0.6933,0.3274,False,False,False,False
+BACE1,literature,clear pass,393,VAL,650,0,0.3482,target,0.5211,0.173,False,False,False,False
+BACE1,literature,clear pass,396,ALA,650,0,0.5193,target,1.045,0.5253,True,False,False,False
+BACE1,literature,clear pass,397,VAL,650,0,1.46,target,2.128,0.6675,True,False,False,False
+BACE1,literature,clear pass,400,GLU,650,0,0.8744,target,0.9214,0.04698,False,False,False,False
+DOT1L,literature,clear pass,126,ASN,36,0.2,4.987,target,5.919,0.9322,True,True,True,False
+DOT1L,literature,clear pass,127,ASN,33,0.2667,4.395,target,8.841,4.446,True,True,True,True
+DOT1L,literature,clear pass,128,TYR,32,0.2889,1.445,target,10.24,8.798,True,True,True,True
+DOT1L,literature,clear pass,129,GLU,34,0.2444,1.718,target,13,11.29,True,True,True,True
+DOT1L,literature,clear pass,130,PRO,35,0.2222,0.7861,target,14.89,14.11,True,True,True,True
+DOT1L,literature,clear pass,131,PHE,36,0.2,1.781,target,17.56,15.78,True,True,True,True
+DOT1L,literature,clear pass,132,SER,38,0.1556,3.46,target,16.14,12.68,True,True,True,True
+DOT1L,literature,clear pass,133,PRO,38,0.1556,2.429,target,16.78,14.35,True,True,True,True
+DOT1L,literature,clear pass,134,GLU,38,0.1556,3.726,target,17.36,13.63,True,True,True,True
+DOT1L,literature,clear pass,135,VAL,38,0.1556,4.067,target,15.45,11.38,True,True,True,True
+DOT1L,literature,clear pass,136,TYR,38,0.1556,3.429,target,11.47,8.045,True,True,True,True
+DOT1L,literature,clear pass,137,GLY,41,0.08889,3.62,target,12.66,9.043,True,True,False,True
+DOT1L,literature,clear pass,138,GLU,44,0.02222,5.301,target,9.954,4.652,True,True,False,True
+DOT1L,literature,clear pass,139,THR,45,0,2.936,target,7.603,4.666,True,False,False,True
+DOT1L,literature,clear pass,140,SER,45,0,1.304,target,2.367,1.063,True,False,False,True
+DOT1L,literature,clear pass,143,LEU,45,0,1.624,target,1.922,0.2975,False,False,False,False
+DOT1L,literature,clear pass,144,VAL,45,0,0.8094,target,0.8714,0.06196,False,False,False,False
+DOT1L,literature,clear pass,147,MET,45,0,1.925,target,3.316,1.391,True,False,False,True
+DOT1L,literature,clear pass,161,ASP,45,0,0.1977,target,0.6781,0.4804,False,False,False,False
+DOT1L,literature,clear pass,162,LEU,45,0,0.2372,target,0.4852,0.2479,False,False,False,False
+DOT1L,literature,clear pass,163,GLY,45,0,0.2382,target,0.5515,0.3133,False,False,False,False
+DOT1L,literature,clear pass,164,SER,45,0,0.227,target,0.5854,0.3584,False,False,False,False
+DOT1L,literature,clear pass,165,GLY,45,0,0.3139,target,0.4815,0.1676,False,False,False,False
+DOT1L,literature,clear pass,166,VAL,45,0,0.3051,target,0.6361,0.3311,False,False,False,False
+DOT1L,literature,clear pass,167,GLY,45,0,0.3528,target,0.5047,0.152,False,False,False,False
+DOT1L,literature,clear pass,168,GLN,45,0,0.9844,target,2.058,1.074,True,False,False,True
+DOT1L,literature,clear pass,169,VAL,45,0,0.3222,target,0.679,0.3567,False,False,False,False
+DOT1L,literature,clear pass,185,VAL,45,0,0.19,target,0.461,0.271,False,False,False,False
+DOT1L,literature,clear pass,186,GLU,45,0,0.2639,target,0.8717,0.6078,True,False,False,False
+DOT1L,literature,clear pass,187,LYS,45,0,0.8508,target,1.596,0.7449,True,False,False,False
+DOT1L,literature,clear pass,188,ALA,45,0,0.3788,target,1.031,0.652,True,False,False,False
+DOT1L,literature,clear pass,191,PRO,45,0,0.3997,target,0.8759,0.4761,False,False,False,False
+DOT1L,literature,clear pass,221,GLY,45,0,0.3209,target,0.4988,0.1779,False,False,False,False
+DOT1L,literature,clear pass,222,ASP,45,0,0.3549,target,0.6391,0.2842,False,False,False,False
+DOT1L,literature,clear pass,223,PHE,45,0,0.3359,target,0.5058,0.1699,False,False,False,False
+DOT1L,literature,clear pass,224,LEU,45,0,0.5579,target,0.722,0.1641,False,False,False,False
+DOT1L,literature,clear pass,239,PHE,45,0,0.2631,target,3.44,3.177,True,False,False,True
+DOT1L,literature,clear pass,240,VAL,45,0,0.2952,target,0.5202,0.2251,False,False,False,False
+DOT1L,literature,clear pass,241,ASN,45,0,0.2941,target,0.8897,0.5956,True,False,False,False
+DOT1L,literature,clear pass,242,ASN,45,0,0.3785,target,0.9068,0.5284,True,False,False,False
+DOT1L,literature,clear pass,243,PHE,45,0,3.51,target,1.372,-2.138,False,False,False,False
+DOT1L,literature,clear pass,244,ALA,45,0,0.9186,target,1.306,0.3875,False,False,False,False
+DOT1L,literature,clear pass,245,PHE,45,0,0.8908,target,1.586,0.6953,True,False,False,False
+DOT1L,literature,clear pass,249,VAL,45,0,0.4849,target,0.6892,0.2043,False,False,False,False
+DOT1L,literature,clear pass,267,VAL,45,0,0.3821,target,1.388,1.006,True,False,False,True
+DOT1L,literature,clear pass,268,SER,45,0,0.3853,target,0.721,0.3357,False,False,False,False
+DOT1L,literature,clear pass,269,SER,45,0,0.5827,target,1.012,0.4297,False,False,False,False
+DOT1L,literature,clear pass,309,PRO,43,0.04444,5.748,target,4.683,-1.065,False,True,False,False
+DOT1L,literature,clear pass,310,VAL,45,0,3.112,target,4.089,0.977,True,False,False,False
+DOT1L,literature,clear pass,311,SER,45,0,1.769,target,2.707,0.9386,True,False,False,False
+DOT1L,literature,clear pass,312,TYR,45,0,3.783,target,5.744,1.961,True,False,False,True
+DOT1L,literature,clear pass,313,TYR,45,0,0.7158,target,0.975,0.2592,False,False,False,False
+ABL1,literature,clear pass,246,HIS,90,0,4.385,target,4.529,0.1441,False,False,False,False
+ABL1,literature,clear pass,247,LYS,89,0.01111,2.514,target,3.477,0.9633,True,True,False,False
+ABL1,literature,clear pass,248,LEU,89,0.01111,1.668,target,2.76,1.092,True,True,False,True
+ABL1,literature,clear pass,249,GLY,75,0.1667,2.844,target,5.009,2.166,True,True,True,True
+ABL1,literature,clear pass,250,GLY,76,0.1556,4.432,target,7.163,2.731,True,True,True,True
+ABL1,literature,clear pass,251,GLY,74,0.1778,3.444,target,7.196,3.752,True,True,True,True
+ABL1,literature,clear pass,252,GLN,71,0.2111,3.05,target,10.18,7.133,True,True,True,True
+ABL1,literature,clear pass,253,TYR,74,0.1778,2.269,target,10.87,8.601,True,True,True,True
+ABL1,literature,clear pass,254,GLY,79,0.1222,2.579,target,4.607,2.028,True,True,True,True
+ABL1,literature,clear pass,255,GLU,88,0.02222,3.428,target,4.238,0.8104,True,True,False,False
+ABL1,literature,clear pass,256,VAL,89,0.01111,1.722,target,2.416,0.6936,True,True,False,False
+ABL1,literature,clear pass,258,GLU,90,0,1.64,target,2.222,0.5819,True,False,False,False
+ABL1,literature,clear pass,269,ALA,90,0,0.9099,target,1.629,0.7196,True,False,False,False
+ABL1,literature,clear pass,270,VAL,90,0,1.373,target,2.176,0.8029,True,False,False,False
+ABL1,literature,clear pass,271,LYS,90,0,2.143,target,2.972,0.8294,True,False,False,False
+ABL1,literature,clear pass,282,GLU,89,0.01111,3.943,target,6.125,2.182,True,True,False,True
+ABL1,literature,clear pass,283,PHE,89,0.01111,2.291,target,4.638,2.347,True,True,False,True
+ABL1,literature,clear pass,285,LYS,89,0.01111,3.86,target,5.078,1.218,True,True,False,True
+ABL1,literature,clear pass,286,GLU,89,0.01111,4.005,target,5.911,1.907,True,True,False,True
+ABL1,literature,clear pass,287,ALA,89,0.01111,1.529,target,2.911,1.382,True,True,False,True
+ABL1,literature,clear pass,289,VAL,89,0.01111,1.684,target,3.039,1.355,True,True,False,True
+ABL1,literature,clear pass,290,MET,89,0.01111,1.278,target,3.618,2.34,True,True,False,True
+ABL1,literature,clear pass,293,ILE,89,0.01111,1.848,target,1.895,0.04718,False,True,False,False
+ABL1,literature,clear pass,298,LEU,90,0,0.5467,target,0.6249,0.07827,False,False,False,False
+ABL1,literature,clear pass,299,VAL,90,0,1.23,target,1.569,0.3393,False,False,False,False
+ABL1,literature,clear pass,301,LEU,90,0,1.203,target,2.736,1.533,True,False,False,True
+ABL1,literature,clear pass,313,ILE,90,0,1.652,target,2.682,1.031,True,False,False,True
+ABL1,literature,clear pass,314,ILE,90,0,1.291,target,2.333,1.042,True,False,False,True
+ABL1,literature,clear pass,315,THR,90,0,1.172,target,1.865,0.6937,True,False,False,False
+ABL1,literature,clear pass,316,GLU,90,0,1.33,target,1.729,0.3994,False,False,False,False
+ABL1,literature,clear pass,317,PHE,90,0,0.8273,target,1.372,0.5444,True,False,False,False
+ABL1,literature,clear pass,318,MET,90,0,1.173,target,1.244,0.07139,False,False,False,False
+ABL1,literature,clear pass,319,THR,90,0,1.456,target,1.629,0.1729,False,False,False,False
+ABL1,literature,clear pass,320,TYR,90,0,0.8069,target,1.098,0.291,False,False,False,False
+ABL1,literature,clear pass,321,GLY,90,0,0.4787,target,0.6667,0.1879,False,False,False,False
+ABL1,literature,clear pass,322,ASN,90,0,1.151,target,1.177,0.02666,False,False,False,False
+ABL1,literature,clear pass,325,ASP,90,0,0.6072,target,0.6432,0.03606,False,False,False,False
+ABL1,literature,clear pass,326,TYR,90,0,0.5922,target,0.6314,0.03919,False,False,False,False
+ABL1,literature,clear pass,329,GLU,90,0,1.032,target,0.9778,-0.05434,False,False,False,False
+ABL1,literature,clear pass,354,LEU,90,0,1.344,target,1.326,-0.01768,False,False,False,False
+ABL1,literature,clear pass,359,PHE,90,0,2.691,target,2.793,0.1019,False,False,False,False
+ABL1,literature,clear pass,360,ILE,90,0,1.003,target,1.688,0.6849,True,False,False,False
+ABL1,literature,clear pass,361,HIS,90,0,1.13,target,1.131,0.001656,False,False,False,False
+ABL1,literature,clear pass,362,ARG,90,0,3.786,target,3.685,-0.1007,False,False,False,False
+ABL1,literature,clear pass,363,ASP,90,0,1.575,target,1.641,0.06544,False,False,False,False
+ABL1,literature,clear pass,367,ARG,90,0,0.7397,target,1.298,0.5579,True,False,False,False
+ABL1,literature,clear pass,368,ASN,90,0,0.7828,target,0.9902,0.2074,False,False,False,False
+ABL1,literature,clear pass,369,CYS,90,0,0.4125,target,0.5492,0.1367,False,False,False,False
+ABL1,literature,clear pass,370,LEU,90,0,0.7343,target,1.394,0.6598,True,False,False,False
+ABL1,literature,clear pass,379,VAL,90,0,0.4702,target,0.5867,0.1164,False,False,False,False
+ABL1,literature,clear pass,380,ALA,90,0,1.165,target,1.346,0.1803,False,False,False,False
+ABL1,literature,clear pass,381,ASP,90,0,6.805,target,6.844,0.03897,False,False,False,False
+ABL1,literature,clear pass,382,PHE,90,0,6.735,target,8.085,1.35,True,False,False,True
+ABL1,literature,clear pass,383,GLY,89,0.01111,3.7,target,8.155,4.454,True,True,False,True
+ABL1,literature,clear pass,384,LEU,82,0.08889,7.353,target,13.75,6.395,True,True,False,True
+ABL1,literature,clear pass,385,SER,81,0.1,4.365,target,15.46,11.09,True,True,False,True
+ABL1,literature,clear pass,386,ARG,80,0.1111,8.212,target,21.05,12.83,True,True,False,True
+ABL1,literature,clear pass,387,LEU,80,0.1111,6.44,target,25.58,19.14,True,True,False,True
+ABL1,literature,clear pass,402,PRO,90,0,0.8514,target,1.117,0.2659,False,False,False,False
+INHA,literature,clear pass,14,GLY,324,0,0.5311,target,0.4098,-0.1213,False,False,False,False
+INHA,literature,clear pass,15,ILE,324,0,0.6405,target,0.544,-0.09647,False,False,False,False
+INHA,literature,clear pass,16,ILE,323,0.003086,1.783,target,2.021,0.2386,False,True,False,False
+INHA,literature,clear pass,17,THR,323,0.003086,0.7037,target,0.7092,0.005475,False,True,False,False
+INHA,literature,clear pass,19,SER,321,0.009259,1.206,target,1.279,0.07345,False,True,False,False
+INHA,literature,clear pass,20,SER,323,0.003086,1.059,target,0.9616,-0.09697,False,True,False,False
+INHA,literature,clear pass,21,ILE,324,0,1.946,target,1.784,-0.1621,False,False,False,False
+INHA,literature,clear pass,22,ALA,324,0,0.5161,target,0.3633,-0.1528,False,False,False,False
+INHA,literature,clear pass,40,GLY,324,0,0.5572,target,0.8327,0.2755,False,False,False,False
+INHA,literature,clear pass,41,PHE,324,0,2.471,target,3.017,0.5466,True,False,False,False
+INHA,literature,clear pass,42,ASP,307,0.05247,1.59,target,1.899,0.3093,False,True,False,False
+INHA,literature,clear pass,43,ARG,312,0.03704,3.493,target,3.062,-0.4316,False,True,False,False
+INHA,literature,clear pass,63,LEU,324,0,0.4389,target,0.5258,0.08688,False,False,False,False
+INHA,literature,clear pass,64,ASP,324,0,0.8001,target,0.5702,-0.2299,False,False,False,False
+INHA,literature,clear pass,65,VAL,324,0,1.437,target,1.426,-0.01111,False,False,False,False
+INHA,literature,clear pass,66,GLN,324,0,1.152,target,1.126,-0.02515,False,False,False,False
+INHA,literature,clear pass,93,HIS,324,0,0.3069,target,0.3322,0.02526,False,False,False,False
+INHA,literature,clear pass,94,SER,324,0,0.3344,target,0.3555,0.02108,False,False,False,False
+INHA,literature,clear pass,95,ILE,324,0,0.7048,target,1.429,0.7238,True,False,False,False
+INHA,literature,clear pass,96,GLY,324,0,0.4408,target,1.046,0.6056,True,False,False,False
+INHA,literature,clear pass,97,PHE,324,0,0.5104,target,0.8629,0.3525,False,False,False,False
+INHA,literature,clear pass,98,MET,324,0,0.4274,target,1.032,0.605,True,False,False,False
+INHA,literature,clear pass,99,PRO,324,0,0.4843,target,0.7172,0.2329,False,False,False,False
+INHA,literature,clear pass,100,GLN,324,0,1.92,target,2.382,0.4614,False,False,False,False
+INHA,literature,clear pass,103,MET,322,0.006173,1.521,target,1.867,0.346,False,True,False,False
+INHA,literature,clear pass,104,GLY,319,0.01543,1.007,target,1.304,0.2975,False,True,False,False
+INHA,literature,clear pass,105,ILE,316,0.02469,2.253,target,2.36,0.1079,False,True,False,False
+INHA,literature,clear pass,118,LYS,324,0,0.7109,target,0.702,-0.008954,False,False,False,False
+INHA,literature,clear pass,122,ILE,324,0,0.2885,target,0.3525,0.06401,False,False,False,False
+INHA,literature,clear pass,147,MET,324,0,1.098,target,1.106,0.008119,False,False,False,False
+INHA,literature,clear pass,148,ASP,324,0,0.3005,target,0.371,0.07048,False,False,False,False
+INHA,literature,clear pass,149,PHE,324,0,0.3582,target,2.849,2.49,True,False,False,True
+INHA,literature,clear pass,150,ASP,324,0,0.3062,target,0.4066,0.1004,False,False,False,False
+INHA,literature,clear pass,155,MET,324,0,0.8418,target,0.9201,0.07831,False,False,False,False
+INHA,literature,clear pass,156,PRO,324,0,0.5602,target,0.7384,0.1782,False,False,False,False
+INHA,literature,clear pass,157,ALA,324,0,0.5051,target,0.7278,0.2227,False,False,False,False
+INHA,literature,clear pass,158,TYR,324,0,0.4673,target,3.478,3.01,True,False,False,True
+INHA,literature,clear pass,159,ASN,324,0,0.6847,target,0.6803,-0.004409,False,False,False,False
+INHA,literature,clear pass,160,TRP,324,0,0.38,target,0.4589,0.07894,False,False,False,False
+INHA,literature,clear pass,161,MET,324,0,0.6077,target,0.8413,0.2336,False,False,False,False
+INHA,literature,clear pass,162,THR,324,0,0.3681,target,0.6217,0.2536,False,False,False,False
+INHA,literature,clear pass,165,LYS,324,0,0.3094,target,0.3426,0.03312,False,False,False,False
+INHA,literature,clear pass,189,VAL,324,0,0.3018,target,0.2799,-0.02186,False,False,False,False
+INHA,literature,clear pass,191,ALA,324,0,0.3029,target,0.4599,0.1571,False,False,False,False
+INHA,literature,clear pass,192,GLY,324,0,0.4139,target,0.6125,0.1986,False,False,False,False
+INHA,literature,clear pass,193,PRO,324,0,0.4733,target,0.8711,0.3977,False,False,False,False
+INHA,literature,clear pass,194,ILE,324,0,0.9989,target,1.255,0.2563,False,False,False,False
+INHA,literature,clear pass,195,ARG,321,0.009259,3.622,target,3.126,-0.4954,False,True,False,False
+INHA,literature,clear pass,196,THR,305,0.05864,2.216,target,2.654,0.4383,False,True,False,False
+INHA,literature,clear pass,197,LEU,270,0.1667,3.608,target,4.44,0.8316,True,True,True,False
+INHA,literature,clear pass,198,ALA,265,0.1821,3.525,target,5.148,1.623,True,True,True,True
+INHA,literature,clear pass,199,MET,259,0.2006,4.362,target,3.852,-0.5102,False,True,True,False
+INHA,literature,clear pass,200,SER,252,0.2222,2.994,target,5.462,2.468,True,True,True,True
+INHA,literature,clear pass,201,ALA,246,0.2407,4.717,target,7.509,2.792,True,True,True,True
+INHA,literature,clear pass,202,ILE,241,0.2562,6.066,target,8.259,2.193,True,True,True,True
+INHA,literature,clear pass,203,VAL,224,0.3086,5.276,target,8.983,3.707,True,True,True,True
+INHA,literature,clear pass,206,ALA,224,0.3086,10.01,target,7.635,-2.375,False,True,True,False
+INHA,literature,clear pass,207,LEU,224,0.3086,10.15,target,8.297,-1.855,False,True,True,False
+INHA,literature,clear pass,211,ALA,274,0.1543,6.691,target,6.594,-0.09714,False,True,False,False
+INHA,literature,clear pass,214,GLN,299,0.07716,5.489,target,7.296,1.808,True,True,False,True
+INHA,literature,clear pass,215,ILE,305,0.05864,5.056,target,5.814,0.758,True,True,False,False
+INHA,literature,clear pass,217,LEU,313,0.03395,4.254,target,4.186,-0.06791,False,True,False,False
+INHA,literature,clear pass,218,LEU,315,0.02778,3.631,target,4.051,0.42,False,True,False,False
+INHA,literature,clear pass,219,GLU,317,0.0216,4.449,target,4.897,0.4479,False,True,False,False
+INHA,literature,clear pass,222,TRP,324,0,1.343,target,1.65,0.3071,False,False,False,False
+INHA,literature,clear pass,225,ARG,324,0,1.871,target,2.012,0.1412,False,False,False,False
+INHA,literature,clear pass,232,MET,324,0,2.055,target,1.913,-0.1419,False,False,False,False
+IDH1,LIT-PCBA,clear pass,109,ARG,61,0,2.295,target,2.666,0.3705,False,False,False,False
+IDH1,LIT-PCBA,clear pass,110,GLU,61,0,0.9324,target,1.177,0.2449,False,False,False,False
+IDH1,LIT-PCBA,clear pass,111,ALA,61,0,0.808,target,1.247,0.4393,False,False,False,False
+IDH1,LIT-PCBA,clear pass,113,ILE,61,0,1.789,target,1.672,-0.1169,False,False,False,False
+IDH1,LIT-PCBA,clear pass,118,PRO,61,0,1.272,target,1.528,0.2561,False,False,False,False
+IDH1,LIT-PCBA,clear pass,119,ARG,61,0,1.859,target,3.853,1.994,True,False,False,True
+IDH1,LIT-PCBA,clear pass,120,LEU,61,0,2.519,target,3.733,1.213,True,False,False,True
+IDH1,LIT-PCBA,clear pass,121,VAL,61,0,2.371,target,2.792,0.4213,False,False,False,False
+IDH1,LIT-PCBA,clear pass,124,TRP,61,0,2.089,target,2.465,0.3764,False,False,False,False
+IDH1,LIT-PCBA,clear pass,125,VAL,61,0,2.391,target,2.631,0.2401,False,False,False,False
+IDH1,LIT-PCBA,clear pass,126,LYS,61,0,2.472,target,2.733,0.2601,False,False,False,False
+IDH1,LIT-PCBA,clear pass,127,PRO,61,0,1.303,target,2.121,0.8172,True,False,False,False
+IDH1,LIT-PCBA,clear pass,128,ILE,61,0,1.461,target,2.064,0.603,True,False,False,False
+IDH1,LIT-PCBA,clear pass,129,ILE,61,0,1.08,target,1.378,0.2985,False,False,False,False
+IDH1,LIT-PCBA,clear pass,130,ILE,61,0,1.64,target,1.886,0.2453,False,False,False,False
+IDH1,LIT-PCBA,clear pass,131,GLY,61,0,1.132,target,1.8,0.6681,True,False,False,False
+IDH1,LIT-PCBA,clear pass,132,HIS,61,0,3.155,target,3.406,0.2512,False,False,False,False
+IDH1,LIT-PCBA,clear pass,210,SER,61,0,2.128,target,3.054,0.9257,True,False,False,False
+IDH1,LIT-PCBA,clear pass,212,LYS,61,0,3.632,target,4.816,1.183,True,False,False,True
+IDH1,LIT-PCBA,clear pass,251,ILE,61,0,2.711,target,3.696,0.9844,True,False,False,False
+IDH1,LIT-PCBA,clear pass,254,MET,61,0,2.534,target,3.366,0.8322,True,False,False,False
+IDH1,LIT-PCBA,clear pass,255,VAL,61,0,2.878,target,3.883,1.005,True,False,False,True
+IDH1,LIT-PCBA,clear pass,258,ALA,61,0,2.406,target,3.35,0.944,True,False,False,False
+IDH1,LIT-PCBA,clear pass,259,MET,61,0,2.68,target,3.746,1.066,True,False,False,True
+IDH1,LIT-PCBA,clear pass,261,SER,61,0,2.644,target,3.421,0.7766,True,False,False,False
+IDH1,LIT-PCBA,clear pass,262,GLU,60,0.01639,3.166,target,3.232,0.06623,False,True,False,False
+IDH1,LIT-PCBA,clear pass,263,GLY,60,0.01639,2.214,target,2.472,0.2575,False,True,False,False
+IDH1,LIT-PCBA,clear pass,264,GLY,60,0.01639,1.945,target,2.354,0.4094,False,True,False,False
+IDH1,LIT-PCBA,clear pass,265,PHE,61,0,1.945,target,2.374,0.4294,False,False,False,False
+IDH1,LIT-PCBA,clear pass,267,TRP,61,0,1.618,target,2.321,0.7028,True,False,False,False
+IDH1,LIT-PCBA,clear pass,268,ALA,61,0,1.465,target,2.313,0.8484,True,False,False,False
+IDH1,LIT-PCBA,clear pass,269,CYS,61,0,1.637,target,2.562,0.9245,True,False,False,False
+IDH1,LIT-PCBA,clear pass,270,LYS,61,0,1.885,target,3.351,1.465,True,False,False,True
+IDH1,LIT-PCBA,clear pass,271,ASN,55,0.09836,3.708,target,5.926,2.218,True,True,False,True
+IDH1,LIT-PCBA,clear pass,272,TYR,33,0.459,4.424,target,10.33,5.909,True,True,True,True
+IDH1,LIT-PCBA,clear pass,273,ASP,30,0.5082,4.276,target,8.712,4.436,True,True,True,True
+IDH1,LIT-PCBA,clear pass,276,VAL,33,0.459,10.43,target,11.01,0.5836,True,True,True,False
+IDH1,LIT-PCBA,clear pass,277,GLN,40,0.3443,16.41,target,12.19,-4.219,False,True,True,False
+IDH1,LIT-PCBA,clear pass,278,SER,45,0.2623,7.797,target,7.896,0.09893,False,True,True,False
+IDH1,LIT-PCBA,clear pass,279,ASP,47,0.2295,7.708,target,6.742,-0.9659,False,True,True,False
+IDH1,LIT-PCBA,clear pass,280,SER,47,0.2295,4.872,target,6.82,1.948,True,True,True,True
+IDH1,LIT-PCBA,clear pass,281,VAL,48,0.2131,4.584,target,6.542,1.958,True,True,True,True
+IDH1,LIT-PCBA,clear pass,282,ALA,48,0.2131,3.659,target,5.251,1.593,True,True,True,True
+IDH1,LIT-PCBA,clear pass,283,GLN,48,0.2131,2.823,target,6.55,3.727,True,True,True,True
+IDH1,LIT-PCBA,clear pass,284,GLY,49,0.1967,1.951,target,8.075,6.123,True,True,True,True
+IDH1,LIT-PCBA,clear pass,285,TYR,51,0.1639,1.825,target,8.585,6.76,True,True,True,True
+IDH1,LIT-PCBA,clear pass,287,SER,58,0.04918,5.419,target,5.668,0.2488,False,True,False,False
+IDH1,LIT-PCBA,clear pass,288,LEU,59,0.03279,4.753,target,5.31,0.5573,True,True,False,False
+IDH1,LIT-PCBA,clear pass,291,MET,61,0,1.207,target,1.406,0.1986,False,False,False,False
+IDH1,LIT-PCBA,clear pass,379,CYS,61,0,1.235,target,1.383,0.1477,False,False,False,False
+GRIA2,literature,clear pass,423,GLU,362,0,0.4731,target,0.9164,0.4433,False,False,False,False
+GRIA2,literature,clear pass,424,SER,362,0,0.5343,target,0.7115,0.1771,False,False,False,False
+GRIA2,literature,clear pass,425,PRO,362,0,0.4612,target,0.4333,-0.0279,False,False,False,False
+GRIA2,literature,clear pass,426,TYR,362,0,0.6704,target,0.676,0.005599,False,False,False,False
+GRIA2,literature,clear pass,469,GLY,362,0,0.4866,target,0.6245,0.1379,False,False,False,False
+GRIA2,literature,clear pass,470,LYS,362,0,1.035,target,1.176,0.1414,False,False,False,False
+GRIA2,literature,clear pass,471,TYR,362,0,0.369,target,0.5441,0.175,False,False,False,False
+GRIA2,literature,clear pass,472,GLY,362,0,0.4436,target,0.7162,0.2726,False,False,False,False
+GRIA2,literature,clear pass,473,ALA,362,0,0.4917,target,0.6126,0.1208,False,False,False,False
+GRIA2,literature,clear pass,482,ASN,362,0,0.5256,target,0.5703,0.04466,False,False,False,False
+GRIA2,literature,clear pass,499,PRO,362,0,0.321,target,0.4564,0.1355,False,False,False,False
+GRIA2,literature,clear pass,500,LEU,362,0,0.3029,target,0.4453,0.1425,False,False,False,False
+GRIA2,literature,clear pass,501,THR,362,0,0.3974,target,0.5317,0.1343,False,False,False,False
+GRIA2,literature,clear pass,503,THR,362,0,0.4157,target,0.39,-0.02576,False,False,False,False
+GRIA2,literature,clear pass,506,ARG,362,0,0.3673,target,0.3629,-0.004391,False,False,False,False
+GRIA2,literature,clear pass,519,LEU,362,0,1.386,target,1.647,0.2603,False,False,False,False
+GRIA2,literature,clear pass,520,GLY,362,0,0.7972,target,1.59,0.7929,True,False,False,False
+GRIA2,literature,clear pass,521,ILE,362,0,0.9008,target,2.982,2.081,True,False,False,True
+GRIA2,literature,clear pass,670,THR,360,0.005525,1.338,target,6.537,5.199,True,False,False,True
+GRIA2,literature,clear pass,671,LEU,360,0.005525,0.9322,target,6.551,5.619,True,False,False,True
+GRIA2,literature,clear pass,673,SER,360,0.005525,1.696,target,8.334,6.638,True,False,False,True
+GRIA2,literature,clear pass,674,GLY,360,0.005525,0.6733,target,6.084,5.411,True,False,False,True
+GRIA2,literature,clear pass,675,SER,360,0.005525,0.7908,target,4.545,3.754,True,False,False,True
+GRIA2,literature,clear pass,676,THR,360,0.005525,0.766,target,4.527,3.761,True,False,False,True
+GRIA2,literature,clear pass,677,LYS,360,0.005525,1.233,target,7.029,5.796,True,False,False,True
+GRIA2,literature,clear pass,678,GLU,360,0.005525,2.19,target,6.347,4.156,True,False,False,True
+GRIA2,literature,clear pass,679,PHE,360,0.005525,1.302,target,4.583,3.281,True,False,False,True
+GRIA2,literature,clear pass,682,ARG,360,0.005525,4.014,target,6.999,2.985,True,False,False,True
+GRIA2,literature,clear pass,705,ARG,360,0.005525,4.356,target,8.82,4.464,True,False,False,True
+GRIA2,literature,clear pass,706,THR,360,0.005525,1.147,target,6.901,5.754,True,False,False,True
+GRIA2,literature,clear pass,707,THR,360,0.005525,1.1,target,4.789,3.69,True,False,False,True
+GRIA2,literature,clear pass,708,ALA,360,0.005525,1.23,target,5.35,4.121,True,False,False,True
+GRIA2,literature,clear pass,723,TYR,360,0.005525,1.147,target,5.168,4.021,True,False,False,True
+GRIA2,literature,clear pass,724,LEU,360,0.005525,1.117,target,5.07,3.953,True,False,False,True
+GRIA2,literature,clear pass,725,LEU,360,0.005525,1.018,target,3.185,2.168,True,False,False,True
+GRIA2,literature,clear pass,726,GLU,360,0.005525,0.7543,target,2.873,2.118,True,False,False,True
+GRIA2,literature,clear pass,728,THR,360,0.005525,0.7343,target,1.209,0.4752,False,False,False,False
+GRIA2,literature,clear pass,729,MET,360,0.005525,1.034,target,2.982,1.947,True,False,False,True
+GRIA2,literature,clear pass,732,TYR,360,0.005525,0.9506,target,1.064,0.1136,False,False,False,False
+GRIA2,literature,clear pass,733,ILE,360,0.005525,1.171,target,2.168,0.997,True,False,False,False
+GRIA2,literature,clear pass,749,ASP,360,0.005525,0.9358,target,2.108,1.172,True,False,False,True
+GRIA2,literature,clear pass,751,LYS,360,0.005525,1.045,target,1.899,0.8538,True,False,False,False
+GRIA2,literature,clear pass,753,TYR,360,0.005525,0.4082,target,0.5247,0.1165,False,False,False,False
+GRIA2,literature,clear pass,788,TRP,360,0.005525,0.7367,target,0.7516,0.01489,False,False,False,False
+MK14,literature,clear pass,28,SER,240,0,3.363,target,3.754,0.391,False,False,False,False
+MK14,literature,clear pass,29,PRO,240,0,3.726,target,4.009,0.283,False,False,False,False
+MK14,literature,clear pass,30,VAL,240,0,3.695,target,3.7,0.005385,False,False,False,False
+MK14,literature,clear pass,31,GLY,220,0.08333,3.865,target,5.043,1.178,True,True,True,True
+MK14,literature,clear pass,32,SER,202,0.1583,4.558,target,6.954,2.396,True,True,True,True
+MK14,literature,clear pass,33,GLY,165,0.3125,3.309,target,7.228,3.92,True,True,True,True
+MK14,literature,clear pass,34,ALA,166,0.3083,7.574,target,9.841,2.267,True,True,True,True
+MK14,literature,clear pass,35,TYR,190,0.2083,11.57,target,11.6,0.03102,False,True,True,False
+MK14,literature,clear pass,36,GLY,218,0.09167,4.054,target,4.509,0.4556,False,True,True,False
+MK14,literature,clear pass,38,VAL,240,0,3.138,target,3.005,-0.133,False,False,False,False
+MK14,literature,clear pass,40,ALA,240,0,2.63,target,3.043,0.4127,False,False,False,False
+MK14,literature,clear pass,49,ARG,240,0,3.637,target,3.961,0.3233,False,False,False,False
+MK14,literature,clear pass,51,ALA,240,0,1.872,target,2.211,0.3386,False,False,False,False
+MK14,literature,clear pass,52,VAL,240,0,2.522,target,2.538,0.01566,False,False,False,False
+MK14,literature,clear pass,53,LYS,240,0,2.648,target,2.55,-0.09822,False,False,False,False
+MK14,literature,clear pass,67,ARG,240,0,3.933,target,3.535,-0.3975,False,False,False,False
+MK14,literature,clear pass,70,ARG,240,0,3.27,target,2.705,-0.5649,False,False,False,False
+MK14,literature,clear pass,71,GLU,240,0,2.1,target,1.703,-0.3974,False,False,False,False
+MK14,literature,clear pass,74,LEU,240,0,1.652,target,1.781,0.1287,False,False,False,False
+MK14,literature,clear pass,75,LEU,240,0,1.437,target,1.474,0.03682,False,False,False,False
+MK14,literature,clear pass,78,MET,240,0,1.129,target,1.318,0.1893,False,False,False,False
+MK14,literature,clear pass,83,VAL,240,0,0.7882,target,0.57,-0.2183,False,False,False,False
+MK14,literature,clear pass,84,ILE,240,0,1.736,target,1.753,0.01677,False,False,False,False
+MK14,literature,clear pass,85,GLY,240,0,0.8726,target,1.128,0.2555,False,False,False,False
+MK14,literature,clear pass,86,LEU,240,0,1.635,target,1.709,0.07385,False,False,False,False
+MK14,literature,clear pass,88,ASP,240,0,1.779,target,2.009,0.2295,False,False,False,False
+MK14,literature,clear pass,104,LEU,240,0,2.06,target,1.954,-0.1054,False,False,False,False
+MK14,literature,clear pass,105,VAL,240,0,1.559,target,1.906,0.3475,False,False,False,False
+MK14,literature,clear pass,106,THR,240,0,1.53,target,2.099,0.5692,True,False,False,False
+MK14,literature,clear pass,107,HIS,240,0,3.162,target,2.469,-0.6933,False,False,False,False
+MK14,literature,clear pass,108,LEU,240,0,2.021,target,2.494,0.4733,False,False,False,False
+MK14,literature,clear pass,109,MET,240,0,3.763,target,4.119,0.3561,False,False,False,False
+MK14,literature,clear pass,110,GLY,240,0,1.978,target,2.573,0.5951,True,False,False,False
+MK14,literature,clear pass,111,ALA,239,0.004167,1.228,target,1.33,0.1023,False,True,False,False
+MK14,literature,clear pass,112,ASP,239,0.004167,1.171,target,1.16,-0.01152,False,True,False,False
+MK14,literature,clear pass,115,ASN,232,0.03333,2.449,target,2.543,0.09391,False,True,False,False
+MK14,literature,clear pass,141,ILE,240,0,1.78,target,1.575,-0.2056,False,False,False,False
+MK14,literature,clear pass,146,ILE,240,0,1.302,target,1.061,-0.2407,False,False,False,False
+MK14,literature,clear pass,147,ILE,240,0,1.351,target,1.363,0.01211,False,False,False,False
+MK14,literature,clear pass,148,HIS,240,0,1.237,target,1.221,-0.01548,False,False,False,False
+MK14,literature,clear pass,149,ARG,240,0,3.135,target,3.304,0.1694,False,False,False,False
+MK14,literature,clear pass,150,ASP,240,0,1.563,target,1.378,-0.1849,False,False,False,False
+MK14,literature,clear pass,152,LYS,240,0,0.9384,target,0.8631,-0.07532,False,False,False,False
+MK14,literature,clear pass,154,SER,240,0,0.8383,target,0.8333,-0.004952,False,False,False,False
+MK14,literature,clear pass,155,ASN,240,0,1.267,target,1.55,0.283,False,False,False,False
+MK14,literature,clear pass,156,LEU,240,0,0.6486,target,0.6293,-0.01926,False,False,False,False
+MK14,literature,clear pass,157,ALA,240,0,0.7623,target,0.8782,0.1159,False,False,False,False
+MK14,literature,clear pass,158,VAL,240,0,1.376,target,1.467,0.09047,False,False,False,False
+MK14,literature,clear pass,166,ILE,240,0,0.6601,target,0.5166,-0.1435,False,False,False,False
+MK14,literature,clear pass,167,LEU,240,0,1.485,target,1.554,0.06926,False,False,False,False
+MK14,literature,clear pass,168,ASP,238,0.008333,3.492,target,3.778,0.2861,False,True,False,False
+MK14,literature,clear pass,169,PHE,231,0.0375,7.688,target,10.76,3.074,True,True,False,True
+MK14,literature,clear pass,170,GLY,204,0.15,11.14,target,12.3,1.169,True,True,True,True
+MK14,literature,clear pass,171,LEU,162,0.325,15.04,target,14.75,-0.2911,False,True,True,False
+MK14,literature,clear pass,172,ALA,118,0.5083,17.31,target,16.63,-0.6756,False,True,True,False
+MK14,literature,clear pass,173,ARG,86,0.6417,10.08,target,18.02,7.935,True,True,True,True
+MK14,literature,clear pass,174,HIS,87,0.6375,14.95,target,18.93,3.981,True,True,True,True
+MAPK1,LIT-PCBA,clear pass,30,TYR,155,0.00641,2.814,target,3.559,0.7455,True,True,False,False
+MAPK1,LIT-PCBA,clear pass,31,ILE,155,0.00641,2.336,target,2.936,0.6006,True,True,False,False
+MAPK1,LIT-PCBA,clear pass,32,GLY,155,0.00641,2.415,target,3.227,0.8117,True,True,False,False
+MAPK1,LIT-PCBA,clear pass,33,GLU,153,0.01923,3.128,target,3.963,0.8347,True,True,False,False
+MAPK1,LIT-PCBA,clear pass,34,GLY,150,0.03846,2.999,target,4.04,1.041,True,True,False,True
+MAPK1,LIT-PCBA,clear pass,35,ALA,148,0.05128,3.912,target,5.243,1.332,True,True,False,True
+MAPK1,LIT-PCBA,clear pass,36,TYR,150,0.03846,4.237,target,7.385,3.148,True,True,False,True
+MAPK1,LIT-PCBA,clear pass,37,GLY,156,0,2.917,target,3.295,0.378,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,38,MET,156,0,2.632,target,3.25,0.6179,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,39,VAL,156,0,1.666,target,2.598,0.932,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,41,SER,156,0,1.592,target,2.332,0.7401,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,50,ARG,156,0,4.002,target,3.394,-0.6083,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,52,ALA,156,0,1.034,target,1.619,0.5848,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,53,ILE,156,0,1.409,target,2.014,0.6053,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,54,LYS,156,0,1.864,target,2.517,0.6527,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,55,LYS,156,0,1.767,target,2.554,0.7869,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,56,ILE,156,0,2.073,target,2.535,0.4626,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,57,SER,156,0,1.94,target,2.766,0.8261,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,58,PRO,152,0.02564,1.958,target,3.928,1.969,True,True,False,True
+MAPK1,LIT-PCBA,clear pass,60,GLU,149,0.04487,2.999,target,4.15,1.151,True,True,False,True
+MAPK1,LIT-PCBA,clear pass,64,TYR,156,0,2.528,target,4.577,2.049,True,False,False,True
+MAPK1,LIT-PCBA,clear pass,65,CYS,156,0,1.859,target,2.829,0.9703,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,67,ARG,156,0,3.639,target,3.379,-0.2597,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,68,THR,156,0,1.709,target,1.869,0.1599,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,71,GLU,156,0,1.322,target,1.632,0.31,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,75,LEU,156,0,0.8288,target,1.392,0.5631,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,84,ILE,156,0,0.5663,target,0.9082,0.3419,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,86,ILE,156,0,0.8166,target,1.209,0.3924,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,103,ILE,156,0,1.338,target,1.739,0.4004,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,104,VAL,156,0,1.357,target,1.599,0.2427,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,105,GLN,156,0,1.017,target,1.389,0.3729,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,106,ASP,156,0,1.209,target,1.725,0.5162,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,107,LEU,156,0,1.052,target,1.578,0.5261,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,108,MET,156,0,0.8283,target,1.074,0.2456,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,109,GLU,156,0,2.355,target,3.069,0.7147,True,False,False,False
+MAPK1,LIT-PCBA,clear pass,110,THR,156,0,0.5663,target,0.6654,0.09904,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,111,ASP,156,0,0.4161,target,0.5216,0.1055,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,113,TYR,156,0,0.518,target,0.4919,-0.02612,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,114,LYS,156,0,1.015,target,1.478,0.4629,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,149,ASP,156,0,0.5404,target,0.5403,-8.633e-05,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,151,LYS,156,0,0.8516,target,0.6505,-0.2011,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,153,SER,156,0,0.3887,target,0.4183,0.02965,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,154,ASN,156,0,1.551,target,1.488,-0.06335,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,156,LEU,156,0,0.454,target,0.6193,0.1653,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,157,LEU,156,0,0.8689,target,1.323,0.4539,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,159,THR,156,0,4.15,target,4.328,0.1779,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,166,CYS,156,0,0.4628,target,0.8988,0.436,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,167,ASP,156,0,1.835,target,1.303,-0.5321,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,168,PHE,156,0,0.4552,target,0.4797,0.0245,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,169,GLY,156,0,0.9043,target,0.7482,-0.1561,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,170,LEU,156,0,1.111,target,1.362,0.2509,False,False,False,False
+MAPK1,LIT-PCBA,clear pass,189,ALA,144,0.07692,8.674,target,7.888,-0.7864,False,True,False,False
+ADORA2A,literature,"pass, flagged",2,PRO,147,0.1503,0.6611,target,0.8003,0.1392,False,True,True,False
+ADORA2A,literature,"pass, flagged",9,TYR,173,0,0.3717,target,1.423,1.052,True,False,False,True
+ADORA2A,literature,"pass, flagged",59,ALA,173,0,0.2211,target,1.048,0.8273,True,False,False,False
+ADORA2A,literature,"pass, flagged",62,PHE,173,0,0.3091,target,0.9317,0.6226,True,False,False,False
+ADORA2A,literature,"pass, flagged",63,ALA,173,0,0.2868,target,1.517,1.23,True,False,False,True
+ADORA2A,literature,"pass, flagged",64,ILE,173,0,0.3422,target,1.551,1.209,True,False,False,True
+ADORA2A,literature,"pass, flagged",66,ILE,173,0,0.6782,target,1.873,1.195,True,False,False,True
+ADORA2A,literature,"pass, flagged",67,SER,173,0,0.548,target,1.505,0.9571,True,False,False,False
+ADORA2A,literature,"pass, flagged",68,THR,173,0,0.4472,target,1.674,1.227,True,False,False,True
+ADORA2A,literature,"pass, flagged",69,GLY,173,0,0.4376,target,1.802,1.365,True,False,False,True
+ADORA2A,literature,"pass, flagged",80,ILE,173,0,1.808,target,1.749,-0.05845,False,False,False,False
+ADORA2A,literature,"pass, flagged",81,ALA,173,0,0.2661,target,1.484,1.217,True,False,False,True
+ADORA2A,literature,"pass, flagged",82,CYS,173,0,0.2739,target,2.221,1.947,True,False,False,True
+ADORA2A,literature,"pass, flagged",84,VAL,173,0,0.2512,target,2.603,2.352,True,False,False,True
+ADORA2A,literature,"pass, flagged",85,LEU,173,0,0.3079,target,1.581,1.273,True,False,False,True
+ADORA2A,literature,"pass, flagged",88,ALA,173,0,0.2595,target,2.3,2.04,True,False,False,True
+ADORA2A,literature,"pass, flagged",89,GLN,173,0,0.2489,target,2.257,2.008,True,False,False,True
+ADORA2A,literature,"pass, flagged",92,ILE,173,0,0.7581,target,2.518,1.76,True,False,False,True
+ADORA2A,literature,"pass, flagged",153,LYS,151,0.1272,0.7257,target,1.437,0.7115,True,True,True,False
+ADORA2A,literature,"pass, flagged",166,CYS,173,0,0.4095,target,0.9944,0.5848,True,False,False,False
+ADORA2A,literature,"pass, flagged",167,LEU,173,0,1.146,target,1.535,0.3891,False,False,False,False
+ADORA2A,literature,"pass, flagged",168,PHE,173,0,0.4103,target,0.8534,0.4431,False,False,False,False
+ADORA2A,literature,"pass, flagged",169,GLU,173,0,0.5054,target,2.668,2.163,True,False,False,True
+ADORA2A,literature,"pass, flagged",174,MET,173,0,0.9295,target,1.21,0.2801,False,False,False,False
+ADORA2A,literature,"pass, flagged",177,MET,173,0,0.3576,target,0.6309,0.2733,False,False,False,False
+ADORA2A,literature,"pass, flagged",181,ASN,173,0,1.139,target,1.22,0.08105,False,False,False,False
+ADORA2A,literature,"pass, flagged",185,CYS,173,0,0.2886,target,2.6,2.312,True,False,False,True
+ADORA2A,literature,"pass, flagged",186,VAL,173,0,0.2762,target,1.681,1.404,True,False,False,True
+ADORA2A,literature,"pass, flagged",246,TRP,173,0,0.3098,target,1.39,1.08,True,False,False,True
+ADORA2A,literature,"pass, flagged",249,LEU,173,0,0.6959,target,1.416,0.7205,True,False,False,False
+ADORA2A,literature,"pass, flagged",250,HIS,173,0,0.399,target,1.214,0.8146,True,False,False,False
+ADORA2A,literature,"pass, flagged",252,ILE,173,0,0.4464,target,0.8557,0.4092,False,False,False,False
+ADORA2A,literature,"pass, flagged",253,ASN,173,0,0.3529,target,0.7841,0.4312,False,False,False,False
+ADORA2A,literature,"pass, flagged",256,THR,173,0,0.4265,target,0.9771,0.5506,True,False,False,False
+ADORA2A,literature,"pass, flagged",264,HIS,173,0,1.154,target,3.946,2.792,True,False,False,True
+ADORA2A,literature,"pass, flagged",265,ALA,173,0,0.4253,target,1.198,0.7729,True,False,False,False
+ADORA2A,literature,"pass, flagged",266,PRO,173,0,0.5359,target,1.324,0.788,True,False,False,False
+ADORA2A,literature,"pass, flagged",267,LEU,173,0,1.348,target,2.233,0.8843,True,False,False,False
+ADORA2A,literature,"pass, flagged",270,MET,173,0,0.4612,target,1.439,0.9781,True,False,False,False
+ADORA2A,literature,"pass, flagged",271,TYR,173,0,0.5069,target,2.254,1.747,True,False,False,True
+ADORA2A,literature,"pass, flagged",274,ILE,173,0,0.2827,target,0.9567,0.674,True,False,False,False
+ADORA2A,literature,"pass, flagged",277,SER,173,0,0.2334,target,1.149,0.9151,True,False,False,False
+ADORA2A,literature,"pass, flagged",278,HIS,173,0,0.2947,target,1.331,1.037,True,False,False,True
+EGFR,literature,"pass, flagged",716,LYS,486,0.006135,5.549,target,5.244,-0.3049,False,True,False,False
+EGFR,literature,"pass, flagged",717,VAL,487,0.00409,5.302,target,4.762,-0.5401,False,True,False,False
+EGFR,literature,"pass, flagged",718,LEU,489,0,3.541,target,3.338,-0.2029,False,False,False,False
+EGFR,literature,"pass, flagged",719,GLY,489,0,4.4,target,4.028,-0.3715,False,False,False,False
+EGFR,literature,"pass, flagged",720,SER,488,0.002045,6.696,target,6.074,-0.6221,False,True,False,False
+EGFR,literature,"pass, flagged",721,GLY,456,0.06748,7.376,target,6.68,-0.6965,False,True,True,False
+EGFR,literature,"pass, flagged",722,ALA,452,0.07566,7.434,target,7.645,0.2119,False,True,True,False
+EGFR,literature,"pass, flagged",723,PHE,453,0.07362,7.943,target,8.42,0.477,False,True,True,False
+EGFR,literature,"pass, flagged",724,GLY,473,0.03272,5.72,target,5.426,-0.2943,False,True,False,False
+EGFR,literature,"pass, flagged",725,THR,489,0,5.528,target,5.017,-0.5111,False,False,False,False
+EGFR,literature,"pass, flagged",726,VAL,489,0,3.908,target,3.482,-0.426,False,False,False,False
+EGFR,literature,"pass, flagged",727,TYR,489,0,5.383,target,4.713,-0.6699,False,False,False,False
+EGFR,literature,"pass, flagged",728,LYS,489,0,4.323,target,3.855,-0.4679,False,False,False,False
+EGFR,literature,"pass, flagged",743,ALA,489,0,2.583,target,2.341,-0.2428,False,False,False,False
+EGFR,literature,"pass, flagged",744,ILE,489,0,4.107,target,3.582,-0.5242,False,False,False,False
+EGFR,literature,"pass, flagged",745,LYS,489,0,3.702,target,3.425,-0.2765,False,False,False,False
+EGFR,literature,"pass, flagged",747,LEU,451,0.07771,5.939,target,5.764,-0.1754,False,True,True,False
+EGFR,literature,"pass, flagged",748,ARG,390,0.2025,8.422,target,8.663,0.2402,False,True,True,False
+EGFR,literature,"pass, flagged",749,GLU,352,0.2802,13.67,target,11.56,-2.113,False,True,True,False
+EGFR,literature,"pass, flagged",750,ALA,338,0.3088,9.924,target,10.92,0.9988,True,True,True,False
+EGFR,literature,"pass, flagged",751,THR,358,0.2679,12.45,target,13.53,1.077,True,True,True,True
+EGFR,literature,"pass, flagged",755,ALA,472,0.03476,10.42,target,10.3,-0.1199,False,True,False,False
+EGFR,literature,"pass, flagged",758,GLU,488,0.002045,10.34,target,10.07,-0.2654,False,True,False,False
+EGFR,literature,"pass, flagged",759,ILE,489,0,7.367,target,7.197,-0.1705,False,False,False,False
+EGFR,literature,"pass, flagged",760,LEU,489,0,5.318,target,5.349,0.03129,False,False,False,False
+EGFR,literature,"pass, flagged",762,GLU,489,0,8.412,target,8.249,-0.1629,False,False,False,False
+EGFR,literature,"pass, flagged",763,ALA,489,0,3.327,target,3.381,0.05445,False,False,False,False
+EGFR,literature,"pass, flagged",766,MET,489,0,4.456,target,4.386,-0.07063,False,False,False,False
+EGFR,literature,"pass, flagged",767,ALA,489,0,1.202,target,2.308,1.107,True,False,False,True
+EGFR,literature,"pass, flagged",769,VAL,489,0,1.572,target,2.551,0.9793,True,False,False,False
+EGFR,literature,"pass, flagged",770,ASP,489,0,1.41,target,4.563,3.153,True,False,False,True
+EGFR,literature,"pass, flagged",774,VAL,489,0,0.9144,target,1.179,0.2651,False,False,False,False
+EGFR,literature,"pass, flagged",775,CYS,489,0,1.146,target,1.254,0.1076,False,False,False,False
+EGFR,literature,"pass, flagged",776,ARG,489,0,4.058,target,3.986,-0.07222,False,False,False,False
+EGFR,literature,"pass, flagged",777,LEU,489,0,3.209,target,2.823,-0.386,False,False,False,False
+EGFR,literature,"pass, flagged",778,LEU,489,0,3.155,target,2.895,-0.2603,False,False,False,False
+EGFR,literature,"pass, flagged",779,GLY,489,0,3.131,target,2.944,-0.1871,False,False,False,False
+EGFR,literature,"pass, flagged",780,ILE,489,0,3.957,target,3.809,-0.1479,False,False,False,False
+EGFR,literature,"pass, flagged",788,LEU,489,0,3.414,target,3.04,-0.3735,False,False,False,False
+EGFR,literature,"pass, flagged",789,ILE,489,0,3.072,target,2.864,-0.2081,False,False,False,False
+EGFR,literature,"pass, flagged",790,MET,489,0,2.071,target,2.313,0.242,False,False,False,False
+EGFR,literature,"pass, flagged",791,GLN,489,0,2.275,target,2.605,0.3302,False,False,False,False
+EGFR,literature,"pass, flagged",792,LEU,489,0,2.787,target,2.52,-0.2673,False,False,False,False
+EGFR,literature,"pass, flagged",793,MET,489,0,1.719,target,1.742,0.02258,False,False,False,False
+EGFR,literature,"pass, flagged",794,PRO,489,0,2.134,target,2.031,-0.1036,False,False,False,False
+EGFR,literature,"pass, flagged",795,PHE,489,0,1.196,target,1.071,-0.1249,False,False,False,False
+EGFR,literature,"pass, flagged",796,GLY,489,0,0.6952,target,0.7749,0.07968,False,False,False,False
+EGFR,literature,"pass, flagged",797,CYS,489,0,0.56,target,0.8487,0.2887,False,False,False,False
+EGFR,literature,"pass, flagged",798,LEU,489,0,0.4909,target,0.5657,0.07483,False,False,False,False
+EGFR,literature,"pass, flagged",799,LEU,489,0,0.469,target,0.504,0.03499,False,False,False,False
+EGFR,literature,"pass, flagged",800,ASP,489,0,0.6707,target,0.7339,0.06321,False,False,False,False
+EGFR,literature,"pass, flagged",801,TYR,489,0,0.5446,target,0.5582,0.01365,False,False,False,False
+EGFR,literature,"pass, flagged",803,ARG,489,0,0.7323,target,0.6228,-0.1096,False,False,False,False
+EGFR,literature,"pass, flagged",804,GLU,489,0,2.418,target,2.252,-0.1659,False,False,False,False
+EGFR,literature,"pass, flagged",805,HIS,489,0,1.486,target,1.502,0.01621,False,False,False,False
+EGFR,literature,"pass, flagged",833,LEU,489,0,1.802,target,1.967,0.1656,False,False,False,False
+EGFR,literature,"pass, flagged",837,ASP,489,0,0.5711,target,0.6328,0.06162,False,False,False,False
+EGFR,literature,"pass, flagged",840,ALA,489,0,0.3794,target,0.4029,0.02344,False,False,False,False
+EGFR,literature,"pass, flagged",841,ARG,489,0,0.8394,target,1.458,0.6181,True,False,False,False
+EGFR,literature,"pass, flagged",842,ASN,489,0,0.7002,target,1.14,0.4403,False,False,False,False
+EGFR,literature,"pass, flagged",843,VAL,489,0,0.4814,target,0.4917,0.01025,False,False,False,False
+EGFR,literature,"pass, flagged",844,LEU,489,0,0.6017,target,0.7543,0.1526,False,False,False,False
+EGFR,literature,"pass, flagged",852,LYS,489,0,0.9147,target,0.9275,0.01276,False,False,False,False
+EGFR,literature,"pass, flagged",853,ILE,489,0,1.477,target,0.9069,-0.5705,False,False,False,False
+EGFR,literature,"pass, flagged",854,THR,489,0,1.427,target,1.391,-0.03628,False,False,False,False
+EGFR,literature,"pass, flagged",855,ASP,489,0,1.667,target,1.933,0.2667,False,False,False,False
+EGFR,literature,"pass, flagged",856,PHE,489,0,3.276,target,3.51,0.2336,False,False,False,False
+EGFR,literature,"pass, flagged",857,GLY,488,0.002045,4.82,target,4.671,-0.1492,False,True,False,False
+EGFR,literature,"pass, flagged",858,LEU,475,0.02863,6.858,target,5.586,-1.272,False,True,False,False
+EGFR,literature,"pass, flagged",859,ALA,444,0.09202,6.02,target,5.749,-0.2715,False,True,True,False
+EGFR,literature,"pass, flagged",861,LEU,379,0.2249,12.61,target,12.76,0.1417,False,True,True,False
+EGFR,literature,"pass, flagged",862,LEU,324,0.3374,18.11,target,17.97,-0.1437,False,True,True,False
+EGFR,literature,"pass, flagged",863,GLY,231,0.5276,17.6,target,19.55,1.95,True,True,True,True
+EGFR,literature,"pass, flagged",874,GLY,180,0.6319,9.012,target,9.44,0.4279,False,True,True,False
+EGFR,literature,"pass, flagged",997,PHE,268,0.4519,1.461,target,13.73,12.27,True,True,True,True
+EGFR,literature,"pass, flagged",998,TYR,265,0.4581,1.079,target,11.33,10.25,True,True,True,True
+EGFR,literature,"pass, flagged",1001,LEU,254,0.4806,8.375,target,14.88,6.507,True,True,True,True
+EGFR,literature,"pass, flagged",1002,MET,262,0.4642,9.141,target,13.14,3.996,True,True,True,True
+EGFR,literature,"pass, flagged",1003,ASP,266,0.456,16.87,target,21.2,4.331,True,True,True,True
+EGFR,literature,"pass, flagged",1004,GLU,278,0.4315,18.59,target,22.04,3.441,True,True,True,True
+EGFR,literature,"pass, flagged",1006,ASP,323,0.3395,25.54,target,30.02,4.482,True,True,True,True
+ESR1,LIT-PCBA,"pass, flagged",339,GLU,608,0.2185,10.17,target,8.923,-1.249,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",341,SER,769,0.01157,2.612,target,2.579,-0.03341,False,True,False,False
+ESR1,LIT-PCBA,"pass, flagged",342,MET,774,0.005141,1.793,target,1.968,0.1757,False,True,False,False
+ESR1,LIT-PCBA,"pass, flagged",343,MET,778,0,1.416,target,1.707,0.2914,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",344,GLY,778,0,1.018,target,1.052,0.03412,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",345,LEU,778,0,1.553,target,1.456,-0.09637,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",346,LEU,778,0,1.033,target,1.332,0.2989,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",347,THR,778,0,1.492,target,1.511,0.01923,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",349,LEU,778,0,0.7326,target,0.6779,-0.05471,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",350,ALA,778,0,0.6474,target,0.6398,-0.007524,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",351,ASP,778,0,1.908,target,2.013,0.1051,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",353,GLU,778,0,0.8819,target,0.8295,-0.05235,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",354,LEU,778,0,1.628,target,1.77,0.1415,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",355,VAL,778,0,0.9962,target,0.7825,-0.2137,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",358,ILE,778,0,1.012,target,1.051,0.03876,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",376,VAL,778,0,1.131,target,0.5902,-0.5412,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",379,LEU,778,0,0.7233,target,0.5431,-0.1801,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",380,GLU,778,0,1.555,target,1.61,0.05447,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",383,TRP,778,0,0.4448,target,0.4086,-0.03622,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",384,LEU,778,0,0.405,target,0.381,-0.02396,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",387,LEU,778,0,0.5127,target,0.4047,-0.108,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",388,MET,778,0,0.7138,target,0.3947,-0.3191,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",391,LEU,778,0,0.4857,target,0.451,-0.03467,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",394,ARG,778,0,0.7748,target,0.76,-0.01475,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",402,LEU,778,0,0.6247,target,0.5498,-0.07488,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",404,PHE,778,0,0.7741,target,0.6799,-0.0942,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",408,LEU,778,0,0.9302,target,0.8561,-0.07409,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",410,LEU,778,0,1.316,target,1.31,-0.005656,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",411,ASP,776,0.002571,1.717,target,1.478,-0.2393,False,True,False,False
+ESR1,LIT-PCBA,"pass, flagged",414,GLN,749,0.03728,1.571,target,1.786,0.2149,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",415,GLY,710,0.0874,1.472,target,1.712,0.2399,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",416,LYS,671,0.1375,2.217,target,2.441,0.2245,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",417,CYS,636,0.1825,2.152,target,2.512,0.3602,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",418,VAL,637,0.1812,1.955,target,2.318,0.3628,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",419,GLU,658,0.1542,2.837,target,3.271,0.4346,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",420,GLY,694,0.108,2.175,target,2.145,-0.02933,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",421,MET,768,0.01285,1.983,target,2.324,0.3405,False,True,False,False
+ESR1,LIT-PCBA,"pass, flagged",422,VAL,776,0.002571,1.558,target,1.586,0.02812,False,True,False,False
+ESR1,LIT-PCBA,"pass, flagged",423,GLU,778,0,2.855,target,2.815,-0.03943,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",424,ILE,778,0,1.109,target,1.177,0.06803,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",425,PHE,778,0,1.997,target,2.19,0.1932,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",426,ASP,778,0,0.7549,target,0.7072,-0.04769,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",428,LEU,778,0,0.4295,target,0.4503,0.02078,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",517,MET,778,0,0.6522,target,0.445,-0.2072,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",518,SER,778,0,0.5087,target,0.4037,-0.1049,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",520,LYS,778,0,1.503,target,1.329,-0.1743,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",521,GLY,778,0,0.6664,target,0.828,0.1616,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",522,MET,778,0,1.308,target,1.314,0.005323,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",523,GLU,778,0,2.301,target,2.54,0.2394,False,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",524,HIS,778,0,3.088,target,3.733,0.6447,True,False,False,False
+ESR1,LIT-PCBA,"pass, flagged",525,LEU,777,0.001285,1.746,target,2.548,0.8021,True,True,False,False
+ESR1,LIT-PCBA,"pass, flagged",526,TYR,752,0.03342,4.19,target,4.258,0.06756,False,True,False,False
+ESR1,LIT-PCBA,"pass, flagged",527,SER,712,0.08483,2.18,target,2.655,0.4752,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",528,MET,668,0.1414,2.905,target,4.03,1.126,True,True,True,True
+ESR1,LIT-PCBA,"pass, flagged",529,LYS,578,0.2571,3.523,target,5.57,2.047,True,True,True,True
+ESR1,LIT-PCBA,"pass, flagged",530,CYS,515,0.338,5.601,target,7.23,1.629,True,True,True,True
+ESR1,LIT-PCBA,"pass, flagged",531,LYS,498,0.3599,7.005,target,11.77,4.764,True,True,True,True
+ESR1,LIT-PCBA,"pass, flagged",532,ASN,522,0.329,7.106,target,11.31,4.206,True,True,True,True
+ESR1,LIT-PCBA,"pass, flagged",533,VAL,579,0.2558,8.733,target,12.72,3.985,True,True,True,True
+ESR1,LIT-PCBA,"pass, flagged",534,VAL,636,0.1825,10.71,target,13.9,3.183,True,True,True,True
+ESR1,LIT-PCBA,"pass, flagged",535,PRO,692,0.1105,12.71,target,14.83,2.122,True,True,True,True
+ESR1,LIT-PCBA,"pass, flagged",536,LEU,733,0.05784,13.81,target,12.21,-1.599,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",537,SER,748,0.03856,18.69,target,13.63,-5.061,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",539,LEU,749,0.03728,7.267,target,5.517,-1.751,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",540,LEU,752,0.03342,10.46,target,10.54,0.07886,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",541,LEU,751,0.0347,15.53,target,15.54,0.003817,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",542,GLU,753,0.03213,11.96,target,11.44,-0.5222,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",543,MET,752,0.03342,11.63,target,11.51,-0.1261,False,True,True,False
+ESR1,LIT-PCBA,"pass, flagged",544,LEU,749,0.03728,18.44,target,18.48,0.04633,False,True,True,False
+KRAS,literature,"pass, flagged",7,VAL,543,0,0.543,target,0.5324,-0.01059,False,False,False,False
+KRAS,literature,"pass, flagged",8,VAL,543,0,0.4896,target,0.4598,-0.02971,False,False,False,False
+KRAS,literature,"pass, flagged",9,VAL,543,0,0.528,target,0.5106,-0.01733,False,False,False,False
+KRAS,literature,"pass, flagged",10,GLY,543,0,0.5344,target,0.4806,-0.05384,False,False,False,False
+KRAS,literature,"pass, flagged",11,ALA,543,0,0.5914,target,0.4728,-0.1186,False,False,False,False
+KRAS,literature,"pass, flagged",12,GLY,543,0,0.8915,target,0.96,0.06851,False,False,False,False
+KRAS,literature,"pass, flagged",13,GLY,543,0,0.6668,target,0.5488,-0.118,False,False,False,False
+KRAS,literature,"pass, flagged",14,VAL,543,0,0.5462,target,0.4282,-0.118,False,False,False,False
+KRAS,literature,"pass, flagged",15,GLY,543,0,0.6129,target,0.4771,-0.1358,False,False,False,False
+KRAS,literature,"pass, flagged",16,LYS,543,0,0.7726,target,0.6221,-0.1505,False,False,False,False
+KRAS,literature,"pass, flagged",17,SER,543,0,0.7705,target,0.6614,-0.1091,False,False,False,False
+KRAS,literature,"pass, flagged",18,ALA,542,0.001842,0.7279,target,0.5942,-0.1336,False,True,False,False
+KRAS,literature,"pass, flagged",19,LEU,542,0.001842,0.8006,target,0.5589,-0.2417,False,True,False,False
+KRAS,literature,"pass, flagged",20,THR,543,0,0.9655,target,0.7681,-0.1974,False,False,False,False
+KRAS,literature,"pass, flagged",21,ILE,543,0,1.146,target,1.118,-0.02869,False,False,False,False
+KRAS,literature,"pass, flagged",25,GLN,543,0,2.616,target,2.13,-0.4864,False,False,False,False
+KRAS,literature,"pass, flagged",28,PHE,538,0.009208,1.06,target,1.03,-0.0304,False,True,False,False
+KRAS,literature,"pass, flagged",29,VAL,532,0.02026,3.493,target,3.08,-0.4124,False,True,False,False
+KRAS,literature,"pass, flagged",30,ASP,512,0.05709,4.714,target,3.167,-1.547,False,True,True,False
+KRAS,literature,"pass, flagged",31,GLU,503,0.07366,5.162,target,4.465,-0.6972,False,True,True,False
+KRAS,literature,"pass, flagged",32,TYR,495,0.0884,10.63,target,9.08,-1.551,False,True,True,False
+KRAS,literature,"pass, flagged",33,ASP,492,0.09392,6.466,target,4.281,-2.185,False,True,True,False
+KRAS,literature,"pass, flagged",34,PRO,485,0.1068,9.016,target,3.728,-5.288,False,True,True,False
+KRAS,literature,"pass, flagged",35,THR,477,0.1215,6.675,target,5.477,-1.199,False,True,True,False
+KRAS,literature,"pass, flagged",36,ILE,477,0.1215,7.199,target,5.409,-1.79,False,True,True,False
+KRAS,literature,"pass, flagged",37,GLU,495,0.0884,8.904,target,3.442,-5.462,False,True,True,False
+KRAS,literature,"pass, flagged",38,ASP,527,0.02947,7.671,target,3.235,-4.435,False,True,False,False
+KRAS,literature,"pass, flagged",39,SER,535,0.01473,6.791,target,1.942,-4.849,False,True,False,False
+KRAS,literature,"pass, flagged",40,TYR,543,0,2.203,target,1.835,-0.368,False,False,False,False
+KRAS,literature,"pass, flagged",56,LEU,543,0,1.495,target,2.13,0.6345,True,False,False,False
+KRAS,literature,"pass, flagged",57,ASP,543,0,0.8775,target,0.9221,0.04465,False,False,False,False
+KRAS,literature,"pass, flagged",58,THR,543,0,1.177,target,1.282,0.1047,False,False,False,False
+KRAS,literature,"pass, flagged",59,ALA,536,0.01289,1.762,target,3.115,1.354,True,True,False,True
+KRAS,literature,"pass, flagged",60,GLY,524,0.03499,3.654,target,5.698,2.043,True,True,False,True
+KRAS,literature,"pass, flagged",61,GLN,478,0.1197,5.796,target,7.041,1.246,True,True,False,True
+KRAS,literature,"pass, flagged",62,GLU,459,0.1547,8.767,target,8.205,-0.5613,False,True,False,False
+KRAS,literature,"pass, flagged",63,GLU,444,0.1823,8.893,target,8.683,-0.2101,False,True,True,False
+KRAS,literature,"pass, flagged",64,TYR,448,0.175,11.44,target,11.76,0.327,False,True,True,False
+KRAS,literature,"pass, flagged",65,SER,465,0.1436,7.737,target,8.514,0.7772,True,True,True,False
+KRAS,literature,"pass, flagged",67,MET,490,0.09761,7.2,target,7.757,0.5574,True,True,False,False
+KRAS,literature,"pass, flagged",68,ARG,518,0.04604,7.103,target,5.944,-1.159,False,True,False,False
+KRAS,literature,"pass, flagged",69,ASP,535,0.01473,3.649,target,4.212,0.5631,True,True,False,False
+KRAS,literature,"pass, flagged",71,TYR,542,0.001842,6.827,target,6.113,-0.7142,False,True,False,False
+KRAS,literature,"pass, flagged",72,MET,543,0,3.162,target,3.494,0.332,False,False,False,False
+KRAS,literature,"pass, flagged",78,PHE,543,0,0.5071,target,0.4783,-0.02886,False,False,False,False
+KRAS,literature,"pass, flagged",88,LYS,543,0,2.516,target,2.075,-0.4408,False,False,False,False
+KRAS,literature,"pass, flagged",91,GLU,543,0,2.144,target,2.108,-0.03625,False,False,False,False
+KRAS,literature,"pass, flagged",92,ASP,543,0,0.9519,target,0.6932,-0.2586,False,False,False,False
+KRAS,literature,"pass, flagged",95,HIS,543,0,3.736,target,3.747,0.01123,False,False,False,False
+KRAS,literature,"pass, flagged",96,TYR,543,0,1.21,target,1.132,-0.07837,False,False,False,False
+KRAS,literature,"pass, flagged",97,ARG,543,0,2.014,target,1.847,-0.1673,False,False,False,False
+KRAS,literature,"pass, flagged",98,GLU,543,0,2.585,target,2.491,-0.09409,False,False,False,False
+KRAS,literature,"pass, flagged",99,GLN,543,0,2.589,target,2.692,0.103,False,False,False,False
+KRAS,literature,"pass, flagged",100,ILE,543,0,1.07,target,0.9068,-0.1633,False,False,False,False
+KRAS,literature,"pass, flagged",101,LYS,543,0,1.662,target,2.041,0.3787,False,False,False,False
+KRAS,literature,"pass, flagged",102,ARG,543,0,3.686,target,3.715,0.02849,False,False,False,False
+KRAS,literature,"pass, flagged",103,VAL,543,0,2.406,target,1.982,-0.4239,False,False,False,False
+KRAS,literature,"pass, flagged",106,SER,538,0.009208,2.023,target,2.837,0.8135,True,True,False,False
+KRAS,literature,"pass, flagged",107,GLU,538,0.009208,3.339,target,3.942,0.6035,True,True,False,False
+KRAS,literature,"pass, flagged",116,ASN,543,0,0.5937,target,0.3524,-0.2413,False,False,False,False
+KRAS,literature,"pass, flagged",117,LYS,543,0,0.5953,target,0.4806,-0.1147,False,False,False,False
+KRAS,literature,"pass, flagged",118,CYS,543,0,1.299,target,1.129,-0.1702,False,False,False,False
+KRAS,literature,"pass, flagged",119,ASP,542,0.001842,0.8852,target,0.6485,-0.2366,False,True,False,False
+KRAS,literature,"pass, flagged",120,LEU,541,0.003683,1.262,target,0.8356,-0.4261,False,True,False,False
+KRAS,literature,"pass, flagged",144,THR,542,0.001842,0.4917,target,0.3981,-0.09363,False,True,False,False
+KRAS,literature,"pass, flagged",145,SER,542,0.001842,0.6464,target,0.5169,-0.1296,False,True,False,False
+KRAS,literature,"pass, flagged",146,ALA,542,0.001842,0.7517,target,0.6118,-0.1399,False,True,False,False
+KRAS,literature,"pass, flagged",147,LYS,542,0.001842,1.33,target,1.142,-0.1877,False,True,False,False
+MCL1,literature,"pass, flagged",216,VAL,168,0.02326,1.504,target,1.563,0.05878,False,False,False,False
+MCL1,literature,"pass, flagged",219,GLY,168,0.02326,1.071,target,1.315,0.2435,False,False,False,False
+MCL1,literature,"pass, flagged",220,VAL,168,0.02326,1.292,target,1.209,-0.0835,False,False,False,False
+MCL1,literature,"pass, flagged",223,ASN,168,0.02326,2.412,target,2.688,0.2762,False,False,False,False
+MCL1,literature,"pass, flagged",224,HIS,168,0.02326,1.785,target,2.248,0.4632,False,False,False,False
+MCL1,literature,"pass, flagged",226,THR,168,0.02326,1.945,target,2.223,0.2785,False,False,False,False
+MCL1,literature,"pass, flagged",227,ALA,168,0.02326,1.442,target,1.792,0.3498,False,False,False,False
+MCL1,literature,"pass, flagged",228,PHE,168,0.02326,0.9547,target,1.294,0.3389,False,False,False,False
+MCL1,literature,"pass, flagged",230,GLY,168,0.02326,1.385,target,1.849,0.4643,False,False,False,False
+MCL1,literature,"pass, flagged",231,MET,168,0.02326,1.308,target,2.544,1.236,True,False,False,True
+MCL1,literature,"pass, flagged",233,ARG,168,0.02326,4.401,target,4.332,-0.06911,False,False,False,False
+MCL1,literature,"pass, flagged",234,LYS,168,0.02326,3.169,target,3.34,0.1709,False,False,False,False
+MCL1,literature,"pass, flagged",235,LEU,168,0.02326,1.52,target,1.67,0.1504,False,False,False,False
+MCL1,literature,"pass, flagged",237,ILE,168,0.02326,1.854,target,1.883,0.02937,False,False,False,False
+MCL1,literature,"pass, flagged",242,ASP,172,0,1.809,target,1.969,0.1599,False,False,False,False
+MCL1,literature,"pass, flagged",243,VAL,172,0,1.659,target,1.791,0.1321,False,False,False,False
+MCL1,literature,"pass, flagged",246,LEU,172,0,1.374,target,2.454,1.08,True,False,False,True
+MCL1,literature,"pass, flagged",247,SER,172,0,1.511,target,1.953,0.4421,False,False,False,False
+MCL1,literature,"pass, flagged",248,ARG,172,0,3.132,target,4.517,1.386,True,False,False,True
+MCL1,literature,"pass, flagged",249,VAL,172,0,1.602,target,2.479,0.8765,True,False,False,False
+MCL1,literature,"pass, flagged",250,MET,172,0,1.193,target,1.903,0.7096,True,False,False,False
+MCL1,literature,"pass, flagged",252,HIS,172,0,2.518,target,4.735,2.217,True,False,False,True
+MCL1,literature,"pass, flagged",253,VAL,172,0,1.387,target,3.515,2.128,True,False,False,True
+MCL1,literature,"pass, flagged",254,PHE,172,0,0.7718,target,2.244,1.473,True,False,False,True
+MCL1,literature,"pass, flagged",255,SER,172,0,2.079,target,3.348,1.268,True,False,False,True
+MCL1,literature,"pass, flagged",256,ASP,171,0.005814,4.305,target,4.431,0.1251,False,True,False,False
+MCL1,literature,"pass, flagged",257,GLY,171,0.005814,2.389,target,3.182,0.7936,True,True,False,False
+MCL1,literature,"pass, flagged",258,VAL,172,0,2.317,target,2.44,0.1223,False,False,False,False
+MCL1,literature,"pass, flagged",260,ASN,172,0,0.8313,target,0.8183,-0.01302,False,False,False,False
+MCL1,literature,"pass, flagged",261,TRP,172,0,0.618,target,0.5676,-0.05046,False,False,False,False
+MCL1,literature,"pass, flagged",262,GLY,172,0,0.6074,target,0.5937,-0.01371,False,False,False,False
+MCL1,literature,"pass, flagged",263,ARG,172,0,1.309,target,1.887,0.5783,True,False,False,False
+MCL1,literature,"pass, flagged",265,VAL,172,0,1.407,target,1.343,-0.06371,False,False,False,False
+MCL1,literature,"pass, flagged",266,THR,172,0,0.5992,target,1.045,0.446,False,False,False,False
+MCL1,literature,"pass, flagged",267,LEU,172,0,0.4897,target,0.7089,0.2191,False,False,False,False
+MCL1,literature,"pass, flagged",270,PHE,172,0,0.6786,target,0.869,0.1904,False,False,False,False
+MCL1,literature,"pass, flagged",271,GLY,172,0,0.4448,target,0.5046,0.05974,False,False,False,False
+MCL1,literature,"pass, flagged",274,VAL,172,0,0.5387,target,0.519,-0.01969,False,False,False,False
+MCL1,literature,"pass, flagged",290,LEU,172,0,0.4515,target,0.4922,0.04066,False,False,False,False
+MCL1,literature,"pass, flagged",293,SER,172,0,0.8856,target,0.9944,0.1088,False,False,False,False
+MCL1,literature,"pass, flagged",294,ILE,172,0,0.6348,target,0.6042,-0.03057,False,False,False,False
+MCL1,literature,"pass, flagged",297,VAL,172,0,0.8532,target,0.8594,0.006182,False,False,False,False
+MCL1,literature,"pass, flagged",318,PHE,172,0,0.7101,target,0.8621,0.152,False,False,False,False
+MCL1,literature,"pass, flagged",319,PHE,172,0,1.033,target,1.091,0.05802,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",17,GLU,45,0,0.85,target,0.8894,0.03937,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",72,LYS,45,0,0.4213,target,0.5617,0.1404,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",73,CYS,45,0,0.4393,target,0.4065,-0.03287,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",74,ALA,45,0,0.5472,target,0.5119,-0.03531,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",75,THR,45,0,0.7002,target,0.7483,0.04803,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",76,ILE,45,0,0.7576,target,0.7371,-0.02051,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",77,THR,45,0,1.407,target,1.097,-0.3094,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",78,PRO,45,0,1.574,target,1.375,-0.1989,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",82,ARG,45,0,1.013,target,1.133,0.1199,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",92,TRP,45,0,1.882,target,1.585,-0.2968,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",93,LYS,45,0,1.921,target,2.647,0.7263,True,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",94,SER,45,0,1.386,target,1.269,-0.1172,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",95,PRO,45,0,0.8554,target,0.8617,0.006315,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",96,ASN,45,0,1.317,target,1.324,0.006775,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",97,GLY,45,0,0.9757,target,1.035,0.05967,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",100,ARG,45,0,1.221,target,1.722,0.501,True,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",101,ASN,45,0,2.371,target,2.304,-0.06689,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",109,ARG,45,0,0.7264,target,1.689,0.9623,True,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",132,ARG,45,0,1.139,target,3.629,2.49,True,False,False,True
+IDH1_site2,LIT-PCBA,"pass, flagged",139,TYR,42,0.06667,3.424,target,6.313,2.889,True,True,True,True
+IDH1_site2,LIT-PCBA,"pass, flagged",140,ARG,42,0.06667,2.759,target,6.417,3.659,True,True,True,True
+IDH1_site2,LIT-PCBA,"pass, flagged",275,ASP,40,0.1111,1.677,target,2.026,0.3488,False,True,True,False
+IDH1_site2,LIT-PCBA,"pass, flagged",278,SER,40,0.1111,1.585,target,1.805,0.2195,False,True,True,False
+IDH1_site2,LIT-PCBA,"pass, flagged",279,ASP,40,0.1111,1.722,target,2.107,0.3848,False,True,True,False
+IDH1_site2,LIT-PCBA,"pass, flagged",287,SER,43,0.04444,1.62,target,1.606,-0.01415,False,True,True,False
+IDH1_site2,LIT-PCBA,"pass, flagged",288,LEU,45,0,2.631,target,2.721,0.09046,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",289,GLY,45,0,2.374,target,2.506,0.1321,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",293,SER,45,0,0.4878,target,1.136,0.6485,True,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",306,GLU,45,0,0.8572,target,1.586,0.7285,True,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",307,ALA,45,0,1.423,target,1.369,-0.05466,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",308,ALA,45,0,1.988,target,1.773,-0.2159,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",309,HIS,45,0,4.434,target,4.485,0.0513,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",310,GLY,45,0,1.005,target,1.074,0.06875,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",311,THR,45,0,0.9332,target,1.272,0.3389,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",312,VAL,45,0,1.522,target,1.582,0.05916,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",313,THR,45,0,1.911,target,2.053,0.1417,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",314,ARG,45,0,4.745,target,4.891,0.146,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",315,HIS,45,0,2.265,target,2.455,0.19,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",326,SER,45,0,1.081,target,1.168,0.08715,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",327,THR,45,0,1.402,target,1.508,0.1058,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",328,ASN,45,0,0.879,target,0.8939,0.01491,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",375,ASP,45,0,1.09,target,1.108,0.01813,False,False,False,False
+IDH1_site2,LIT-PCBA,"pass, flagged",383,LEU,45,0,1.515,target,1.806,0.2913,False,False,False,False
+HSP90A,literature,not above floor,21,ALA,384,0,2.584,target,1.059,-1.524,False,False,False,False
+HSP90A,literature,not above floor,22,PHE,384,0,3.338,target,0.9158,-2.422,False,False,False,False
+HSP90A,literature,not above floor,23,GLN,384,0,7.804,target,3.12,-4.684,False,False,False,False
+HSP90A,literature,not above floor,26,ILE,384,0,2.697,target,1.532,-1.164,False,False,False,False
+HSP90A,literature,not above floor,30,MET,384,0,1.73,target,0.7455,-0.9843,False,False,False,False
+HSP90A,literature,not above floor,47,GLU,384,0,0.3364,target,0.4958,0.1594,False,False,False,False
+HSP90A,literature,not above floor,48,LEU,384,0,0.3764,target,0.3716,-0.00479,False,False,False,False
+HSP90A,literature,not above floor,49,ILE,384,0,0.3184,target,0.3027,-0.01573,False,False,False,False
+HSP90A,literature,not above floor,50,SER,384,0,0.9526,target,0.8993,-0.0533,False,False,False,False
+HSP90A,literature,not above floor,51,ASN,384,0,1.116,target,0.7084,-0.4073,False,False,False,False
+HSP90A,literature,not above floor,52,SER,384,0,0.2711,target,0.3132,0.04205,False,False,False,False
+HSP90A,literature,not above floor,54,ASP,384,0,0.4812,target,0.488,0.006769,False,False,False,False
+HSP90A,literature,not above floor,55,ALA,384,0,0.3671,target,0.3877,0.02056,False,False,False,False
+HSP90A,literature,not above floor,58,LYS,384,0,2.35,target,2.468,0.1189,False,False,False,False
+HSP90A,literature,not above floor,62,GLU,384,0,1.31,target,1.334,0.02454,False,False,False,False
+HSP90A,literature,not above floor,91,ILE,384,0,0.3852,target,0.3982,0.01308,False,False,False,False
+HSP90A,literature,not above floor,93,ASP,384,0,0.2885,target,0.2993,0.01086,False,False,False,False
+HSP90A,literature,not above floor,95,GLY,384,0,0.3895,target,0.381,-0.008538,False,False,False,False
+HSP90A,literature,not above floor,96,ILE,384,0,1.6,target,0.8223,-0.7774,False,False,False,False
+HSP90A,literature,not above floor,97,GLY,384,0,0.502,target,0.5739,0.07184,False,False,False,False
+HSP90A,literature,not above floor,98,MET,384,0,0.5835,target,0.7536,0.1701,False,False,False,False
+HSP90A,literature,not above floor,99,THR,384,0,0.8573,target,0.9832,0.1259,False,False,False,False
+HSP90A,literature,not above floor,102,ASP,384,0,1.174,target,1.475,0.3002,False,False,False,False
+HSP90A,literature,not above floor,103,LEU,384,0,1.494,target,1.636,0.1423,False,False,False,False
+HSP90A,literature,not above floor,104,ILE,383,0.002604,1.52,target,1.78,0.2602,False,True,False,False
+HSP90A,literature,not above floor,105,ASN,383,0.002604,3.584,target,3.982,0.3973,False,True,False,False
+HSP90A,literature,not above floor,106,ASN,384,0,6.049,target,7.555,1.506,True,False,False,True
+HSP90A,literature,not above floor,107,LEU,383,0.002604,5.992,target,5.578,-0.4138,False,True,False,False
+HSP90A,literature,not above floor,108,GLY,382,0.005208,8.93,target,9.02,0.08978,False,True,False,False
+HSP90A,literature,not above floor,109,THR,381,0.007812,9.478,target,9.157,-0.3214,False,True,False,False
+HSP90A,literature,not above floor,110,ILE,382,0.005208,7,target,6.959,-0.041,False,True,False,False
+HSP90A,literature,not above floor,111,ALA,381,0.007812,5.254,target,5.027,-0.2273,False,True,False,False
+HSP90A,literature,not above floor,112,LYS,380,0.01042,10.75,target,8.39,-2.361,False,True,False,False
+HSP90A,literature,not above floor,113,SER,381,0.007812,4.795,target,4.662,-0.1328,False,True,False,False
+HSP90A,literature,not above floor,114,GLY,383,0.002604,2.829,target,2.849,0.01916,False,True,False,False
+HSP90A,literature,not above floor,115,THR,384,0,2.365,target,2.075,-0.2902,False,False,False,False
+HSP90A,literature,not above floor,130,MET,384,0,2.038,target,1.787,-0.251,False,False,False,False
+HSP90A,literature,not above floor,131,ILE,384,0,0.6298,target,0.9412,0.3113,False,False,False,False
+HSP90A,literature,not above floor,132,GLY,384,0,0.9132,target,1.174,0.2604,False,False,False,False
+HSP90A,literature,not above floor,133,GLN,384,0,1.933,target,2.032,0.09871,False,False,False,False
+HSP90A,literature,not above floor,134,PHE,384,0,1.042,target,2.155,1.113,True,False,False,True
+HSP90A,literature,not above floor,135,GLY,384,0,0.9329,target,1.81,0.877,True,False,False,False
+HSP90A,literature,not above floor,136,VAL,384,0,0.8113,target,1.259,0.4477,False,False,False,False
+HSP90A,literature,not above floor,137,GLY,384,0,0.5417,target,0.6687,0.127,False,False,False,False
+HSP90A,literature,not above floor,138,PHE,384,0,0.6324,target,0.6355,0.003085,False,False,False,False
+HSP90A,literature,not above floor,139,TYR,384,0,1.305,target,0.9513,-0.3534,False,False,False,False
+HSP90A,literature,not above floor,141,ALA,384,0,0.3558,target,0.3324,-0.02341,False,False,False,False
+HSP90A,literature,not above floor,142,TYR,384,0,1.309,target,0.3192,-0.9893,False,False,False,False
+HSP90A,literature,not above floor,148,VAL,384,0,0.3454,target,0.2635,-0.08189,False,False,False,False
+HSP90A,literature,not above floor,150,VAL,384,0,0.3446,target,0.473,0.1283,False,False,False,False
+HSP90A,literature,not above floor,152,THR,384,0,0.4822,target,0.4945,0.01231,False,False,False,False
+HSP90A,literature,not above floor,154,HIS,384,0,1.261,target,1.247,-0.01393,False,False,False,False
+HSP90A,literature,not above floor,162,TRP,384,0,0.4728,target,0.5193,0.04657,False,False,False,False
+HSP90A,literature,not above floor,170,PHE,384,0,1.231,target,0.7238,-0.5076,False,False,False,False
+HSP90A,literature,not above floor,183,GLY,384,0,0.39,target,0.4128,0.02277,False,False,False,False
+HSP90A,literature,not above floor,184,THR,384,0,0.3948,target,0.4267,0.03184,False,False,False,False
+HSP90A,literature,not above floor,186,VAL,384,0,0.2866,target,0.295,0.0084,False,False,False,False
+AKR1B1,literature,not above floor,21,TRP,156,0,0.2935,target,0.3597,0.06615,False,False,False,False
+AKR1B1,literature,not above floor,22,LYS,156,0,0.3099,target,0.3885,0.07862,False,False,False,False
+AKR1B1,literature,not above floor,48,VAL,156,0,1.346,target,0.4314,-0.9145,False,False,False,False
+AKR1B1,literature,not above floor,49,TYR,156,0,0.3246,target,0.3655,0.04092,False,False,False,False
+AKR1B1,literature,not above floor,50,GLN,156,0,2.536,target,2.41,-0.1261,False,False,False,False
+AKR1B1,literature,not above floor,78,LYS,156,0,0.296,target,0.2432,-0.05281,False,False,False,False
+AKR1B1,literature,not above floor,80,TRP,156,0,0.3947,target,0.3951,0.0004043,False,False,False,False
+AKR1B1,literature,not above floor,81,CYS,156,0,0.3374,target,0.4028,0.06548,False,False,False,False
+AKR1B1,literature,not above floor,111,HIS,156,0,0.2572,target,0.2843,0.02713,False,False,False,False
+AKR1B1,literature,not above floor,112,TRP,156,0,0.3546,target,0.4398,0.08523,False,False,False,False
+AKR1B1,literature,not above floor,113,PRO,156,0,0.5826,target,0.3853,-0.1973,False,False,False,False
+AKR1B1,literature,not above floor,114,THR,156,0,0.9857,target,0.7593,-0.2264,False,False,False,False
+AKR1B1,literature,not above floor,116,PHE,156,0,0.5948,target,0.7858,0.191,False,False,False,False
+AKR1B1,literature,not above floor,122,PHE,156,0,0.8315,target,0.9357,0.1042,False,False,False,False
+AKR1B1,literature,not above floor,123,PHE,156,0,0.9516,target,1.533,0.5818,True,False,False,False
+AKR1B1,literature,not above floor,124,PRO,156,0,0.8841,target,1.154,0.2698,False,False,False,False
+AKR1B1,literature,not above floor,125,LEU,156,0,1.523,target,1.883,0.3602,False,False,False,False
+AKR1B1,literature,not above floor,129,GLY,155,0.00641,1.881,target,2.424,0.5424,True,True,False,False
+AKR1B1,literature,not above floor,130,ASN,156,0,1.582,target,2.281,0.6983,True,False,False,False
+AKR1B1,literature,not above floor,131,VAL,156,0,1.458,target,1.575,0.1169,False,False,False,False
+AKR1B1,literature,not above floor,161,ASN,156,0,0.3253,target,1.129,0.8039,True,False,False,False
+AKR1B1,literature,not above floor,210,TYR,156,0,0.2787,target,0.2337,-0.04493,False,False,False,False
+AKR1B1,literature,not above floor,211,SER,156,0,0.2274,target,0.2137,-0.01376,False,False,False,False
+AKR1B1,literature,not above floor,215,SER,156,0,0.4459,target,0.4192,-0.02673,False,False,False,False
+AKR1B1,literature,not above floor,217,ASP,156,0,0.5052,target,0.4603,-0.0449,False,False,False,False
+AKR1B1,literature,not above floor,218,ARG,156,0,0.8603,target,0.8801,0.01972,False,False,False,False
+AKR1B1,literature,not above floor,219,PRO,156,0,0.7139,target,0.8352,0.1213,False,False,False,False
+AKR1B1,literature,not above floor,220,TRP,156,0,0.6424,target,0.9146,0.2722,False,False,False,False
+AKR1B1,literature,not above floor,298,VAL,156,0,1.881,target,1.8,-0.08098,False,False,False,False
+AKR1B1,literature,not above floor,299,CYS,156,0,0.9592,target,0.8116,-0.1476,False,False,False,False
+AKR1B1,literature,not above floor,300,ALA,156,0,2.406,target,2.297,-0.1094,False,False,False,False
+AKR1B1,literature,not above floor,301,LEU,155,0.00641,2.724,target,3.83,1.106,True,True,False,True
+AKR1B1,literature,not above floor,302,LEU,155,0.00641,4.713,target,3.769,-0.9431,False,True,False,False
+AKR1B1,literature,not above floor,303,SER,155,0.00641,2.349,target,1.659,-0.6893,False,True,False,False
+AKR1B1,literature,not above floor,304,CYS,155,0.00641,1.336,target,1.187,-0.1487,False,True,False,False
+AKR1B1,literature,not above floor,305,THR,155,0.00641,1.57,target,1.48,-0.09054,False,True,False,False
+AKR1B1,literature,not above floor,307,HIS,155,0.00641,0.5684,target,0.6421,0.07363,False,True,False,False
+AKR1B1,literature,not above floor,309,ASP,155,0.00641,0.6421,target,0.5885,-0.05355,False,True,False,False
+AKR1B1,literature,not above floor,310,TYR,155,0.00641,0.6448,target,1.203,0.5581,True,True,False,False
+AKR1B1,literature,not above floor,311,PRO,155,0.00641,0.4012,target,0.516,0.1148,False,True,False,False
+AKR1B1,literature,not above floor,312,PHE,155,0.00641,0.8122,target,0.8227,0.01044,False,True,False,False
+PKM2,LIT-PCBA,not above floor,26,PHE,47,0,0.3754,target,1.704,1.329,True,False,False,True
+PKM2,LIT-PCBA,not above floor,27,LEU,47,0,0.4741,target,0.7008,0.2267,False,False,False,False
+PKM2,LIT-PCBA,not above floor,29,HIS,47,0,0.3086,target,0.5313,0.2227,False,False,False,False
+PKM2,LIT-PCBA,not above floor,30,MET,47,0,1.421,target,1.51,0.08847,False,False,False,False
+PKM2,LIT-PCBA,not above floor,33,LEU,47,0,0.3439,target,0.3899,0.046,False,False,False,False
+PKM2,LIT-PCBA,not above floor,311,LYS,47,0,0.2521,target,0.3181,0.06593,False,False,False,False
+PKM2,LIT-PCBA,not above floor,315,GLY,47,0,0.2684,target,0.3472,0.07885,False,False,False,False
+PKM2,LIT-PCBA,not above floor,318,ASN,47,0,1.105,target,0.3985,-0.7061,False,False,False,False
+PKM2,LIT-PCBA,not above floor,350,ASN,47,0,0.2263,target,0.28,0.05371,False,False,False,False
+PKM2,LIT-PCBA,not above floor,353,LEU,47,0,0.3015,target,0.4523,0.1507,False,False,False,False
+PKM2,LIT-PCBA,not above floor,354,ASP,47,0,0.2785,target,0.42,0.1416,False,False,False,False
+PKM2,LIT-PCBA,not above floor,355,GLY,47,0,0.2777,target,0.3603,0.08266,False,False,False,False
+PKM2,LIT-PCBA,not above floor,388,ALA,47,0,0.2958,target,0.3711,0.07526,False,False,False,False
+PKM2,LIT-PCBA,not above floor,389,ILE,47,0,0.2672,target,0.4282,0.161,False,False,False,False
+PKM2,LIT-PCBA,not above floor,390,TYR,47,0,0.2521,target,0.4899,0.2378,False,False,False,False
+PKM2,LIT-PCBA,not above floor,391,HIS,47,0,0.3875,target,0.462,0.07458,False,False,False,False
+PKM2,LIT-PCBA,not above floor,393,GLN,47,0,0.4579,target,0.9613,0.5034,True,False,False,False
+PKM2,LIT-PCBA,not above floor,394,LEU,47,0,0.3294,target,0.4127,0.08331,False,False,False,False
+PKM2,LIT-PCBA,not above floor,397,GLU,47,0,0.5064,target,0.5435,0.03703,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,82,MET,40,0,1.192,target,1.236,0.0439,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,90,GLY,40,0,0.641,target,0.5975,-0.04341,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,93,HIS,40,0,1.286,target,1.247,-0.03914,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,94,ILE,40,0,1.294,target,1.226,-0.06804,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,98,MET,40,0,1.472,target,1.241,-0.2305,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,99,TRP,40,0,0.632,target,0.8414,0.2095,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,109,TRP,40,0,0.5213,target,0.7074,0.1861,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,110,THR,40,0,1.097,target,1.266,0.1694,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,113,ASP,40,0,0.5434,target,0.7147,0.1712,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,114,VAL,40,0,0.4883,target,0.7579,0.2696,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,117,VAL,40,0,0.5407,target,1.083,0.542,True,False,False,False
+ADRB2,LIT-PCBA,not above floor,118,THR,40,0,1.245,target,1.299,0.05381,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,191,CYS,40,0,1.081,target,0.9541,-0.1264,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,192,ASP,40,0,1.729,target,0.9719,-0.7569,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,193,PHE,40,0,0.8194,target,1.387,0.5672,True,False,False,False
+ADRB2,LIT-PCBA,not above floor,194,PHE,40,0,0.748,target,1.127,0.3791,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,195,THR,40,0,0.7145,target,1.289,0.5741,True,False,False,False
+ADRB2,LIT-PCBA,not above floor,199,TYR,40,0,0.7092,target,1.793,1.084,True,False,False,True
+ADRB2,LIT-PCBA,not above floor,200,ALA,40,0,0.727,target,1.563,0.8362,True,False,False,False
+ADRB2,LIT-PCBA,not above floor,203,SER,40,0,0.9596,target,1.64,0.6804,True,False,False,False
+ADRB2,LIT-PCBA,not above floor,204,SER,40,0,1.016,target,1.205,0.1898,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,207,SER,40,0,0.7804,target,2.298,1.517,True,False,False,True
+ADRB2,LIT-PCBA,not above floor,286,TRP,40,0,0.5421,target,0.9681,0.426,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,289,PHE,40,0,0.4865,target,0.6766,0.1901,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,290,PHE,40,0,0.6033,target,0.6821,0.07883,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,293,ASN,40,0,1.234,target,1.696,0.4615,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,296,HIS,40,0,3.718,target,4.01,0.2921,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,297,VAL,40,0,2.362,target,2.778,0.4164,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,303,ILE,40,0,2.876,target,3.567,0.6913,True,False,False,False
+ADRB2,LIT-PCBA,not above floor,304,ARG,40,0,4.291,target,3.759,-0.5312,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,305,LYS,40,0,2.893,target,3.172,0.2784,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,308,TYR,40,0,0.9448,target,1.73,0.785,True,False,False,False
+ADRB2,LIT-PCBA,not above floor,309,ILE,40,0,1.788,target,1.613,-0.1757,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,312,ASN,40,0,1.119,target,1.22,0.1006,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,313,TRP,40,0,0.6435,target,0.7731,0.1296,False,False,False,False
+ADRB2,LIT-PCBA,not above floor,316,TYR,40,0,0.8041,target,1.086,0.2816,False,False,False,False
+ACHE_MOUSE,literature,not above floor,103,TYR,164,0,1.313,target,1.071,-0.2424,False,False,False,False
+ACHE_MOUSE,literature,not above floor,104,VAL,164,0,0.4365,target,0.7099,0.2735,False,False,False,False
+ACHE_MOUSE,literature,not above floor,105,ASP,164,0,2.067,target,1.849,-0.2173,False,False,False,False
+ACHE_MOUSE,literature,not above floor,106,THR,164,0,1.09,target,1.535,0.4454,False,False,False,False
+ACHE_MOUSE,literature,not above floor,107,LEU,164,0,0.8889,target,1.315,0.4265,False,False,False,False
+ACHE_MOUSE,literature,not above floor,113,GLY,164,0,0.3983,target,0.5734,0.175,False,False,False,False
+ACHE_MOUSE,literature,not above floor,114,THR,164,0,0.6321,target,0.7631,0.131,False,False,False,False
+ACHE_MOUSE,literature,not above floor,117,TRP,164,0,0.3665,target,0.4912,0.1247,False,False,False,False
+ACHE_MOUSE,literature,not above floor,118,ASN,164,0,0.523,target,0.5777,0.05468,False,False,False,False
+ACHE_MOUSE,literature,not above floor,151,GLY,164,0,0.3611,target,0.4377,0.07661,False,False,False,False
+ACHE_MOUSE,literature,not above floor,152,GLY,164,0,0.3524,target,0.385,0.0326,False,False,False,False
+ACHE_MOUSE,literature,not above floor,153,GLY,164,0,0.2764,target,0.3809,0.1045,False,False,False,False
+ACHE_MOUSE,literature,not above floor,154,PHE,164,0,0.3531,target,0.3416,-0.01146,False,False,False,False
+ACHE_MOUSE,literature,not above floor,155,TYR,164,0,0.5189,target,0.7197,0.2009,False,False,False,False
+ACHE_MOUSE,literature,not above floor,156,SER,164,0,0.3281,target,0.3886,0.06056,False,False,False,False
+ACHE_MOUSE,literature,not above floor,164,TYR,164,0,0.3007,target,0.3149,0.01416,False,False,False,False
+ACHE_MOUSE,literature,not above floor,233,GLU,164,0,0.3138,target,0.3272,0.01339,False,False,False,False
+ACHE_MOUSE,literature,not above floor,234,SER,164,0,2.344,target,0.4739,-1.87,False,False,False,False
+ACHE_MOUSE,literature,not above floor,235,ALA,164,0,0.2731,target,0.2885,0.01536,False,False,False,False
+ACHE_MOUSE,literature,not above floor,236,GLY,164,0,0.2402,target,0.2796,0.03933,False,False,False,False
+ACHE_MOUSE,literature,not above floor,267,TRP,164,0,0.264,target,0.3275,0.06353,False,False,False,False
+ACHE_MOUSE,literature,not above floor,310,GLN,164,0,0.9208,target,0.9105,-0.01029,False,False,False,False
+ACHE_MOUSE,literature,not above floor,313,VAL,164,0,0.5746,target,0.6509,0.07635,False,False,False,False
+ACHE_MOUSE,literature,not above floor,314,ASP,164,0,0.9764,target,0.9378,-0.03861,False,False,False,False
+ACHE_MOUSE,literature,not above floor,316,GLU,164,0,0.9297,target,1.047,0.1173,False,False,False,False
+ACHE_MOUSE,literature,not above floor,317,TRP,164,0,4.706,target,3.462,-1.244,False,False,False,False
+ACHE_MOUSE,literature,not above floor,318,HIS,164,0,1.334,target,1.426,0.0921,False,False,False,False
+ACHE_MOUSE,literature,not above floor,320,LEU,164,0,0.5914,target,0.7646,0.1732,False,False,False,False
+ACHE_MOUSE,literature,not above floor,321,PRO,164,0,0.5411,target,0.7795,0.2384,False,False,False,False
+ACHE_MOUSE,literature,not above floor,322,GLN,164,0,1.265,target,1.47,0.2053,False,False,False,False
+ACHE_MOUSE,literature,not above floor,323,GLU,164,0,1.24,target,1.317,0.07763,False,False,False,False
+ACHE_MOUSE,literature,not above floor,324,SER,164,0,0.6601,target,0.8488,0.1888,False,False,False,False
+ACHE_MOUSE,literature,not above floor,325,ILE,164,0,1.307,target,0.826,-0.4813,False,False,False,False
+ACHE_MOUSE,literature,not above floor,326,PHE,164,0,0.4772,target,0.5555,0.07826,False,False,False,False
+ACHE_MOUSE,literature,not above floor,327,ARG,164,0,0.851,target,0.8523,0.001293,False,False,False,False
+ACHE_MOUSE,literature,not above floor,328,PHE,164,0,0.4205,target,0.7821,0.3617,False,False,False,False
+ACHE_MOUSE,literature,not above floor,329,SER,164,0,0.4344,target,0.5293,0.0949,False,False,False,False
+ACHE_MOUSE,literature,not above floor,330,PHE,164,0,0.3523,target,0.4206,0.06831,False,False,False,False
+ACHE_MOUSE,literature,not above floor,368,TYR,164,0,1.932,target,2.208,0.2759,False,False,False,False
+ACHE_MOUSE,literature,not above floor,369,PHE,164,0,1.263,target,0.9995,-0.2637,False,False,False,False
+ACHE_MOUSE,literature,not above floor,371,VAL,164,0,1.306,target,1.098,-0.2077,False,False,False,False
+ACHE_MOUSE,literature,not above floor,372,TYR,164,0,1.102,target,2.468,1.366,True,False,False,True
+ACHE_MOUSE,literature,not above floor,373,GLY,164,0,1.019,target,1.185,0.1659,False,False,False,False
+ACHE_MOUSE,literature,not above floor,470,TRP,164,0,0.5095,target,0.7156,0.2061,False,False,False,False
+ACHE_MOUSE,literature,not above floor,474,MET,164,0,1.066,target,1.054,-0.01236,False,False,False,False
+ACHE_MOUSE,literature,not above floor,477,PRO,164,0,0.4351,target,0.5457,0.1106,False,False,False,False
+ACHE_MOUSE,literature,not above floor,478,HIS,164,0,1.737,target,1.785,0.04733,False,False,False,False
+ACHE_MOUSE,literature,not above floor,479,GLY,164,0,0.4003,target,0.5168,0.1166,False,False,False,False
+ACHE_MOUSE,literature,not above floor,480,TYR,164,0,0.3797,target,0.4565,0.07681,False,False,False,False
+ACHE_MOUSE,literature,not above floor,482,ILE,164,0,0.3348,target,0.367,0.0322,False,False,False,False
+VDR,LIT-PCBA,not above floor,142,THR,48,0,0.1765,target,0.3815,0.2049,False,False,False,False
+VDR,LIT-PCBA,not above floor,143,TYR,48,0,0.2467,target,0.6157,0.369,False,False,False,False
+VDR,LIT-PCBA,not above floor,144,ASP,48,0,0.2206,target,0.3641,0.1435,False,False,False,False
+VDR,LIT-PCBA,not above floor,145,PRO,48,0,0.2944,target,0.3975,0.1031,False,False,False,False
+VDR,LIT-PCBA,not above floor,147,TYR,48,0,0.35,target,0.8553,0.5053,True,False,False,False
+VDR,LIT-PCBA,not above floor,150,PHE,48,0,0.3608,target,0.7544,0.3936,False,False,False,False
+VDR,LIT-PCBA,not above floor,153,PHE,48,0,0.2838,target,0.3079,0.02402,False,False,False,False
+VDR,LIT-PCBA,not above floor,227,LEU,48,0,0.273,target,0.3402,0.06722,False,False,False,False
+VDR,LIT-PCBA,not above floor,230,LEU,48,0,0.3793,target,0.5078,0.1285,False,False,False,False
+VDR,LIT-PCBA,not above floor,231,ALA,48,0,0.2639,target,0.3184,0.05447,False,False,False,False
+VDR,LIT-PCBA,not above floor,233,LEU,48,0,0.366,target,1.026,0.6605,True,False,False,False
+VDR,LIT-PCBA,not above floor,234,VAL,48,0,0.236,target,0.3279,0.09186,False,False,False,False
+VDR,LIT-PCBA,not above floor,236,TYR,48,0,0.2212,target,0.3443,0.1231,False,False,False,False
+VDR,LIT-PCBA,not above floor,237,SER,48,0,1.025,target,0.9442,-0.08117,False,False,False,False
+VDR,LIT-PCBA,not above floor,240,LYS,48,0,0.2394,target,0.392,0.1526,False,False,False,False
+VDR,LIT-PCBA,not above floor,268,ILE,48,0,0.2262,target,0.4033,0.1772,False,False,False,False
+VDR,LIT-PCBA,not above floor,271,ILE,48,0,0.726,target,0.7668,0.04082,False,False,False,False
+VDR,LIT-PCBA,not above floor,272,MET,48,0,0.2076,target,0.3287,0.1211,False,False,False,False
+VDR,LIT-PCBA,not above floor,274,ARG,48,0,0.1957,target,1.172,0.9766,True,False,False,False
+VDR,LIT-PCBA,not above floor,275,SER,48,0,0.1707,target,0.3308,0.1601,False,False,False,False
+VDR,LIT-PCBA,not above floor,276,ASN,48,0,0.1838,target,0.3628,0.179,False,False,False,False
+VDR,LIT-PCBA,not above floor,277,GLU,48,0,0.2315,target,0.4152,0.1838,False,False,False,False
+VDR,LIT-PCBA,not above floor,278,SER,48,0,0.2203,target,0.3595,0.1392,False,False,False,False
+VDR,LIT-PCBA,not above floor,286,TRP,48,0,0.2307,target,0.4428,0.212,False,False,False,False
+VDR,LIT-PCBA,not above floor,288,CYS,48,0,0.2529,target,0.4316,0.1787,False,False,False,False
+VDR,LIT-PCBA,not above floor,295,TYR,48,0,0.3115,target,0.4721,0.1606,False,False,False,False
+VDR,LIT-PCBA,not above floor,296,ARG,48,0,0.5673,target,3.887,3.32,True,False,False,True
+VDR,LIT-PCBA,not above floor,300,VAL,48,0,0.7991,target,0.6298,-0.1693,False,False,False,False
+VDR,LIT-PCBA,not above floor,303,ALA,48,0,0.6326,target,0.4332,-0.1995,False,False,False,False
+VDR,LIT-PCBA,not above floor,305,HIS,48,0,1.314,target,0.691,-0.6231,False,False,False,False
+VDR,LIT-PCBA,not above floor,309,LEU,48,0,0.3279,target,0.3195,-0.008388,False,False,False,False
+VDR,LIT-PCBA,not above floor,310,ILE,48,0,0.8187,target,0.9191,0.1004,False,False,False,False
+VDR,LIT-PCBA,not above floor,313,LEU,48,0,1.294,target,1.333,0.03921,False,False,False,False
+VDR,LIT-PCBA,not above floor,317,GLN,48,0,0.2495,target,0.3361,0.08663,False,False,False,False
+VDR,LIT-PCBA,not above floor,397,HIS,48,0,0.7703,target,0.4122,-0.3581,False,False,False,False
+VDR,LIT-PCBA,not above floor,401,TYR,48,0,0.3855,target,0.3843,-0.001188,False,False,False,False
+VDR,LIT-PCBA,not above floor,404,LEU,48,0,0.4975,target,1.453,0.955,True,False,False,False
+VDR,LIT-PCBA,not above floor,414,LEU,48,0,0.3752,target,0.3253,-0.0499,False,False,False,False
+VDR,LIT-PCBA,not above floor,418,VAL,48,0,0.3001,target,0.2809,-0.01922,False,False,False,False
+VDR,LIT-PCBA,not above floor,422,PHE,48,0,0.3494,target,0.5738,0.2243,False,False,False,False
+TP53,LIT-PCBA,not above floor,109,PHE,119,0,0.3494,target,0.3832,0.03373,False,False,False,False
+TP53,LIT-PCBA,not above floor,145,LEU,119,0,1.036,target,0.6288,-0.4077,False,False,False,False
+TP53,LIT-PCBA,not above floor,146,TRP,119,0,0.6783,target,0.5846,-0.09363,False,False,False,False
+TP53,LIT-PCBA,not above floor,147,VAL,119,0,0.5483,target,0.5344,-0.01391,False,False,False,False
+TP53,LIT-PCBA,not above floor,148,ASP,119,0,0.5835,target,0.6461,0.06269,False,False,False,False
+TP53,LIT-PCBA,not above floor,149,SER,119,0,0.7259,target,0.7953,0.06941,False,False,False,False
+TP53,LIT-PCBA,not above floor,150,THR,119,0,0.6931,target,1.033,0.3402,False,False,False,False
+TP53,LIT-PCBA,not above floor,151,PRO,119,0,0.5737,target,0.7959,0.2222,False,False,False,False
+TP53,LIT-PCBA,not above floor,152,PRO,119,0,0.7355,target,0.9752,0.2397,False,False,False,False
+TP53,LIT-PCBA,not above floor,153,PRO,119,0,1.002,target,1.4,0.398,False,False,False,False
+TP53,LIT-PCBA,not above floor,154,GLY,119,0,0.7333,target,0.8979,0.1647,False,False,False,False
+TP53,LIT-PCBA,not above floor,155,THR,119,0,0.6727,target,0.7217,0.04899,False,False,False,False
+TP53,LIT-PCBA,not above floor,156,ARG,119,0,1.393,target,0.6186,-0.7746,False,False,False,False
+TP53,LIT-PCBA,not above floor,157,VAL,119,0,1.313,target,1.346,0.03303,False,False,False,False
+TP53,LIT-PCBA,not above floor,218,VAL,119,0,0.3254,target,0.4912,0.1658,False,False,False,False
+TP53,LIT-PCBA,not above floor,219,PRO,119,0,0.489,target,0.7643,0.2753,False,False,False,False
+TP53,LIT-PCBA,not above floor,220,CYS,119,0,0.6834,target,1.418,0.7347,True,False,False,False
+TP53,LIT-PCBA,not above floor,221,GLU,119,0,2.508,target,2.637,0.1294,False,False,False,False
+TP53,LIT-PCBA,not above floor,222,PRO,119,0,1.142,target,2.008,0.8666,True,False,False,False
+TP53,LIT-PCBA,not above floor,223,PRO,119,0,1.096,target,1.576,0.4798,False,False,False,False
+TP53,LIT-PCBA,not above floor,224,GLU,119,0,3.126,target,2.67,-0.456,False,False,False,False
+TP53,LIT-PCBA,not above floor,226,GLY,116,0.02521,2.57,target,2.669,0.09896,False,True,False,False
+TP53,LIT-PCBA,not above floor,227,SER,118,0.008403,1.647,target,2.007,0.3601,False,True,False,False
+TP53,LIT-PCBA,not above floor,228,ASP,119,0,1.348,target,2.038,0.6895,True,False,False,False
+TP53,LIT-PCBA,not above floor,229,CYS,119,0,0.871,target,1.134,0.2633,False,False,False,False
+TP53,LIT-PCBA,not above floor,230,THR,119,0,1.261,target,1.306,0.04508,False,False,False,False
+TP53,LIT-PCBA,not above floor,232,ILE,119,0,1.339,target,0.869,-0.4697,False,False,False,False
+TP53,LIT-PCBA,not above floor,257,LEU,119,0,0.2969,target,0.4007,0.1038,False,False,False,False
+PTP1B,literature,not above floor,187,SER,48,0,0.241,target,0.523,0.2819,False,False,False,False
+PTP1B,literature,not above floor,188,PRO,48,0,0.2767,target,0.4912,0.2145,False,False,False,False
+PTP1B,literature,not above floor,189,ALA,48,0,0.1329,target,0.4335,0.3006,False,False,False,False
+PTP1B,literature,not above floor,190,SER,48,0,0.2722,target,0.485,0.2128,False,False,False,False
+PTP1B,literature,not above floor,192,LEU,48,0,0.3519,target,0.6679,0.316,False,False,False,False
+PTP1B,literature,not above floor,193,ASN,48,0,0.4442,target,1.57,1.126,True,False,False,True
+PTP1B,literature,not above floor,195,LEU,48,0,0.2222,target,0.4724,0.2502,False,False,False,False
+PTP1B,literature,not above floor,196,PHE,48,0,1.534,target,3.888,2.354,True,False,False,True
+PTP1B,literature,not above floor,197,LYS,48,0,0.927,target,1.231,0.3043,False,False,False,False
+PTP1B,literature,not above floor,199,ARG,48,0,0.245,target,0.4356,0.1906,False,False,False,False
+PTP1B,literature,not above floor,200,GLU,48,0,0.851,target,1.453,0.6021,True,False,False,False
+PTP1B,literature,not above floor,229,ASP,48,0,0.1587,target,0.2729,0.1142,False,False,False,False
+PTP1B,literature,not above floor,232,LEU,48,0,0.1896,target,0.4545,0.2649,False,False,False,False
+PTP1B,literature,not above floor,235,MET,48,0,0.7705,target,1.001,0.2303,False,False,False,False
+PTP1B,literature,not above floor,236,ASP,48,0,0.6742,target,1.094,0.4196,False,False,False,False
+PTP1B,literature,not above floor,273,ALA,48,0,0.2044,target,0.4252,0.2208,False,False,False,False
+PTP1B,literature,not above floor,276,GLU,48,0,0.8365,target,1.873,1.037,True,False,False,True
+PTP1B,literature,not above floor,277,GLY,48,0,0.2899,target,0.6824,0.3925,False,False,False,False
+PTP1B,literature,not above floor,278,ALA,48,0,0.3738,target,0.9747,0.6009,True,False,False,False
+PTP1B,literature,not above floor,279,LYS,48,0,1.455,target,1.964,0.5093,True,False,False,False
+PTP1B,literature,not above floor,280,PHE,47,0.02083,1.654,target,2.893,1.239,True,True,False,True
+PTP1B,literature,not above floor,281,ILE,46,0.04167,2.532,target,3.178,0.6465,True,True,False,False
+PTP1B,literature,not above floor,282,MET,44,0.08333,4.726,target,5.467,0.7413,True,True,True,False
+PTP1B,literature,not above floor,283,GLY,18,0.625,,none,5.713,,,True,True,False
+PTP1B,literature,not above floor,284,ASP,14,0.7083,,none,7.465,,,True,True,False
+PTP1B,literature,not above floor,285,SER,6,0.875,,none,15.35,,,True,True,False
+PTP1B,literature,not above floor,287,VAL,4,0.9167,,none,16.03,,,True,True,False
+PTP1B,literature,not above floor,289,ASP,1,0.9792,,none,,,,True,False,False
+PTP1B,literature,not above floor,290,GLN,2,0.9583,,none,10.94,,,True,False,False
+PTP1B,literature,not above floor,291,TRP,2,0.9583,,none,11.89,,,True,False,False
+PTP1B,literature,not above floor,292,LYS,2,0.9583,,none,5.812,,,True,False,False
+GBA,LIT-PCBA,not above floor,159,ARG,60,0,0.2177,target,0.2717,0.05397,False,False,False,False
+GBA,LIT-PCBA,not above floor,165,CYS,60,0,0.2422,target,0.2735,0.03136,False,False,False,False
+GBA,LIT-PCBA,not above floor,166,ASP,60,0,0.2307,target,0.3433,0.1126,False,False,False,False
+GBA,LIT-PCBA,not above floor,167,PHE,60,0,0.2361,target,0.3137,0.07758,False,False,False,False
+GBA,LIT-PCBA,not above floor,218,TRP,60,0,0.1994,target,0.2224,0.02292,False,False,False,False
+GBA,LIT-PCBA,not above floor,273,ASN,60,0,0.1682,target,0.2226,0.0544,False,False,False,False
+GBA,LIT-PCBA,not above floor,274,GLU,60,0,0.2417,target,0.527,0.2853,False,False,False,False
+GBA,LIT-PCBA,not above floor,276,SER,60,0,0.3434,target,0.3748,0.03139,False,False,False,False
+GBA,LIT-PCBA,not above floor,277,ALA,60,0,0.2815,target,0.3558,0.07421,False,False,False,False
+GBA,LIT-PCBA,not above floor,280,LEU,60,0,0.4693,target,1.929,1.459,True,False,False,True
+GBA,LIT-PCBA,not above floor,281,SER,60,0,0.9542,target,0.9992,0.04504,False,False,False,False
+GBA,LIT-PCBA,not above floor,282,GLY,60,0,0.4343,target,0.524,0.08967,False,False,False,False
+GBA,LIT-PCBA,not above floor,283,TYR,60,0,0.2839,target,0.3667,0.08286,False,False,False,False
+GBA,LIT-PCBA,not above floor,284,PRO,60,0,0.2955,target,0.494,0.1985,False,False,False,False
+GBA,LIT-PCBA,not above floor,285,PHE,60,0,0.6744,target,1.688,1.013,True,False,False,True
+GBA,LIT-PCBA,not above floor,322,ASP,60,0,0.2348,target,0.2796,0.04483,False,False,False,False
+GBA,LIT-PCBA,not above floor,323,GLN,60,0,1.203,target,2.298,1.095,True,False,False,True
+GBA,LIT-PCBA,not above floor,325,LEU,60,0,2.109,target,2.024,-0.08471,False,False,False,False
+GBA,LIT-PCBA,not above floor,350,HIS,60,0,1.167,target,0.5549,-0.6125,False,False,False,False
+GBA,LIT-PCBA,not above floor,351,TRP,60,0,4.293,target,5.872,1.579,True,False,False,True
+GBA,LIT-PCBA,not above floor,352,TYR,60,0,3.689,target,3.573,-0.1162,False,False,False,False
+GBA,LIT-PCBA,not above floor,353,LEU,59,0.01667,9.318,target,9.815,0.4969,False,True,False,False
+GBA,LIT-PCBA,not above floor,354,ASP,59,0.01667,9.325,target,9.527,0.2027,False,True,False,False
+GBA,LIT-PCBA,not above floor,355,PHE,57,0.05,3.662,target,4.527,0.8648,True,True,False,False
+GBA,LIT-PCBA,not above floor,379,GLU,60,0,0.2537,target,0.5509,0.2972,False,False,False,False
+GBA,LIT-PCBA,not above floor,380,ALA,60,0,1.127,target,1.196,0.06914,False,False,False,False
+GBA,LIT-PCBA,not above floor,381,CYS,60,0,1.375,target,1.764,0.3898,False,False,False,False
+GBA,LIT-PCBA,not above floor,382,VAL,60,0,1.781,target,1.632,-0.1492,False,False,False,False
+GBA,LIT-PCBA,not above floor,384,SER,53,0.1167,4.989,target,5.28,0.2906,False,True,True,False
+GBA,LIT-PCBA,not above floor,385,LYS,54,0.1,5.411,target,6.195,0.7838,True,True,False,False
+GBA,LIT-PCBA,not above floor,386,PHE,56,0.06667,3.418,target,4.797,1.378,True,True,False,True
+GBA,LIT-PCBA,not above floor,387,TRP,59,0.01667,5.791,target,5.754,-0.03738,False,True,False,False
+GBA,LIT-PCBA,not above floor,401,GLN,60,0,1.285,target,1.154,-0.1306,False,False,False,False
+GBA,LIT-PCBA,not above floor,420,TRP,60,0,0.2224,target,0.3517,0.1294,False,False,False,False
+GBA,LIT-PCBA,not above floor,431,ASN,60,0,0.418,target,0.5094,0.09133,False,False,False,False
+GBA,LIT-PCBA,not above floor,433,VAL,60,0,1.441,target,1.44,-0.00136,False,False,False,False
+GBA,LIT-PCBA,not above floor,434,ARG,60,0,5.974,target,5.174,-0.8004,False,False,False,False
+GBA,LIT-PCBA,not above floor,435,ASN,60,0,5.644,target,4.534,-1.11,False,False,False,False
+GBA,LIT-PCBA,not above floor,436,PHE,60,0,6.83,target,6.762,-0.06832,False,False,False,False
+GBA,LIT-PCBA,not above floor,437,VAL,60,0,1.67,target,1.603,-0.06663,False,False,False,False
+RORC,literature,not above floor,317,TRP,34,0,0.3661,target,0.6271,0.2611,False,False,False,False
+RORC,literature,not above floor,321,ALA,34,0,0.3683,target,0.5933,0.225,False,False,False,False
+RORC,literature,not above floor,324,LEU,34,0,0.5176,target,0.5767,0.05907,False,False,False,False
+RORC,literature,not above floor,325,THR,34,0,1.343,target,1.348,0.004681,False,False,False,False
+RORC,literature,not above floor,328,ILE,34,0,0.5964,target,1.075,0.4785,False,False,False,False
+RORC,literature,not above floor,329,GLN,34,0,0.607,target,2.557,1.949,True,False,False,True
+RORC,literature,not above floor,332,VAL,34,0,0.4907,target,0.7243,0.2336,False,False,False,False
+RORC,literature,not above floor,333,GLU,34,0,2.168,target,2.101,-0.06662,False,False,False,False
+RORC,literature,not above floor,336,LYS,34,0,1.602,target,1.603,0.001271,False,False,False,False
+RORC,literature,not above floor,346,GLN,34,0,1.278,target,1.999,0.7207,True,False,False,False
+RORC,literature,not above floor,350,ILE,34,0,1.123,target,1.356,0.2332,False,False,False,False
+RORC,literature,not above floor,353,LEU,34,0,0.5266,target,0.7923,0.2657,False,False,False,False
+RORC,literature,not above floor,354,LYS,34,0,1.634,target,1.824,0.1907,False,False,False,False
+RORC,literature,not above floor,355,ALA,34,0,1.251,target,1.43,0.1789,False,False,False,False
+RORC,literature,not above floor,356,GLY,34,0,0.4554,target,0.6339,0.1786,False,False,False,False
+RORC,literature,not above floor,357,ALA,34,0,0.4954,target,0.575,0.07963,False,False,False,False
+RORC,literature,not above floor,358,MET,34,0,1.146,target,1.113,-0.03278,False,False,False,False
+RORC,literature,not above floor,359,GLU,34,0,0.5869,target,0.6805,0.09365,False,False,False,False
+RORC,literature,not above floor,476,CYS,34,0,0.4365,target,0.8438,0.4073,False,False,False,False
+RORC,literature,not above floor,480,VAL,34,0,0.4255,target,0.8917,0.4662,False,False,False,False
+RORC,literature,not above floor,483,LEU,34,0,1.313,target,1.308,-0.005233,False,False,False,False
+RORC,literature,not above floor,484,GLN,34,0,1.616,target,1.851,0.2352,False,False,False,False
+RORC,literature,not above floor,487,GLN,34,0,0.8835,target,2.641,1.757,True,False,False,True
+RORC,literature,not above floor,492,ILE,31,0.08824,1.923,target,1.949,0.02633,False,True,False,False
+RORC,literature,not above floor,494,VAL,31,0.08824,2.591,target,2.396,-0.1957,False,True,False,False
+RORC,literature,not above floor,495,GLN,31,0.08824,4.724,target,4.936,0.2122,False,True,False,False
+RORC,literature,not above floor,496,ALA,31,0.08824,2.105,target,2.005,-0.09991,False,True,False,False
+RORC,literature,not above floor,497,ALA,31,0.08824,1.913,target,1.956,0.04275,False,True,False,False
+RORC,literature,not above floor,498,PHE,31,0.08824,4.923,target,4.707,-0.2161,False,True,False,False
+RORC,literature,not above floor,499,PRO,31,0.08824,1.015,target,1.188,0.173,False,True,False,False
+RORC,literature,not above floor,501,LEU,31,0.08824,1.545,target,1.456,-0.08923,False,False,False,False
+RORC,literature,not above floor,502,TYR,31,0.08824,1.721,target,1.61,-0.1107,False,False,False,False
+RORC,literature,not above floor,505,LEU,31,0.08824,1.468,target,1.484,0.01586,False,False,False,False
+RORC,literature,not above floor,506,PHE,31,0.08824,1.328,target,1.362,0.03398,False,False,False,False
+PPARG,LIT-PCBA,not above floor,250,TYR,486,0,0.4555,target,0.4571,0.001564,False,False,False,False
+PPARG,LIT-PCBA,not above floor,254,PHE,486,0,0.6092,target,0.5712,-0.03799,False,False,False,False
+PPARG,LIT-PCBA,not above floor,255,PRO,486,0,1.063,target,1.428,0.3643,False,False,False,False
+PPARG,LIT-PCBA,not above floor,256,LEU,486,0,1.375,target,1.339,-0.03682,False,False,False,False
+PPARG,LIT-PCBA,not above floor,257,THR,486,0,1.025,target,0.6921,-0.3332,False,False,False,False
+PPARG,LIT-PCBA,not above floor,258,LYS,486,0,0.6388,target,0.5331,-0.1057,False,False,False,False
+PPARG,LIT-PCBA,not above floor,277,ILE,486,0,1.904,target,1.58,-0.3245,False,False,False,False
+PPARG,LIT-PCBA,not above floor,283,LEU,482,0.00823,2.512,target,2.122,-0.3903,False,True,True,False
+PPARG,LIT-PCBA,not above floor,284,MET,482,0.00823,3.635,target,3.216,-0.4191,False,True,True,False
+PPARG,LIT-PCBA,not above floor,286,GLY,477,0.01852,2.864,target,2.349,-0.515,False,True,True,False
+PPARG,LIT-PCBA,not above floor,287,GLU,464,0.04527,5.011,target,3.777,-1.234,False,True,True,False
+PPARG,LIT-PCBA,not above floor,288,ASP,450,0.07407,7.45,target,5.146,-2.305,False,True,True,False
+PPARG,LIT-PCBA,not above floor,289,LYS,422,0.1317,6.777,target,5.631,-1.146,False,True,True,False
+PPARG,LIT-PCBA,not above floor,290,ILE,394,0.1893,7.461,target,6.329,-1.131,False,True,True,False
+PPARG,LIT-PCBA,not above floor,291,LYS,317,0.3477,8.631,target,8.406,-0.2248,False,True,True,False
+PPARG,LIT-PCBA,not above floor,292,PHE,265,0.4547,10.55,target,11.24,0.6878,True,True,True,False
+PPARG,LIT-PCBA,not above floor,293,LYS,230,0.5267,11.36,target,10.59,-0.7738,False,True,True,False
+PPARG,LIT-PCBA,not above floor,294,HIS,225,0.537,15.16,target,12.29,-2.867,False,True,True,False
+PPARG,LIT-PCBA,not above floor,295,ILE,202,0.5844,16.96,target,11.35,-5.611,False,True,True,False
+PPARG,LIT-PCBA,not above floor,296,THR,182,0.6255,15.73,target,12.23,-3.494,False,True,True,False
+PPARG,LIT-PCBA,not above floor,297,PRO,136,0.7202,17.77,target,14.68,-3.088,False,True,True,False
+PPARG,LIT-PCBA,not above floor,298,LEU,112,0.7695,18.95,target,16.94,-2.007,False,True,True,False
+PPARG,LIT-PCBA,not above floor,301,GLN,130,0.7325,15.42,target,12.77,-2.647,False,True,True,False
+PPARG,LIT-PCBA,not above floor,305,VAL,481,0.01029,2.089,target,2.064,-0.02536,False,True,True,False
+PPARG,LIT-PCBA,not above floor,306,ALA,484,0.004115,1.52,target,1.586,0.06567,False,True,False,False
+PPARG,LIT-PCBA,not above floor,307,ILE,486,0,2.01,target,1.944,-0.06559,False,False,False,False
+PPARG,LIT-PCBA,not above floor,308,ARG,486,0,3.989,target,2.954,-1.035,False,False,False,False
+PPARG,LIT-PCBA,not above floor,309,ILE,486,0,1.593,target,1.485,-0.1083,False,False,False,False
+PPARG,LIT-PCBA,not above floor,310,PHE,486,0,3.754,target,2.828,-0.9259,False,False,False,False
+PPARG,LIT-PCBA,not above floor,311,GLN,486,0,2.442,target,2.484,0.04175,False,False,False,False
+PPARG,LIT-PCBA,not above floor,312,GLY,486,0,1.539,target,1.563,0.02334,False,False,False,False
+PPARG,LIT-PCBA,not above floor,313,CYS,486,0,1.543,target,1.556,0.01301,False,False,False,False
+PPARG,LIT-PCBA,not above floor,314,GLN,486,0,3.246,target,2.848,-0.3986,False,False,False,False
+PPARG,LIT-PCBA,not above floor,315,PHE,486,0,4.186,target,4.366,0.1802,False,False,False,False
+PPARG,LIT-PCBA,not above floor,316,ARG,486,0,4.046,target,3.741,-0.3053,False,False,False,False
+PPARG,LIT-PCBA,not above floor,317,SER,486,0,1.208,target,1.223,0.01465,False,False,False,False
+PPARG,LIT-PCBA,not above floor,318,VAL,486,0,1.564,target,1.472,-0.0929,False,False,False,False
+PPARG,LIT-PCBA,not above floor,319,GLU,486,0,2.253,target,1.781,-0.4726,False,False,False,False
+PPARG,LIT-PCBA,not above floor,320,ALA,486,0,0.6843,target,0.669,-0.01526,False,False,False,False
+PPARG,LIT-PCBA,not above floor,321,VAL,486,0,0.8075,target,0.7263,-0.08112,False,False,False,False
+PPARG,LIT-PCBA,not above floor,323,GLU,486,0,0.9613,target,0.7574,-0.2039,False,False,False,False
+PPARG,LIT-PCBA,not above floor,324,ILE,486,0,0.7977,target,0.5239,-0.2738,False,False,False,False
+PPARG,LIT-PCBA,not above floor,347,LYS,486,0,1.549,target,1.358,-0.1914,False,False,False,False
+PPARG,LIT-PCBA,not above floor,350,VAL,486,0,1.472,target,1.46,-0.01168,False,False,False,False
+PPARG,LIT-PCBA,not above floor,351,HIS,486,0,1.606,target,1.626,0.01989,False,False,False,False
+PPARG,LIT-PCBA,not above floor,353,ILE,486,0,0.9059,target,0.8605,-0.04536,False,False,False,False
+PPARG,LIT-PCBA,not above floor,354,ILE,486,0,0.9705,target,0.6086,-0.3619,False,False,False,False
+PPARG,LIT-PCBA,not above floor,355,TYR,486,0,1.976,target,2.216,0.24,False,False,False,False
+PPARG,LIT-PCBA,not above floor,357,MET,486,0,1.31,target,1.262,-0.04825,False,False,False,False
+PPARG,LIT-PCBA,not above floor,358,LEU,486,0,1.387,target,1.339,-0.04825,False,False,False,False
+PPARG,LIT-PCBA,not above floor,360,SER,486,0,0.6056,target,0.6103,0.00469,False,False,False,False
+PPARG,LIT-PCBA,not above floor,361,LEU,486,0,1.36,target,1.345,-0.01463,False,False,False,False
+PPARG,LIT-PCBA,not above floor,362,MET,486,0,0.9916,target,0.9186,-0.07301,False,False,False,False
+PPARG,LIT-PCBA,not above floor,367,VAL,486,0,0.9987,target,1.015,0.01595,False,False,False,False
+PPARG,LIT-PCBA,not above floor,368,LEU,486,0,1.337,target,1.329,-0.007957,False,False,False,False
+PPARG,LIT-PCBA,not above floor,369,ILE,486,0,1.879,target,1.623,-0.2559,False,False,False,False
+PPARG,LIT-PCBA,not above floor,370,SER,486,0,1.786,target,1.72,-0.0668,False,False,False,False
+PPARG,LIT-PCBA,not above floor,371,GLU,486,0,2.927,target,2.547,-0.3804,False,False,False,False
+PPARG,LIT-PCBA,not above floor,372,GLY,486,0,1.119,target,1.182,0.06338,False,False,False,False
+PPARG,LIT-PCBA,not above floor,373,GLN,486,0,2.37,target,2.057,-0.3131,False,False,False,False
+PPARG,LIT-PCBA,not above floor,376,MET,486,0,1.409,target,1.384,-0.0249,False,False,False,False
+PPARG,LIT-PCBA,not above floor,381,LEU,486,0,1.536,target,1.428,-0.1081,False,False,False,False
+PPARG,LIT-PCBA,not above floor,384,LEU,486,0,1.909,target,1.785,-0.1247,False,False,False,False
+PPARG,LIT-PCBA,not above floor,388,PHE,485,0.002058,1.927,target,1.748,-0.1782,False,True,False,False
+PPARG,LIT-PCBA,not above floor,389,GLY,486,0,1.945,target,1.821,-0.1236,False,False,False,False
+PPARG,LIT-PCBA,not above floor,391,PHE,485,0.002058,3.356,target,3.483,0.127,False,True,False,False
+PPARG,LIT-PCBA,not above floor,392,MET,486,0,1.735,target,3.132,1.397,True,False,False,True
+PPARG,LIT-PCBA,not above floor,393,GLU,486,0,1.364,target,1.474,0.1094,False,False,False,False
+PPARG,LIT-PCBA,not above floor,395,LYS,486,0,1.305,target,1.515,0.2096,False,False,False,False
+PPARG,LIT-PCBA,not above floor,396,PHE,486,0,0.878,target,0.9972,0.1192,False,False,False,False
+PPARG,LIT-PCBA,not above floor,477,HIS,486,0,2.3,target,1.667,-0.6327,False,False,False,False
+PPARG,LIT-PCBA,not above floor,478,VAL,485,0.002058,2.459,target,1.754,-0.7048,False,True,False,False
+PPARG,LIT-PCBA,not above floor,480,LEU,485,0.002058,2.493,target,2.32,-0.1729,False,True,False,False
+PPARG,LIT-PCBA,not above floor,481,LEU,485,0.002058,2.561,target,2.074,-0.4864,False,True,False,False
+PPARG,LIT-PCBA,not above floor,484,ILE,480,0.01235,3.146,target,2.603,-0.543,False,True,False,False
+PPARG,LIT-PCBA,not above floor,485,LYS,475,0.02263,3.967,target,3.558,-0.4092,False,True,False,False
+PPARG,LIT-PCBA,not above floor,491,MET,372,0.2346,6.894,target,6.129,-0.7649,False,True,True,False
+PPARG,LIT-PCBA,not above floor,492,SER,381,0.216,9.077,target,7.678,-1.399,False,True,True,False
+PPARG,LIT-PCBA,not above floor,493,LEU,403,0.1708,12.41,target,9.325,-3.088,False,True,True,False
+PPARG,LIT-PCBA,not above floor,494,HIS,457,0.05967,12.42,target,11.5,-0.9198,False,True,True,False
+PPARG,LIT-PCBA,not above floor,495,PRO,471,0.03086,11.27,target,10.53,-0.7443,False,True,True,False
+PPARG,LIT-PCBA,not above floor,496,LEU,473,0.02675,13.4,target,12.98,-0.4192,False,True,True,False
+PPARG,LIT-PCBA,not above floor,497,LEU,473,0.02675,11.47,target,11.18,-0.2896,False,True,True,False
+PPARG,LIT-PCBA,not above floor,498,GLN,471,0.03086,8.102,target,8.115,0.01302,False,True,True,False
+PPARG,LIT-PCBA,not above floor,500,ILE,464,0.04527,12.36,target,12.09,-0.2669,False,True,True,False
+PPARG,LIT-PCBA,not above floor,501,TYR,464,0.04527,11.34,target,11.17,-0.1663,False,True,True,False
+PPARG,LIT-PCBA,not above floor,502,LYS,436,0.1029,9.489,target,9.098,-0.3905,False,True,True,False
+PPARG,LIT-PCBA,not above floor,503,ASP,350,0.2798,11.05,target,11.05,-0.003911,False,True,True,False
+PPARG,LIT-PCBA,not above floor,504,LEU,262,0.4609,12.07,target,11.69,-0.3741,False,True,True,False
+PPARG,LIT-PCBA,not above floor,505,TYR,138,0.716,8.797,target,20.35,11.56,True,True,True,True

@@ -2,7 +2,7 @@
 
 Everything here is a thin, documented wrapper around numpy / scipy so that the same test
 is computed identically wherever it is used. Inputs are plain sequences of numbers;
-outputs are floats or dicts. This module is imported, not run (unit tests: tests/test_stats.py).
+outputs are floats or dicts. This module is imported, not run.
 Two Wilcoxon wrappers exist on purpose because the two analyses that use them differ in their
 zero-difference guard and rounding:
 

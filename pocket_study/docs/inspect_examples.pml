@@ -1,7 +1,8 @@
-# PyMOL inspection script for three of the four REPORT section 6 case studies.
-# Numbering here: CASE 1 = REPORT case 1, CASE 2 = REPORT case 3 (REN_B), CASE 3 = REPORT case 4 (MAPK14_A).
-# REPORT case 2 (pose pathology, GRIN1_B and CDK2_A) is not in this script.
-# Run from the repository root:  pymol docs/inspect_examples.pml
+# PyMOL inspection script for three benchmark case studies:
+#   CASE 1: Confident consensus collapse (HSP90AA1_B, scale15)
+#   CASE 2: ML risk selection win via peer consensus (REN_B, scale12)
+#   CASE 3: Sampling worked, selection missed (MAPK14_A, scale15)
+# Run from pocket_study/:  pymol docs/inspect_examples.pml
 
 # --- CASE 1: Confident Consensus Collapse (HSP90AA1_B, scale15) ---
 # All 5 draws collapse tightly onto crystal A (scale15 mean 3.25 A, range 3.20-3.29 A; pLDDT 97.4-97.8,

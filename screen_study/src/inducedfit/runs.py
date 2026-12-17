@@ -47,7 +47,7 @@ CUTOFF = stage2_labels.CUTOFF
 UNIPROT_ARG = re.compile(r"--uniprot\s+(\S+)")
 
 # Constants of the ported expansion statistics (``scripts/expansion_compare.py``); they fix the numbers in
-# reports/tables/exp_crystal_form.csv and the same-form columns of the verdict tables, so they do not change.
+# results/tables/exp_crystal_form.csv and the same-form columns of the verdict tables, so they do not change.
 # They are the Stage 1 values of :mod:`inducedfit.rules`, named here so a reader of a statistic sees them, and
 # taken from there so that there is one definition: SEED is rules.STAGE1_SEED (0), *not* the Stage 2 rules.SEED.
 N_BOOT = rules.N_BOOT

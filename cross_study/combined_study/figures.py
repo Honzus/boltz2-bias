@@ -149,7 +149,7 @@ SPREAD_TIGHT_BELOW_A = 0.75
 #
 # Every text is one long line on purpose: it can be searched for as a whole. A reworded text
 # changes the bytes of its SVG file. That needs a deliberate update of results/MANIFEST.sha256
-# (docs/PIPELINE.md, step 8), of the PNG copy, and of the claims in claims.yaml that quote the text.
+# (via check_reproducible.py --write) and of the PNG copy.
 # ==================================================================================================
 
 # --- fig1 -----------------------------------------------------------------------------------------

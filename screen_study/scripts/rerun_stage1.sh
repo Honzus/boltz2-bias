@@ -3,7 +3,7 @@
 #
 # Origin: this is the Stage 1 half (function run_stage1, lines 35-50) of the upstream driver
 # scripts/rerun_all.sh in https://github.com/floribau/ml-project2 (branch stage3, an untracked file in the
-# working tree of 2026-12-06; see SOURCE.md). Three changes: the final step
+# working tree of 2026-12-06; see root README.md). Three changes: the final step
 # "uv run python scripts/build_benchmark.py --out data/benchmark --force" is left out, because that script and
 # the Stage 3 package it builds were not copied; the argument parsing is reduced to --workers; and the banner
 # line no longer mentions the benchmark package.
@@ -11,7 +11,7 @@
 # IFIT must be exported before running: it is the root of the large data tree (raw/ mmCIF cache, results/ run
 # folders, logs/). The two set launchers fall back to a cluster path when it is unset, so the script refuses to
 # start without it. Every run needs network access (RCSB search and metadata, PDBe mmCIF downloads, RCSB CCD
-# SMILES); see README.md, "Running one target from scratch". Sequential runtime of the 33 runs was about 67
+# SMILES); see the root README.md. Sequential runtime of the 33 runs was about 67
 # minutes with 4 threads on the upstream cluster, plus the pocket extras.
 #
 # Usage (from the screen_study folder, after `uv sync`):

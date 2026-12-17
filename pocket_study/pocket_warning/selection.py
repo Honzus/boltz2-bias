@@ -4,10 +4,9 @@ Every selector (Boltz confidence, ligand ipTM, held-out ML risk, local pLDDT, cr
 oracle) and the equal-effort warning comparison use the same deterministic rules:
 
 * Candidates are ordered by the score column; exact score ties are broken by the
-  **smaller Boltz rank** (``TIE_BREAK_RANK``). This is the rule stated in
-  sampling/pocket_warning.md step 5 and it is applied identically to selection and to
-  warning flags. No exact ties occur in the 450 predictions of the two main arms (seed 0,
-  MSA 256), which ``tests/test_pipeline.py`` verifies.
+  **smaller Boltz rank** (``TIE_BREAK_RANK``). This tie-breaking rule is applied identically
+  to selection and to warning flags. No exact ties occur in the 450 predictions of the two
+  main arms (seed 0, MSA 256).
 * The two-ligand preference ``nearer_holo`` is ``"A"`` when the A-crystal distance is
   smaller, ``"B"`` when the B-crystal distance is smaller and ``"tie"`` when the two
   distances differ by at most ``band`` Å. The scorer uses ``band = 1e-6`` (from

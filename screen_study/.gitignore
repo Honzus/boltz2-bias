@@ -8,7 +8,10 @@ __pycache__/
 # (mmCIF cache, Hugging Face download, run folders, run logs, PyMOL sessions, numpy matrices)
 data/raw/
 data/hf/
-results/
+results/*
+!results/tables/
+!results/fig/
+!results/gallery/
 logs/
 *.pse
 *.npy

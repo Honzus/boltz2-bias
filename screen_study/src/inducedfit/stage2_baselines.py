@@ -1,6 +1,6 @@
 """Stage 2 baselines (W5): simple per-residue flexibility scores on the reference chain, computed blind to labels.
 
-Pre-registered in ``reports/stage2_preregistration.md`` §4. Every baseline is a per-residue score on the reference
+Stage 2 per-residue baselines evaluated on the reference
 chain of a target (``core.json`` ``reference_unit``), used only as within-target ranks. Signs are fixed so that
 **higher = more mobile** (or, for the geometric baselines, "higher = the direction the hypothesis expects to move").
 

@@ -1,0 +1,43 @@
+target,motif,unp_num,claim,touches_ligand_in,pair,displacement_A,pair_median_A,pair_p90_A,verdict
+BACE1,10s loop,70,moves,,1W50A vs 1W51A,1.995,0.430,1.639,supported
+BACE1,10s loop,71,moves,,1W50A vs 1W51A,0.812,0.430,1.639,not supported
+BACE1,10s loop,72,moves,1W51:L01,1W50A vs 1W51A,0.937,0.430,1.639,not supported
+BACE1,10s loop,73,moves,1W51:L01,1W50A vs 1W51A,0.681,0.430,1.639,not supported
+BACE1,10s loop,74,moves,1W51:L01,1W50A vs 1W51A,0.310,0.430,1.639,not supported
+BACE1,10s loop,75,moves,,1W50A vs 1W51A,0.188,0.430,1.639,not supported
+AKR1B1,loop A,114,moves,,2NVCA vs 2NVDA,0.140,0.328,1.654,not supported
+AKR1B1,loop A,115,moves,,2NVCA vs 2NVDA,0.399,0.328,1.654,not supported
+AKR1B1,loop A,116,moves,,2NVCA vs 2NVDA,0.597,0.328,1.654,not supported
+AKR1B1,loop A,117,moves,,2NVCA vs 2NVDA,0.967,0.328,1.654,not supported
+AKR1B1,loop A,118,moves,,2NVCA vs 2NVDA,0.723,0.328,1.654,not supported
+AKR1B1,loop A,119,moves,,2NVCA vs 2NVDA,0.661,0.328,1.654,not supported
+AKR1B1,loop A,120,moves,,2NVCA vs 2NVDA,1.773,0.328,1.654,supported
+AKR1B1,loop A,121,moves,,2NVCA vs 2NVDA,2.114,0.328,1.654,supported
+AKR1B1,loop A,122,moves,2NVC:ITA,2NVCA vs 2NVDA,0.833,0.328,1.654,not supported
+AKR1B1,loop A,123,moves,2NVC:ITA;2NVD:ITB,2NVCA vs 2NVDA,0.878,0.328,1.654,not supported
+AKR1B1,loop A,124,moves,,2NVCA vs 2NVDA,1.086,0.328,1.654,not supported
+AKR1B1,loop A,125,moves,,2NVCA vs 2NVDA,1.916,0.328,1.654,supported
+AKR1B1,loop A,126,moves,,2NVCA vs 2NVDA,1.702,0.328,1.654,supported
+AKR1B1,loop A,127,moves,,2NVCA vs 2NVDA,3.611,0.328,1.654,supported
+AKR1B1,loop A,128,moves,,2NVCA vs 2NVDA,2.811,0.328,1.654,supported
+AKR1B1,loop A,129,moves,,2NVCA vs 2NVDA,2.463,0.328,1.654,supported
+AKR1B1,loop A,130,moves,,2NVCA vs 2NVDA,1.528,0.328,1.654,not supported
+AKR1B1,loop A,131,moves,,2NVCA vs 2NVDA,0.726,0.328,1.654,not supported
+AKR1B1,loop A,132,moves,,2NVCA vs 2NVDA,1.028,0.328,1.654,not supported
+AKR1B1,loop A,133,moves,,2NVCA vs 2NVDA,0.932,0.328,1.654,not supported
+AKR1B1,loop A,134,moves,,2NVCA vs 2NVDA,1.199,0.328,1.654,not supported
+AKR1B1,loop A,135,moves,,2NVCA vs 2NVDA,1.581,0.328,1.654,not supported
+AKR1B1,loop A,136,moves,,2NVCA vs 2NVDA,2.336,0.328,1.654,supported
+ACHE_MOUSE,peripheral site,317,site,1Q83:TZ5;1Q84:TZ4,1Q83A vs 1Q84A,4.159,0.162,0.479,supported
+ACHE_MOUSE,peripheral site,368,site,1Q83:TZ5;1Q84:TZ4,1Q83A vs 1Q84A,2.147,0.162,0.479,supported
+ACHE_MOUSE,peripheral site,369,site,1Q83:TZ5;1Q84:TZ4,1Q83A vs 1Q84A,0.308,0.162,0.479,supported
+ACHE_MOUSE,peripheral site,372,site,1Q83:TZ5;1Q84:TZ4,1Q83A vs 1Q84A,1.016,0.162,0.479,supported
+INHA,helix 6,198,moves,4OHU:2TK,4OHUA vs 4OXNB,3.698,0.223,2.167,supported
+INHA,helix 6,199,moves,4OHU:2TK,4OHUA vs 4OXNB,2.403,0.223,2.167,supported
+INHA,helix 6,202,moves,4OHU:2TK,4OHUA vs 4OXNB,7.287,0.223,2.167,supported
+PTP1B,allosteric site,192,site,1T49:892;1T48:BB3,,,,,supported
+PTP1B,allosteric site,193,site,1T49:892;1T48:BB3,,,,,supported
+PTP1B,allosteric site,196,site,1T49:892;1T48:BB3,,,,,supported
+PTP1B,allosteric site,276,site,1T49:892;1T48:BB3,,,,,supported
+PTP1B,allosteric site,280,site,1T49:892;1T48:BB3,,,,,supported
+PTP1B,allosteric site,291,site,1T48:BB3,,,,,supported

@@ -31,7 +31,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -76,7 +76,7 @@ def identity_to_query(query: str, aligned_seq: str) -> float:
     return matches / len(query)
 
 
-def generate_seed_bundle(seed: int, n_seqs: int = 32) -> List[Dict[str, object]]:
+def generate_seed_bundle(seed: int, n_seqs: int = 32, out_root: Optional[Path] = None) -> List[Dict[str, object]]:
     """Generate subsampled A3M files, 45 YAML inputs, and a manifest for one random seed."""
     with (ROOT / "data" / "cases.csv").open() as fh:
         cases_by_gene = {row["gene"]: row for row in csv.DictReader(fh)}
@@ -84,7 +84,8 @@ def generate_seed_bundle(seed: int, n_seqs: int = 32) -> List[Dict[str, object]]
     if len(proteins) != 15:
         raise ValueError(f"Expected 15 proteins in cases.csv, found {len(proteins)}")
 
-    out_root = ROOT / "sampling" / f"msa{n_seqs}_seed{seed}"
+    if out_root is None:
+        out_root = ROOT / "sampling" / f"msa{n_seqs}_seed{seed}"
     msa_out = out_root / "msa"
     inputs_out = out_root / "inputs"
     msa_out.mkdir(parents=True, exist_ok=True)
@@ -124,7 +125,7 @@ def generate_seed_bundle(seed: int, n_seqs: int = 32) -> List[Dict[str, object]]
         full_identities = [identity_to_query(expected_seq, seq) for _, seq in pairs[1:]]
         sub_identities = [identity_to_query(expected_seq, seq) for _, seq in sub_pairs[1:]]
 
-        rel_msa = str(dst_a3m.relative_to(ROOT))
+        rel_msa = f"sampling/msa{n_seqs}_seed{seed}/msa/{protein}.a3m"
         for state in STATES:
             job = case_row[f"{state}_job"]
             src_yaml = ROOT / "sampling" / "inputs" / f"{job}.yaml"
@@ -153,7 +154,8 @@ def generate_seed_bundle(seed: int, n_seqs: int = 32) -> List[Dict[str, object]]
         writer = csv.DictWriter(fh, fieldnames=list(manifest_rows[0].keys()))
         writer.writeheader()
         writer.writerows(manifest_rows)
-    print(f"Generated {len(manifest_rows)} MSAs and {len(manifest_rows) * 3} YAML inputs in {out_root.relative_to(ROOT)}")
+    out_label = out_root.relative_to(ROOT) if out_root.is_relative_to(ROOT) else out_root
+    print(f"Generated {len(manifest_rows)} MSAs and {len(manifest_rows) * 3} YAML inputs in {out_label}")
     return manifest_rows
 
 
@@ -190,7 +192,8 @@ def write_overlap_table(
         writer.writeheader()
         writer.writerows(out_rows)
     mean_ov = float(np.mean([r["shared_homologs"] for r in out_rows]))
-    print(f"Wrote {out_path.relative_to(ROOT)} (mean homolog overlap={mean_ov:.2f}/31 vs expected 3.77/31)")
+    out_label = out_path.relative_to(ROOT) if out_path.is_relative_to(ROOT) else out_path
+    print(f"Wrote {out_label} (mean homolog overlap={mean_ov:.2f}/31 vs expected 3.77/31)")
 
 
 def main(argv: Sequence[str] | None = None) -> None:

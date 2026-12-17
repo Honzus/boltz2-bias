@@ -1,4 +1,4 @@
-"""Small helpers shared by the two notebooks (imported, not run).
+"""Small helpers shared by the three notebooks (imported, not run).
 
 What is here
 ------------
@@ -94,6 +94,12 @@ def show_svg(path: Path, width: Optional[int] = None):
             return tag.replace("<svg", f'<svg width="{width}"', 1)
         svg = re.sub(r"<svg\b[^>]*>", _resize, svg, count=1)
     display(SVG(data=svg))
+
+
+def show_png(path: Path, width: Optional[int] = None):
+    """Display a PNG image file inside the notebook."""
+    from IPython.display import Image, display  # noqa: WPS433
+    display(Image(filename=str(path), width=width))
 
 
 def read_csv(path: Path, **kw) -> pd.DataFrame:
